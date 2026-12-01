@@ -102,6 +102,7 @@ def export(markdown=False):
     write(ROOT / 'theses' / 'keratoconus_all_theses.txt', '\n'.join(all_texts) + '\n')
     # Exact article content is kept; only book-navigation targets and the root hidden attribute change.
     styles = '\n'.join(re.findall(r'<style\b[^>]*>([\s\S]*?)</style>', source, re.I))
+    theme_script = re.search(r'<script id="book-theme">[\s\S]*?</script>', source).group()
     for lesson in lessons:
         number = int(lesson['id'][7:])
         article = re.search(r'<article\b(?=[^>]*\bid="read-' + re.escape(lesson['id']) + r'")[\s\S]*?</article>', source).group()
@@ -117,7 +118,7 @@ def export(markdown=False):
         standalone = ('<!doctype html><html lang="ru"><head><meta charset="utf-8">'
                       '<meta name="viewport" content="width=device-width, initial-scale=1">'
                       '<title>Кератоконус — урок ' + str(number) + '</title><style>' + styles +
-                      '</style></head><body><main class="wrap">' + article + '</main></body></html>')
+                      '</style>' + theme_script + '</head><body><main class="wrap">' + article + '</main></body></html>')
         filename = ROOT / 'lessons' / f'keratoconus_lesson_{number:02d}.html'
         write(filename, standalone)
         if markdown:

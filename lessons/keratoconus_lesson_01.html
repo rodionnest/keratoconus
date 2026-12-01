@@ -50,6 +50,10 @@ button[id^="anki-additions-"] { display:none!important; }
   .module-exports button { width:100%; }
 }
 
+.theme-picker { display:inline-flex; align-self:flex-start; align-items:center; gap:8px; color:var(--muted); font-size:14px; }
+.theme-picker select { font:inherit; color:var(--fg); background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+.theme-picker select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media print { .theme-picker { display:none; } }
 
 
 /* Layout: one reading column; table of contents and copy-all block on top, then one block per lesson with its own copy button; theses grouped by topic and numbered within the lesson */
@@ -185,7 +189,38 @@ a { color:var(--accent); text-underline-offset:3px; }
   .reading-body { font-size:11pt; }
   .table-scroll { overflow:visible; }
 }
-</style></head><body><main class="wrap"><article class="reading" id="read-lesson-1" data-lesson="lesson-1">
+</style><script id="book-theme">
+(() => {
+  const key = "keratoconus.theme";
+  const root = document.documentElement;
+  function apply(value) {
+    if (value === "light" || value === "dark") root.dataset.theme = value;
+    else delete root.dataset.theme;
+  }
+  try { apply(localStorage.getItem(key)); } catch {}
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const pickers = [];
+    for (const header of document.querySelectorAll("#top > header, .reading-header")) {
+      const label = document.createElement("label");
+      label.className = "theme-picker";
+      const select = document.createElement("select");
+      select.add(new Option("Как в системе", "system"));
+      select.add(new Option("Светлая", "light"));
+      select.add(new Option("Тёмная", "dark"));
+      select.value = root.dataset.theme || "system";
+      label.append("Тема", select);
+      header.append(label);
+      pickers.push(select);
+      select.addEventListener("change", () => {
+        apply(select.value);
+        for (const picker of pickers) picker.value = select.value;
+        try { localStorage.setItem(key, select.value); } catch {}
+      });
+    }
+  });
+})();
+</script></head><body><main class="wrap"><article class="reading" id="read-lesson-1" data-lesson="lesson-1">
       <nav class="reader-nav" aria-label="Навигация по книге">
         <a href="../keratoconus_theses.html#top">← Оглавление</a><span>Урок 1</span><a href="../keratoconus_theses.html#lesson-1">Тезисы и Anki →</a>
       </nav>

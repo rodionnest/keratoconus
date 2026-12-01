@@ -1,0 +1,258 @@
+{
+  "project": "Кератоконус. Эксперт",
+  "snapshot_date": "2026-11-30",
+  "timezone": "America/New_York",
+  "canonical_book": "keratoconus_theses.html",
+  "canonical_curriculum": "keratoconus_curriculum.md",
+  "prepared_lessons": 5,
+  "theses_and_notes": 295,
+  "planned_lessons": 51,
+  "modules": 8,
+  "origins": [
+    {
+      "path": "keratoconus_theses.html",
+      "library_file_id": "libfile_fde3_f-60a78aeaad4881919d44883c3ce32ca0_e57a514a1f408191924a099f3a909b90",
+      "version": 21
+    },
+    {
+      "path": "keratoconus_curriculum.md",
+      "library_file_id": "libfile_fde3_f-bb5eafc586148191bf1dec97d1760115_e57a514a1f408191924a099f3a909b90",
+      "version": 11,
+      "document_revision": 12
+    },
+    {
+      "path": "sources/GomesHafeziAmbrosio2ndglobalconsensus1.pdf",
+      "library_file_id": "libfile_fde3_f-8a02062440348191bd282563a3055636_e57a514a1f408191924a099f3a909b90",
+      "version": 0
+    },
+    {
+      "path": "sources/ScanSys_manual_ru.pdf",
+      "library_file_id": "libfile_fde3_f-2db136c6797c8191acc0936b9da78a66_e57a514a1f408191924a099f3a909b90",
+      "version": 0,
+      "original_name": "Руководство по эксплуатации Scansys.pdf"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 50,
+      "sha256": "6e3a4b1d8fb2f71040cc731ec0301603c7d2da51dd1a9cee294129f61d18631d"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 9887,
+      "sha256": "57a0160739c65d49c833938d529106e5cfdb3416185eae7451f753e3df57b291"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 23667,
+      "sha256": "301d9c1e06f2862296b8dc8a67a3ca1c1dfc295ec7da882e31609a0967240aae"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7743,
+      "sha256": "d5fe328179dcb83c2777c2f36d4574ee66431141c26068490e089603a893874d"
+    },
+    {
+      "path": "VALIDATION.md",
+      "bytes": 3749,
+      "sha256": "ace08165c8ba3f5045d0fa2d4ad4c1cabae52ba8b5c336660f1f10d0dc7798a5"
+    },
+    {
+      "path": "anki/keratoconus_lesson_01_cloze.txt",
+      "bytes": 54096,
+      "sha256": "f4e79ff415f0eba61b5d69d035e92fe1e9acf8f6b623ed1bd98b01c104f9b52b"
+    },
+    {
+      "path": "anki/keratoconus_lesson_02_cloze.txt",
+      "bytes": 53634,
+      "sha256": "cb4bfc08ea0dc8cbb36c1176f98933fb382cb77d6dfe758badae43bb56da9b58"
+    },
+    {
+      "path": "anki/keratoconus_lesson_03_cloze.txt",
+      "bytes": 40417,
+      "sha256": "3b045a65a6113a5d26d8ef4286ce9604b16116c147a2164eb88d3f45c1af8b66"
+    },
+    {
+      "path": "anki/keratoconus_lesson_04_cloze.txt",
+      "bytes": 39038,
+      "sha256": "3567fe8d62f28d32b19cf50f4b1b428f784b31af0d1320a4ca4e166209463b7f"
+    },
+    {
+      "path": "anki/keratoconus_lesson_05_cloze.txt",
+      "bytes": 36402,
+      "sha256": "f67d811588e0be9f7d5279533fd4bcc5d2df4d6da55e977489d2373702b56da5"
+    },
+    {
+      "path": "anki/keratoconus_module_01_cloze.txt",
+      "bytes": 202407,
+      "sha256": "fd17a0af8e5d31a9ddade6897124617dcdda57eccc1a132a00d20345e775b017"
+    },
+    {
+      "path": "anki/keratoconus_module_02_cloze.txt",
+      "bytes": 38768,
+      "sha256": "9f33d46445c76f284e6ed6d4490903ffedb47ebaecd6a20b396b2c41cce24f67"
+    },
+    {
+      "path": "data/anki_exports.json",
+      "bytes": 225680,
+      "sha256": "33151e5b08aa1a7f32d04ffb22fbf371f4b7084f3553eb4c508ff242debf4ed9"
+    },
+    {
+      "path": "data/lessons.json",
+      "bytes": 77114,
+      "sha256": "890dd4cdebecdd95eb8b2e32be49b24b2458a14f53d4376b364517219619fe4c"
+    },
+    {
+      "path": "data/modules.json",
+      "bytes": 7912,
+      "sha256": "56e9795e629f3b87f6bbf4a217d0a1cb3e8e2dd60c1c4fde07debcc6d687ac9d"
+    },
+    {
+      "path": "data/source_notes.json",
+      "bytes": 122270,
+      "sha256": "cdaf9c8e0ad985379662f5a301036d09235d46a53de1d98aa71570e4d54ca381"
+    },
+    {
+      "path": "keratoconus_curriculum.md",
+      "bytes": 95780,
+      "sha256": "2c007912a5f62763c909a2db061892e5c57e9db445e2d43d05a584d6f22b3ba9"
+    },
+    {
+      "path": "keratoconus_theses.html",
+      "bytes": 800682,
+      "sha256": "6e718d7087acf87e5bf874207dd413f4fde9e0bc291d5bdbf4f9303b47c602a4"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_01.html",
+      "bytes": 76499,
+      "sha256": "ca9fd1b1e74c7a6e5219e851a9ac25992c4eaca59279042a2d52b8205e407728"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_01.md",
+      "bytes": 61057,
+      "sha256": "c33ff5500f19efe0836e700930b12bb7e3e4185eac00a0d8a9a063d1b014b3cd"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_02.html",
+      "bytes": 82829,
+      "sha256": "87ac6ebd0f61bbf48f8fe4d977e8da6c10160248b838c39d2057080bbdf8ff2e"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_02.md",
+      "bytes": 66494,
+      "sha256": "a084eaa079b3e3b09af2cb0e642644fbc576b0c54fdff11f54fc76f9b24a7501"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_03.html",
+      "bytes": 77384,
+      "sha256": "3dc2127c0d8561c5cba3ba44981229ffc7538833fa0f8174fa037eb5a2b27f09"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_03.md",
+      "bytes": 62790,
+      "sha256": "7c6c6fe00cad1908cc76840b3b6dabf513e2e10b4c08e04bd478d4616cbc8a7d"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_04.html",
+      "bytes": 77998,
+      "sha256": "1ebcb2c8fdd73921392d6e180076b79c7dd9ebeb82567aa604f8f151a475b1b8"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_04.md",
+      "bytes": 64060,
+      "sha256": "2895d6d3e215689945190f414f3e03a5ad7fa4936614b0a1b7bd7bb51dc2d88f"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_05.html",
+      "bytes": 76082,
+      "sha256": "c78081404e69fcd2f6b112e02702c21aa8296a0f91453ef5b4e823a15ebf5c59"
+    },
+    {
+      "path": "lessons/keratoconus_lesson_05.md",
+      "bytes": 60512,
+      "sha256": "d4fefb1582d812ef97378ca5524f0b6d371077e3b5b44d27c5ab6b37a6555757"
+    },
+    {
+      "path": "open_book.bat",
+      "bytes": 52,
+      "sha256": "0c3b50e7c1eb04e39e1a1af97ce8b0e75725a5f1d2a6fa6213f6d71fbc09427c"
+    },
+    {
+      "path": "sources/GomesHafeziAmbrosio2ndglobalconsensus1.pdf",
+      "bytes": 2103743,
+      "sha256": "2871ca4e1eb3bb0a6b5ea3fab8b79d5cd901d93cea5ba16711e4e3ecfa27662b"
+    },
+    {
+      "path": "sources/SOURCE_INDEX.md",
+      "bytes": 14157,
+      "sha256": "4118a8f675e7b199a404a30a14756898ed9a6e33915cf237241c4e7030fbedce"
+    },
+    {
+      "path": "sources/ScanSys_manual_ru.pdf",
+      "bytes": 9296395,
+      "sha256": "5fb7d80371765fd01919d0d52cba3950dc0ffab9b43b57d39c075196a09f42bc"
+    },
+    {
+      "path": "theses/keratoconus_all_theses.txt",
+      "bytes": 64356,
+      "sha256": "a34cbf74d74cdfd85bc7315470757092d5e0e6f78e198f9816711485ed0aa9a9"
+    },
+    {
+      "path": "theses/keratoconus_lesson_01_theses.txt",
+      "bytes": 20044,
+      "sha256": "d196cd54dc1194f16c01e0853b983b10c241594050ae26361ec62d3c379c0f39"
+    },
+    {
+      "path": "theses/keratoconus_lesson_02_theses.txt",
+      "bytes": 15571,
+      "sha256": "951616211005ed4549cd4e14bde3ae2b024864780ebd50263bb76bc215be9d71"
+    },
+    {
+      "path": "theses/keratoconus_lesson_03_theses.txt",
+      "bytes": 10161,
+      "sha256": "35483dc64671f7cf78f41ebc2d2e17cb09fca61f9ae82591782d5420f6236c9d"
+    },
+    {
+      "path": "theses/keratoconus_lesson_04_theses.txt",
+      "bytes": 10082,
+      "sha256": "a203c3e46daa8576816dc5d9c17976b89ee15625b3bed25755f5f0ca68c715b5"
+    },
+    {
+      "path": "theses/keratoconus_lesson_05_theses.txt",
+      "bytes": 8498,
+      "sha256": "4869a6b8da4efaf66ba90470c27d9a60a1597ef8a457349baf3f6148f0de10ce"
+    },
+    {
+      "path": "theses/keratoconus_module_01_theses.txt",
+      "bytes": 55858,
+      "sha256": "b6f2d3a9844b49ae49c3ecb2c935de7e0faabb3e8f67765e3bbf7bd1bae3a94a"
+    },
+    {
+      "path": "theses/keratoconus_module_02_theses.txt",
+      "bytes": 8498,
+      "sha256": "4869a6b8da4efaf66ba90470c27d9a60a1597ef8a457349baf3f6148f0de10ce"
+    },
+    {
+      "path": "tools/check_javascript.mjs",
+      "bytes": 555,
+      "sha256": "ea218424d5550f8de653fcc895a0fbf529566d9581ea8b1b141b59fbb8134efc"
+    },
+    {
+      "path": "tools/export_materials.py",
+      "bytes": 9074,
+      "sha256": "7e3cc36c71b0cbc17bb21b1f490b4aefb30056ecc81d7e32b0a996ff6c05c0ab"
+    },
+    {
+      "path": "tools/serve.py",
+      "bytes": 1002,
+      "sha256": "25f105a5d28101db4670999fc6fb77e4c0a665078ca12c1cbe7b6eef187d44b2"
+    },
+    {
+      "path": "tools/verify_project.py",
+      "bytes": 7916,
+      "sha256": "45331f3e013adb9e58cf04cbd5abf3816e3e61794e567564200be58d7a62194c"
+    }
+  ],
+  "manifest_note": "Hashes exclude this manifest itself and transient __pycache__ files."
+}

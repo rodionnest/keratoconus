@@ -1,0 +1,538 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Кератоконус — урок 1</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.lesson-content { display:flex; flex-direction:column; gap:24px; }
+.lesson-toggle { align-self:flex-start; }
+.back-top { position:fixed; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); z-index:10; min-width:48px; min-height:48px; border-radius:24px; box-shadow:0 4px 18px #0003; }
+.wrap { padding-bottom:100px; }
+
+.source-note { grid-column:2; min-width:0; margin:3px 0 7px; padding:8px 10px; border-left:2px solid var(--accent); background:var(--accent-soft); border-radius:4px; font-size:14px; }
+.source-note summary { cursor:pointer; color:var(--accent); }
+.source-note summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.source-note blockquote { margin:10px 0 5px; line-height:1.55; overflow-wrap:anywhere; }
+.source-note .source-locator { margin:0 0 8px; color:var(--muted); font-size:12px; }
+.source-note .source-comment { margin-top:10px; }
+.source-note a { color:var(--accent); overflow-wrap:anywhere; }
+
+button[id^="anki-additions-"] { display:none!important; }
+
+
+.module-toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+.module-exports { padding:14px 16px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--line); }
+.module-export-info { margin:0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.module-exports .actions { align-items:stretch; }
+.module-exports button:disabled { opacity:.5; cursor:not-allowed; }
+.module-exports .toast { margin:0; }
+.toc-help { margin:0; color:var(--muted); font-size:14px; }
+#toc { display:flex; flex-direction:column; gap:12px; }
+.toc-module { border:1px solid var(--line); border-radius:10px; min-width:0; overflow:hidden; }
+.toc-module > .module-toggle { display:block; width:100%; text-align:left; color:var(--fg); border:0; border-radius:0; border-bottom:1px solid var(--line); cursor:pointer; padding:16px 46px 16px 16px; position:relative; background:var(--surface); }
+.toc-module > .module-toggle::after { content:"▸"; position:absolute; right:16px; top:19px; color:var(--accent); font-size:21px; line-height:1; }
+.toc-module > .module-toggle[aria-expanded="true"]::after { content:"▾"; }
+.module-heading { display:inline-flex; flex-direction:column; gap:4px; width:calc(100% - 8px); vertical-align:middle; }
+.module-heading .eyebrow { color:var(--accent); }
+.module-title { color:var(--fg); font-size:17px; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.module-count { color:var(--muted); font-size:13px; font-weight:400; }
+.toc-module > .module-toggle:hover { background:var(--accent-soft); }
+.toc-module > .module-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
+.toc-module .toc { margin:0; padding:4px 16px 12px; }
+.toc-module .toc > li { grid-template-columns:90px minmax(0,1fr); }
+.toc-planned .toc-title { color:var(--muted); }
+.toc-status { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+.thesis-toolbar { border-top:1px solid var(--line); padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.thesis-toolbar .panel-title { flex-basis:100%; }
+@media(max-width:480px) {
+  .toc-module > .module-toggle { padding:14px 40px 14px 12px; }
+  .toc-module .toc { padding-inline:12px; }
+  .toc-module .toc > li { grid-template-columns:1fr; gap:5px; }
+  .module-title { font-size:16px; }
+  .module-toolbar button { flex:1 1 140px; }
+  .module-exports { padding:12px; }
+  .module-exports .actions { flex-direction:column; }
+  .module-exports button { width:100%; }
+}
+
+
+
+/* Layout: one reading column; table of contents and copy-all block on top, then one block per lesson with its own copy button; theses grouped by topic and numbered within the lesson */
+:root {
+  --bg: #f1f4f4;
+  --surface: #f9fbfb;
+  --fg: #1a2224;
+  --muted: #5a676a;
+  --line: #d4dcdd;
+  --accent: #1f6f78;
+  --accent-soft: #d6eaec;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+    --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+  --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px;
+}
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button {
+  font: 500 14px var(--font-body); color: var(--bg); background: var(--accent);
+  border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer;
+}
+button.ghost { color: var(--accent); background: transparent; border: 1px solid var(--accent); padding: 7px 12px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea {
+  width: 100%; box-sizing: border-box; min-height: 120px; resize: vertical;
+  font: 13px/1.5 var(--font-mono); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px;
+}
+.toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.toc li { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.toc li:last-child { border-bottom: 0; }
+.toc .k { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.toc a { color: var(--fg); text-decoration: none; min-width: 0; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.toc .c { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lesson { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; border-top: 2px solid var(--fg); scroll-margin-top: 16px; }
+.lesson-head { display: flex; flex-direction: column; gap: 10px; }
+.lesson-head h2 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.lesson-note { font-size: 14px; color: var(--muted); margin: 0; }
+.groups { display: flex; flex-direction: column; gap: 24px; }
+section { display: flex; flex-direction: column; gap: 8px; }
+h3 { margin: 0; font-size: 13px; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+ol.theses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+ol.theses li { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+ol.theses li:last-child { border-bottom: 0; }
+.n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px; }
+ol.theses li p { margin: 0; min-width: 0; }
+li.old p { color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; margin-left: 6px; white-space: nowrap; }
+.toast { font-size: 14px; color: var(--accent); }
+.top { font-size: 14px; color: var(--accent); text-decoration: none; align-self: flex-start; }
+
+
+/* The book and both reading views live in this file, including their sources. */
+* { box-sizing:border-box; }
+body { overflow-wrap:break-word; }
+a { color:var(--accent); text-underline-offset:3px; }
+.button-link { display:inline-block; padding:9px 14px; border-radius:6px; background:var(--accent); color:var(--bg); font-size:14px; font-weight:500; text-decoration:none; }
+.button-link:hover { filter:brightness(1.1); }
+.lesson-reading { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.toc li { grid-template-columns:4.2em minmax(0,1fr); padding-block:14px; }
+.toc-entry { min-width:0; }
+.toc-title { font-weight:600; }
+.toc-actions { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:5px; font-size:14px; }
+.toc-actions a { color:var(--accent); }
+#reader-view { max-width:840px; padding-top:0; }
+.reader-nav { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; background:var(--bg); border-bottom:1px solid var(--line); font-size:14px; }
+.reader-nav a { text-decoration:none; }
+.reader-nav span { color:var(--muted); white-space:nowrap; }
+.reading-header { margin:32px 0 24px; gap:12px; }
+.reading-header h1 { line-height:1.25; font-size:32px; }
+.reading-contents { display:block; margin-bottom:32px; }
+.reading-contents summary { cursor:pointer; font-weight:500; color:var(--accent); }
+.reading-contents ol { margin-bottom:0; padding-left:24px; }
+.reading-contents li { margin:8px 0; }
+.reading-body { font-size:18px; line-height:1.75; }
+.reading-body h2 { font-size:25px; line-height:1.35; margin:42px 0 18px; scroll-margin-top:85px; }
+.reading-body h3 { font:600 20px/1.4 var(--font-body); text-transform:none; letter-spacing:normal; color:var(--fg); }
+.reading-body p { margin:0 0 19px; }
+.reading-body li { margin:8px 0; }
+.reading-body blockquote { margin:22px 0; padding:16px 20px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 6px 6px 0; }
+.reading-body blockquote p:last-child { margin-bottom:0; }
+.reading-body a { overflow-wrap:anywhere; }
+.reading-body sup { line-height:0; font-size:12px; }
+.reading-body [id] { scroll-margin-top:85px; }
+.reading-body :target { outline:2px solid var(--accent); outline-offset:5px; border-radius:3px; }
+.reading-body .references { padding-left:26px; font-size:15px; line-height:1.6; }
+.table-scroll { max-width:100%; overflow-x:auto; margin:24px 0; border:1px solid var(--line); border-radius:6px; }
+.reading-body table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
+.reading-body th, .reading-body td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+.reading-body th { background:var(--accent-soft); }
+.reading-body tbody tr:last-child td { border-bottom:0; }
+.reader-footer { margin-top:40px; align-items:flex-start; gap:16px; }
+@media (max-width:520px) {
+  .reading-header h1 { font-size:26px; }
+  .reading-body { font-size:17px; line-height:1.7; }
+  .reading-body h2 { font-size:23px; }
+  .reader-nav { font-size:13px; gap:8px; }
+  .reader-nav span { display:none; }
+  .toc li { grid-template-columns:1fr; gap:4px; }
+  .reading-body blockquote { padding:12px 14px; }
+}
+@media print {
+  body { background:#fff; color:#000; }
+  .reader-nav, .reader-footer, .reading-contents, #back-top { display:none!important; }
+  .wrap { max-width:none!important; padding:0; }
+  .reading-body { font-size:11pt; }
+  .table-scroll { overflow:visible; }
+}
+</style></head><body><main class="wrap"><article class="reading" id="read-lesson-1" data-lesson="lesson-1">
+      <nav class="reader-nav" aria-label="Навигация по книге">
+        <a href="../keratoconus_theses.html#top">← Оглавление</a><span>Урок 1</span><a href="../keratoconus_theses.html#lesson-1">Тезисы и Anki →</a>
+      </nav>
+      <header class="reading-header"><div class="eyebrow">Модуль 1 · Болезнь и клинический контекст</div>
+        <h1 tabindex="-1">Урок 1. Определение, диагностика и стадирование кератоконуса</h1>
+        <p class="sub">Редакция текста: 28.11.2026</p>
+      </header>
+      <details class="reading-contents panel"><summary>Содержание урока · 17 разделов</summary><ol><li><a href="#read-lesson-1--chapter-1">1. Как читать экспертный консенсус</a></li><li><a href="#read-lesson-1--chapter-2">2. Что именно называют кератоконусом</a></li><li><a href="#read-lesson-1--chapter-3">3. Распространённость: почему нельзя запомнить одну цифру</a></li><li><a href="#read-lesson-1--chapter-4">4. Что измеряют топография и томография</a></li><li><a href="#read-lesson-1--chapter-5">5. Эпителий: как он меняет видимую форму роговицы</a></li><li><a href="#read-lesson-1--chapter-6">6. Ранние формы и второй глаз</a></li><li><a href="#read-lesson-1--chapter-7">7. Диагноз, тяжесть и система ABCD</a></li><li><a href="#read-lesson-1--chapter-8">8. Как устанавливают прогрессирование</a></li><li><a href="#read-lesson-1--chapter-9">9. Что означает «невоспалительный» кератоконус</a></li><li><a href="#read-lesson-1--chapter-10">10. Аллергия, трение и клинические действия</a></li><li><a href="#read-lesson-1--chapter-11">11. Возраст, дети и раннее рассмотрение CXL</a></li><li><a href="#read-lesson-1--chapter-12">12. Применение перед ортокератологией</a></li><li><a href="#read-lesson-1--chapter-13">Клинические примеры для закрепления</a></li><li><a href="#read-lesson-1--chapter-14">Пять контрольных вопросов</a></li><li><a href="#read-lesson-1--chapter-15">Краткие ответы с объяснениями</a></li><li><a href="#read-lesson-1--chapter-16">Практическое задание</a></li><li><a href="#read-lesson-1--chapter-17">Первоисточники и документы</a></li></ol></details>
+      <div class="reading-body"><p>Основной источник — <strong>Global Consensus on Keratoconus and Ectatic Diseases—Edition 2, 2026</strong> (далее <strong>GC2026</strong>). Английские блоки — цитаты из предоставленного PDF. Сохранены слова и пунктуация; убраны только переносы строк, переносы слов на границе строк и типографские лигатуры PDF. Русские объяснения и учебные выводы цитатами не являются.</p>
+<p>После чтения нужно уметь различать диагноз, тяжесть, прогрессирование и риск; понимать возможности методов обследования; объяснять, почему хорошая острота зрения и нормальная центральная толщина не исключают раннюю болезнь.</p>
+<h2 id="read-lesson-1--chapter-1" tabindex="-1">1. Как читать экспертный консенсус</h2>
+<p>Global Consensus — международное соглашение об определении, диагностике, стадировании и лечении кератоконуса и других эктазий. Вторую редакцию опубликовали в Cornea в 2026 году; проект возглавили J. A. P. Gomes, F. Hafezi и R. Ambrósio Jr. Участвовали 128 офтальмологов: три главных координатора и 125 экспертов в семи панелях; были представлены 12 международных обществ. Это описание состава работы, а не показатель достоверности каждого её положения. [<a href="#read-lesson-1--source-1">S1</a>, с. 1–4]</p>
+<p>Метод Де́льфи, с ударением на первом слоге, возник в RAND в 1950-х годах. Его раннее описание опубликовано Dalkey и Helmer в 1963 году. Эксперты независимо отвечают на вопросы, получают обобщённые ответы группы и могут пересмотреть свою позицию в следующем раунде. Анонимность уменьшает давление авторитета и влияние наиболее активных участников. В модифицированный вариант могут включаться обзор литературы и очное обсуждение; единого обязательного набора модификаций нет. [<a href="#read-lesson-1--source-3">S3</a>]</p>
+<p>В GC2026 использовались четыре раунда анкетирования и очная встреча. Согласие засчитывали, когда один вариант выбирали не менее двух третей соответствующей панели:</p>
+<blockquote>
+<p>The consensus threshold was defined as at least two-thirds agreement.</p>
+</blockquote>
+<p><em>GC2026, с. 2, Abstract — Methods.</em></p>
+<p>Две трети — заранее выбранное правило голосования, а не вероятность истинности утверждения. Отсутствие консенсуса означает недостаточное согласие; оно не доказывает, что обсуждаемое действие бесполезно или ошибочно.</p>
+<blockquote>
+<p>As with all Delphi-based consensus initiatives, the recommendations presented reflect expert agreement rather than uniform evidence derived from randomized or prospective studies. Where available, published literature informed the statements; where evidence is limited or evolving, expert clinical judgment was used.</p>
+</blockquote>
+<p><em>GC2026, с. 4, Methods — Selection of Expert Panel.</em></p>
+<p>Ограничения метода связаны с составом панели, формулировками вопросов, выбранным порогом и потерями участников между раундами. Если несогласные чаще прекращают участие, итоговое согласие может увеличиться без реального сближения взглядов. Это потенциальный источник смещения, а не установленный факт о данном консенсусе.</p>
+<p>При чтении любой рекомендации задавай три вопроса: на каких данных она основана, насколько надёжны эти данные и применимы ли они к моему пациенту. Проспективный сбор данных полезен, но сам по себе не устраняет отсутствие контроля, ошибки измерения или смешение факторов.</p>
+<h2 id="read-lesson-1--chapter-2" tabindex="-1">2. Что именно называют кератоконусом</h2>
+<p>Эктазия — патологическое изменение формы роговицы с её выпячиванием и нарушением структурной устойчивости. Не всякая тонкая роговица является эктазией, и не всякая эктазия является кератоконусом.</p>
+<blockquote>
+<p>Keratoconus was defined as a primary, bilateral, typically asymmetrical corneal ectasia, characterized by progressive steepening of the cornea and a cone-apex–centered thinning.</p>
+</blockquote>
+<p><em>GC2026, с. 4, Results — Group 1.</em></p>
+<p>«Первичная» отличает кератоконус от вторичных эктазий, например после хирургического изменения роговицы. «Двусторонняя, обычно асимметричная» означает возможность резко различающейся выраженности изменений. «Укручение» — увеличение кривизны, то есть уменьшение радиуса. Истончение оценивают пространственно, вместе с локализацией конуса.</p>
+<p>Характер истончения помогает различать первичные эктазии:</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Характерный рисунок истончения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кератоконус</td>
+<td>Центральный или парацентральный</td>
+</tr>
+<tr>
+<td>Пеллюцидная маргинальная дегенерация</td>
+<td>Периферический</td>
+</tr>
+<tr>
+<td>Кератоглобус</td>
+<td>Диффузный</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Among the primary ectasias, keratoconus is differentiated by its characteristic pattern of central or paracentral thinning, in contrast to the peripheral thinning seen in pellucid marginal degeneration or the diffuse thinning in keratoglobus.</p>
+</blockquote>
+<p><em>GC2026, с. 6, Results — Group 1.</em></p>
+<p>Это ориентиры дифференциальной диагностики. Изолированной цветной карты или одного значения толщины для окончательного разграничения недостаточно.</p>
+<p>В консенсусе 2015 года обязательные диагностические находки были сформулированы как «Abnormal posterior elevation», «Abnormal corneal thickness distribution» и «Clinical noninflammatory corneal thinning». [<a href="#read-lesson-1--source-2">S2</a>, с. 364, Table 2]</p>
+<p>Редакция 2026 года описывает четыре основных критерия:</p>
+<blockquote>
+<p>The major diagnostic criteria for clinical keratoconus are an abnormal steepening of the anterior and/or posterior corneal surfaces, an abnormal corneal thickness profile, classic slit-lamp biomicroscopic signs, and a decline in CDVA.</p>
+</blockquote>
+<p><em>GC2026, с. 4.</em></p>
+<p>То есть патологическую кривизну передней и/или задней поверхности, патологический профиль толщины, классические биомикроскопические признаки и снижение корригированной остроты зрения вдаль — CDVA. Но последние два признака не обязательны:</p>
+<blockquote>
+<p>Although these 4 criteria were considered “major criteria,” the last 2 are not mandatory for the diagnosis of keratoconus, especially in the early stages of the disease.</p>
+</blockquote>
+<p><em>GC2026, с. 8, Table 3.</em></p>
+<p>Следовательно, <strong>визус 1,0 и отсутствие классических признаков на щелевой лампе не исключают ранний кератоконус</strong>. Не следует соединять формулировки разных редакций в собственный набор «обязательных критериев» или превращать перечисление в правило «любые два из четырёх».</p>
+<h2 id="read-lesson-1--chapter-3" tabindex="-1">3. Распространённость: почему нельзя запомнить одну цифру</h2>
+<p>Распространённость показывает долю людей с заболеванием, заболеваемость — число новых случаев за определённое время. Возраст постановки диагноза не равен возрасту начала болезни.</p>
+<p>В классической работе Kennedy и соавторов распространённость в округе Олмстед составляла 54,5 на 100 000, примерно 1:1835; средняя ежегодная заболеваемость — 2,0 на 100 000. Это исследование выявленных случаев за 1935–1982 годы, а не современный томографический скрининг. [<a href="#read-lesson-1--source-4">S4</a>]</p>
+<p>В нидерландской работе Godefrooij и соавторов, использовавшей страховую базу 4,4 млн человек, расчётная распространённость составляла 265 на 100 000, примерно 1:375. Заболеваемость 13,3 на 100 000 в год относилась к возрасту 10–40 лет. Распространённость вычисляли по заболеваемости, возрасту диагностики и ожидаемой продолжительности жизни; всех участников томографически не обследовали. [<a href="#read-lesson-1--source-5">S5</a>]</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Исследование</th>
+<th>Результат</th>
+<th>Ограничение переноса</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kennedy, США</td>
+<td>54,5 на 100 000</td>
+<td>Историческая клиническая выявляемость</td>
+</tr>
+<tr>
+<td>Godefrooij, Нидерланды</td>
+<td>265 на 100 000</td>
+<td>Расчёт по регистрационным данным</td>
+</tr>
+<tr>
+<td>Hashemi, Шахруд, Иран</td>
+<td>0,76%</td>
+<td>Популяционная выборка 40–64 лет</td>
+</tr>
+<tr>
+<td>Millodot, Иерусалим</td>
+<td>2,34%</td>
+<td>Добровольцы из студенческой популяции</td>
+</tr>
+</tbody>
+</table></div>
+<p>В иранской работе отдельно учитывали клинический кератоконус и forme fruste; в иерусалимской — использовали собственное сочетание топографических критериев. Эти числа описывают конкретные выборки и определения случая. [<a href="#read-lesson-1--source-6">S6</a>, <a href="#read-lesson-1--source-7">S7</a>]</p>
+<p>В британской работе Pearson выявляемая заболеваемость среди пациентов азиатского происхождения была выше, чем среди белых пациентов той же возрастной группы. Такие наблюдения поддерживают значение популяционных различий, но не позволяют объяснить их одним генетическим или средовым фактором. [<a href="#read-lesson-1--source-8">S8</a>]</p>
+<p>Компьютерная визуализация позволяет выявлять изменения, неочевидные при обычном осмотре. Однако фраза «старые оценки занижены в несколько раз» требует уточнения: различаются методы, популяции и критерии. Одно сравнение исследований не доказывает ни точный размер исторического недоучёта, ни реальное увеличение частоты заболевания.</p>
+<p><strong>Данные по России существуют.</strong> В Ural Eye Studies исследовали детей, взрослых и пожилых жителей Башкортостана. Поэтому прежнее утверждение об отсутствии российских популяционных данных неверно. При этом авторы использовали операционное определение через кератометрическое значение ≥48 D хотя бы на одном глазу. Такое определение не эквивалентно полноценной диагностике эктазии. Работа региональная; переносить её показатели на всю Россию без оговорок нельзя. [<a href="#read-lesson-1--source-9">S9</a>]</p>
+<h2 id="read-lesson-1--chapter-4" tabindex="-1">4. Что измеряют топография и томография</h2>
+<p>Плацидо-топография анализирует отражение колец от передней оптической поверхности. Она описывает переднюю кривизну и её распределение; результат зависит в том числе от качества слёзной плёнки. Заднюю поверхность такой метод не измеряет.</p>
+<p>Шаймпфлюг-томография и соответствующие системы ОКТ переднего отрезка реконструируют переднюю и заднюю поверхности и распределение толщины. Томограф способен рассчитывать карты передней кривизны, но это не делает данные разных устройств взаимозаменяемыми. Наличие «ОКТ» в названии прибора также не означает, что конкретный протокол выполняет полный томографический анализ и эпителиальное картирование. [<a href="#read-lesson-1--source-2">S2</a>]</p>
+<p>ScanSys — Шаймпфлюг-томограф. В предоставленном руководстве описаны камеры Scheimpflug, трёхмерная модель и карты передней и задней элевации. Его стандартная пахиметрия отражает общую толщину роговицы; отдельную эпителиальную карту из такой карты толщины получить нельзя. [<a href="#read-lesson-1--source-10">S10</a>, с. 29, 93–95]</p>
+<p><strong>Элевация — относительная высота поверхности по отношению к выбранной поверхности сравнения.</strong> Её величина зависит от типа и настроек этой поверхности. Она не равна кривизне и не является прямым измерением механической прочности. На ScanSys для интерпретации нужно учитывать выбранное контрольное тело и область расчёта. [<a href="#read-lesson-1--source-10">S10</a>]</p>
+<h2 id="read-lesson-1--chapter-5" tabindex="-1">5. Эпителий: как он меняет видимую форму роговицы</h2>
+<p>Эпителий способен перераспределять толщину и частично сглаживать неровности подлежащей поверхности. При выраженном кератоконусе часто наблюдается тонкая зона над конусом и более толстый окружающий ободок — «бублик». Такой рисунок описан в первичных работах Reinstein с очень высокочастотным ультразвуком. [<a href="#read-lesson-1--source-11">S11</a>]</p>
+<p>Этот механизм помогает понять четыре положения. Во-первых, передняя поверхность не обязательно повторяет стромальную неровность в полном объёме. Во-вторых, тонкий эпителий над конусом может дополнительно уменьшать общую толщину в этой зоне. В-третьих, более толстый ободок способен усиливать пространственный контраст толщины. В-четвёртых, выраженность и расположение изменений варьируют; «бублик» не является обязательным признаком каждой ранней формы.</p>
+<p>Заднюю поверхность не покрывает передний многослойный эпителий, поэтому его компенсаторный рисунок её непосредственно не сглаживает. Однако называть её «голой стромой» анатомически неверно: сзади находятся десцеметова мембрана и эндотелий. И задняя элевация остаётся расчётным геометрическим показателем со своими погрешностями.</p>
+<p>Сегментация на специализированном ОКТ позволяет оценить эпителиальный и стромальный компоненты отдельно. Но утверждение «стромальная толщина всегда специфичнее общей» слишком категорично: диагностическая эффективность зависит от прибора, метрики, порога и определения раннего заболевания.</p>
+<p>Dutra и соавторы в 2025 году сравнили 100 контрольных глаз, 50 глаз с субклиническим и 50 с манифестным кератоконусом. Региональные эпителиальные показатели плохо отличали субклиническую группу от контроля. Лучший из обсуждаемых относительных эпителиальных показателей, SN–IT, имел AUROC 0,68. Ряд Шаймпфлюг-показателей и региональной толщины стромы работал лучше. Это результат данной выборки и методики, а не доказательство бесполезности любого эпителиального анализа. [<a href="#read-lesson-1--source-12">S12</a>]</p>
+<p>Практический вывод: <strong>эпителиальная карта дополняет обследование; нормальная карта не закрывает вопрос о ранней эктазии</strong>. Нормальная центральная или минимальная толщина тоже не исключает пространственно патологического рисунка. Оценивать нужно сочетание признаков.</p>
+<h2 id="read-lesson-1--chapter-6" tabindex="-1">6. Ранние формы и второй глаз</h2>
+<p>При установленном кератоконусе одного глаза второй требует внимательного обследования. Возможное отсутствие выявляемых изменений не подтверждает его абсолютную невосприимчивость к эктазии, но и не позволяет автоматически записать ему кератоконус.</p>
+<p>Отдельный термин GC2026 — suspicious keratoconus:</p>
+<blockquote>
+<p>Suspicious keratoconus was defined as an eye (or both eyes) showing some clinical features suggestive of keratoconus, but without sufficient anterior or posterior corneal curvature abnormalities to establish a definitive diagnosis.</p>
+</blockquote>
+<blockquote>
+<p>Notably, in this case, the fellow eye does not exhibit clinical signs of keratoconus.</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<p>В этой конкретной формулировке на парном глазу нет клинического кератоконуса. Поэтому термин нельзя механически использовать как синоним внешне нормального парного глаза при уже установленной болезни другого глаза.</p>
+<p>Термины subclinical и forme fruste используются неодинаково. В Discussion авторы отмечают:</p>
+<blockquote>
+<p>Although the panel was unable to reach consensus on formal definitions for the terms “subclinical keratoconus” and “forme fruste keratoconus,” it was agreed that these terms retain clinical relevance and may continue to be used to describe preclinical stages of the disease.</p>
+</blockquote>
+<p><em>GC2026, с. 16.</em></p>
+<p>На с. 6 описано употребление этих терминов применительно к прогрессирующему и непрогрессирующему состоянию. Это нельзя превращать в универсальное диагностическое правило: формального согласованного определения авторы не получили.</p>
+<p>При анализе второго глаза оценивают заднюю поверхность, положение наиболее тонкой точки, распределение толщины, переднюю асимметрию и качество сканов. Выраженная межглазная асимметрия усиливает подозрение, но не устанавливает диагноз сама по себе.</p>
+<p>Дополнительные сведения дают аберрометрия, эпителиальные карты и биомеханика. Вертикальная кома характеризует оптическую асимметрию, но не специфична для одной причины. BAD-D — показатель конкретной программной системы Pentacam; Corvis ST оценивает деформационный ответ роговицы. В исследовании Ambrósio объединение томографических и биомеханических данных улучшало различение исследованных групп. Это не даёт права переносить чужие пороги на ScanSys или считать один индекс окончательным диагнозом. [<a href="#read-lesson-1--source-13">S13</a>]</p>
+<p>При выраженной асимметрии полезно уточнять, какой глаз, какой рукой и насколько интенсивно пациент трёт, а также есть ли давление на глаз во сне. В исследовании Mazharian такие привычки ассоциировались с асимметрией. Исследование «случай–контроль» не доказывает, что положение во сне объясняет заболевание каждого пациента или что его изменение гарантирует стабилизацию. [<a href="#read-lesson-1--source-14">S14</a>]</p>
+<h2 id="read-lesson-1--chapter-7" tabindex="-1">7. Диагноз, тяжесть и система ABCD</h2>
+<p>Диагноз отвечает на вопрос о наличии болезни. Тяжесть описывает состояние сейчас. Прогрессирование — установленное изменение во времени. Риск — вероятность будущего изменения. Они не взаимозаменяемы: лёгкий кератоконус может прогрессировать, а выраженный — оставаться стабильным на наблюдаемом отрезке.</p>
+<p>ABCD описывает четыре компонента:</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Компонент</th>
+<th>Что оценивается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Передний радиус кривизны в зоне диаметром 3 мм, центрированной на наиболее тонкой точке</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Задний радиус кривизны в соответствующей зоне</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Минимальная толщина роговицы</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Наилучшая корригированная острота зрения вдаль</td>
+</tr>
+</tbody>
+</table></div>
+<p>Каждому компоненту присваивается отдельная степень 0–4. Показатель D должен опираться на клиническое измерение зрения. A и B не являются синонимами Kmax. [<a href="#read-lesson-1--source-15">S15</a>]</p>
+<p>GC2026 предложил дополнительную общую градацию:</p>
+<blockquote>
+<p>Patients who meet the definition of keratoconus can be stratified into mild, moderate, and severe disease categories as shown in the new proposed keratoconus severity staging (Table 2), which is based on the Belin ABCD classification.</p>
+</blockquote>
+<p><em>GC2026, с. 8, Table 3.</em></p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Общая тяжесть</th>
+<th>Сочетание компонентов ABCD по Table 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Лёгкая</td>
+<td>Все 0 либо один компонент 1, остальные 0</td>
+</tr>
+<tr>
+<td>Умеренная</td>
+<td>Любое сочетание, не соответствующее лёгкой или тяжёлой</td>
+</tr>
+<tr>
+<td>Тяжёлая</td>
+<td>Хотя бы один компонент 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>GC2026, с. 7, Table 2.</em></p>
+<p>Стадирование предполагает уже установленный диагноз. A0B0C0D0 не доказывает отсутствие болезни, а классификация тяжести не заменяет ABCD Progression Display и сравнение визитов.</p>
+<h2 id="read-lesson-1--chapter-8" tabindex="-1">8. Как устанавливают прогрессирование</h2>
+<p>Слово «прогрессирующий» в общем определении кератоконуса не означает обязательного ухудшения на каждом визите.</p>
+<p>В консенсусе 2015 года основой было устойчивое изменение как минимум двух из трёх направлений: передняя кривизна, задняя кривизна, истончение и/или изменение распределения толщины от периферии к наиболее тонкой точке. Ключевой фрагмент:</p>
+<blockquote>
+<p>a consistent change in at least 2 of the following parameters</p>
+</blockquote>
+<p><em>GC2015, с. 363, Definition of Ectasia Progression.</em> [<a href="#read-lesson-1--source-2">S2</a>]</p>
+<p>Величина изменения должна превышать нормальный шум измерительной системы. В GC2026 названы следующие основные критерии:</p>
+<blockquote>
+<p>The main criteria for defining keratoconus progression include significant, consistent, measurable changes in anterior curvature, posterior curvature, corneal thinnest pachymetry (corneal thinning), and deterioration in visual acuity.</p>
+</blockquote>
+<blockquote>
+<p>Although these 4 criteria were considered as “major criteria,” the deterioration in visual acuity is not mandatory for the diagnosis of progression.</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<p>Не следует ждать падения визуса, если структурная динамика уже убедительна. Вместе с тем ухудшение зрения требует выяснения причины: оно не автоматически означает усиление эктазии.</p>
+<p>Kmax остаётся полезным показателем с ограничениями:</p>
+<blockquote>
+<p>A substantial majority of panelists (92%) agreed that Kmax has low repeatability and reproducibility in evaluating keratoconus progression.</p>
+</blockquote>
+<blockquote>
+<p>Nevertheless, 75% of panelists still use Kmax in their clinical practices for this purpose, and 67% consider Kmax as a relevant parameter for evaluating progression.</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<blockquote>
+<p>The anterior radius of curvature demonstrates better reproducibility and repeatability than Kmax.</p>
+</blockquote>
+<p><em>GC2026, с. 8, Table 3.</em></p>
+<p>Нельзя объявлять Kmax бесполезным. Но его стабильность не доказывает стабильность задней поверхности и пахиметрии, а небольшое увеличение не доказывает прогрессирование без оценки шума.</p>
+<blockquote>
+<p>There was consensus that central corneal pachymetry should not be used as a standalone parameter for assessing progression.</p>
+</blockquote>
+<p><em>GC2026, с. 9.</em></p>
+<p>Центральная и минимальная толщина — разные величины. Кроме того, «пахиметрическая прогрессия» на одном скане может обозначать пространственный прирост толщины к периферии, а не ухудшение заболевания во времени.</p>
+<p>Для сопоставления визитов нужны качественные исследования, согласованные условия, желательно один прибор и учёт контактных линз и поверхности глаза. Повторяемость оценивает разброс повторных измерений в сходных условиях; воспроизводимость — при изменении условий. Универсального порога, одинаково подходящего любому прибору и любой стадии, из приведённых формулировок не следует.</p>
+<p>Учебный пример: Kmax изменился с 48,6 до 48,9 D. Разница 0,3 D сама по себе ещё ничего не решает: нужны сведения о качестве, повторных сканах и других параметрах. Если одновременно убедительно меняются задняя поверхность и минимальная пахиметрия, стабильный визус не отменяет выявленную динамику.</p>
+<h2 id="read-lesson-1--chapter-9" tabindex="-1">9. Что означает «невоспалительный» кератоконус</h2>
+<p>Историческое определение подчёркивает отсутствие типичной картины воспалительного кератита. Его нельзя понимать как абсолютное отсутствие иммунных клеток или любых воспалительных механизмов. Инфильтрат и неоваскуляризация не являются обязательными проявлениями неосложнённого кератоконуса; их обнаружение требует оценки сопутствующего процесса.</p>
+<p>Lema и Durán сравнили слезу 28 пациентов с кератоконусом и 20 контрольных участников и обнаружили повышенные концентрации IL-6, TNF-α и MMP-9. Это результат группового сравнения; он не означает, что все три маркера обязательно повышены у каждого пациента. [<a href="#read-lesson-1--source-16">S16</a>]</p>
+<p>IL-6 и TNF-α — цитокины; MMP-9 — матриксная металлопротеиназа, желатиназа B. Их изменения поддерживают возможность участия воспалительных и протеолитических путей. Но концентрация вещества в слезе не доказывает, что именно оно непосредственно разрушило строму или является первичной причиной заболевания.</p>
+<blockquote>
+<p>Inflammation may contribute to keratoconus pathogenesis.</p>
+</blockquote>
+<p><em>GC2026, с. 10, Table 4.</em></p>
+<blockquote>
+<p>Further, inflammation was thought to have a role in the pathogenesis of keratoconus (100% consensus).</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<p>Единогласие касается возможной роли механизма. Из него нельзя вывести доказанную эффективность противовоспалительного лечения против эктазии. Обнаружение MMP-9 не обосновывает назначение ингибитора MMP как доказанного способа остановки болезни. Биомаркер, механизм и эффективное лечение — три отдельных уровня доказательств.</p>
+<h2 id="read-lesson-1--chapter-10" tabindex="-1">10. Аллергия, трение и клинические действия</h2>
+<p>В консенсусе факторами риска признаны трение глаз, семейный анамнез, аллергические заболевания глаз и атопия:</p>
+<blockquote>
+<p>Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus.</p>
+</blockquote>
+<p><em>GC2026, с. 9.</em></p>
+<p>Атопия не тождественна активному аллергическому заболеванию глаз. Для пациента важно установить, есть ли зуд и что поддерживает трение. Вопрос «трёте ли глаза?» полезно дополнить уточнениями: когда, как долго, с каким усилием и какой стороной пальцев или кисти.</p>
+<blockquote>
+<p>Consensus also emerged around nonsurgical measures to reduce the risk of progression, including the use of topical antiallergic medications, lubricants to alleviate itch and improve comfort, and patient education to prevent eye rubbing.</p>
+</blockquote>
+<blockquote>
+<p>In Round 2, the recommendation to avoid eye rubbing achieved complete consensus (100%).</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<p>Противоаллергическое лечение назначают при соответствующем заболевании, слезозаменители — с учётом состояния поверхности и симптомов. Их цель включает контроль зуда и снижение потребности тереть глаза. Это не равнозначно доказательству, что капли сами по себе стабилизируют роговицу.</p>
+<blockquote>
+<p>Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus.</p>
+</blockquote>
+<p><em>GC2026, с. 11, Table 5.</em></p>
+<p>При установленном прогрессировании контроль аллергии и привычек проводят одновременно с решением вопроса о стабилизации. Обещание пациента больше не тереть глаза не заменяет оценки показаний к CXL.</p>
+<h2 id="read-lesson-1--chapter-11" tabindex="-1">11. Возраст, дети и раннее рассмотрение CXL</h2>
+<p>Более молодой возраст повышает настороженность, но не задаёт неизбежную траекторию. В регистровом исследовании Ferdi изучили 3994 нелеченых глаза 2283 пациентов: молодой возраст и более высокий исходный Max-K были наиболее полезными исходными предикторами ухудшения. Это вероятностные связи. [<a href="#read-lesson-1--source-17">S17</a>]</p>
+<p>В работе Léoni-Mesplié дети чаще имели тяжёлую стадию при диагнозе: стадия 4 — у 27,8% против 7,8% взрослых. Однако после диагностики прогрессирование встречалось не чаще; когда оно происходило, изменения у детей были быстрее. Выборка специализированного центра не описывает всех детей с кератоконусом. [<a href="#read-lesson-1--source-18">S18</a>]</p>
+<p>В исследовании Chatzis и Hafezi прогрессировали 52 из 59 глаз детей и подростков 9–19 лет — 88%. Это известное число относится к конкретной ретроспективной когорте, а не к универсальному годовому риску для любого ребёнка. [<a href="#read-lesson-1--source-19">S19</a>]</p>
+<p>GC2026 предлагает дополнительное обследование детей с астигматизмом:</p>
+<blockquote>
+<p>Complementary examinations (beyond clinical history, slit-lamp examination, and visual acuity assessment) should be considered, particularly in children aged between 6 and 18 years who present with astigmatism greater than 2 D in subjective refraction, taking into account local health care resources, access to care, and socioeconomic factors.</p>
+</blockquote>
+<blockquote>
+<p>There was consensus that children with corneal astigmatism exceeding 2 D should undergo Placido disk topography and/or corneal tomography (Scheimpflug imaging or AS-OCT) for further evaluation.</p>
+</blockquote>
+<p><em>GC2026, с. 7.</em></p>
+<p>Это две разные формулировки: субъективный рефракционный цилиндр и роговичный астигматизм не взаимозаменяемы. Порог более 2 D не является диагностическим критерием кератоконуса и не запрещает обследовать ребёнка с меньшим цилиндром при других подозрительных признаках.</p>
+<p>По поводу лечения:</p>
+<blockquote>
+<p>CXL should be considered upon diagnosis without waiting for progression in pediatric patients with confirmed topographic or tomographic keratoconus.</p>
+</blockquote>
+<p><em>GC2026, с. 11, Table 5.</em></p>
+<p>Следует рассмотреть CXL при подтверждённом заболевании; это не автоматическое вмешательство при сомнительной карте.</p>
+<blockquote>
+<p>For pediatric keratoconus with documented progression, epi-off CXL was the preferred approach.</p>
+</blockquote>
+<blockquote>
+<p>However, no consensus emerged for pediatric keratoconus without documented progression: 46% preferred monitoring, 33% favored epi-off CXL, and 20% supported epi-on CXL.</p>
+</blockquote>
+<p><em>GC2026, с. 10.</em></p>
+<p>Таким образом, подтверждённое прогрессирование и высокий риск без документированной динамики — разные ситуации. Протокол зависит от возраста, толщины, состояния роговицы, сотрудничества ребёнка, доступной системы и её инструкции. Все варианты epi-on или epi-off нельзя считать одной одинаковой процедурой.</p>
+<h2 id="read-lesson-1--chapter-12" tabindex="-1">12. Применение перед ортокератологией</h2>
+<p>Обследование кандидата на ОК-линзы одновременно даёт возможность проверить роговицу на признаки эктазии. Исходная качественная топография нужна для описания формы, планирования и последующего сравнения; производитель Paragon также включает её в описание подбора. Это практический стандарт обследования в данном курсе, а не утверждение об одинаковой нормативной обязанности для всех изделий и стран. [<a href="#read-lesson-1--source-20">S20</a>]</p>
+<p>Если исходная топография подозрительна, одной повторной рефракции недостаточно. Следует оценить качество карты и поверхность, выполнить томографию обоих глаз и разобраться в причине асимметрии до начала изменения формы роговицы линзой. Нормальная передняя карта не даёт данных о задней поверхности.</p>
+<p>При уже используемых линзах изменения формы могут быть индуцированы коррекцией. Поэтому сравнение требует учёта линзового анамнеза и восстановления измеряемой формы; единый срок отмены для всех линз и пациентов здесь не устанавливается.</p>
+<p>Ребёнок с атопией, привычным трением и нарастающим косым астигматизмом имеет сочетание признаков, усиливающих подозрение. Практический вывод из материала урока — обследовать роговицу, включая томографию, вместо ограничения очередной заменой цилиндра. Сам косой астигматизм диагнозом не является.</p>
+<h2 id="read-lesson-1--chapter-13" tabindex="-1">Клинические примеры для закрепления</h2>
+<p><strong>Случай А.</strong> 14 лет, цилиндр за год увеличился, CDVA 1,0, щелевая лампа без классических признаков. Хороший визус не исключает раннюю эктазию. Нужны качественные исследования обеих роговиц и оценка поверхности. При подтверждении кератоконуса отсутствие старых томограмм означает недокументированную динамику, а не доказанную стабильность. У ребёнка вопрос о CXL обсуждают уже при подтверждении диагноза.</p>
+<p><strong>Случай Б.</strong> У взрослого Kmax почти прежний, но на качественных сопоставимых исследованиях устойчиво меняются задняя поверхность и минимальная толщина сверх ожидаемого разброса. Стабильный Kmax не позволяет назвать заболевание стабильным. Нужно оценить согласованность изменений и исключить технические и обратимые причины.</p>
+<p><strong>Случай В.</strong> У кандидата на ОК-линзы умеренная асимметрия передней карты и нормальная эпителиальная карта. Это не даёт основания исключить ранний кератоконус. Следующий шаг — качественная томография и совокупная интерпретация. Ни нормальный эпителий, ни один патологический индекс не решают вопрос самостоятельно.</p>
+<h2 id="read-lesson-1--chapter-14" tabindex="-1">Пять контрольных вопросов</h2>
+<ol>
+<li>Что означает порог согласия две трети и чего он не означает?</li>
+<li>Можно ли исключить ранний кератоконус при CDVA 1,0, нормальной центральной толщине и отсутствии классических биомикроскопических признаков?</li>
+<li>Почему нормальная эпителиальная карта не является достаточным отрицательным тестом?</li>
+<li>Чем отличаются тяжесть, прогрессирование и риск прогрессирования?</li>
+<li>Почему формулировка «ребёнку следует рассмотреть CXL при диагнозе» не означает «каждому ребёнку немедленно выполнить один и тот же протокол»?</li>
+</ol>
+<h2 id="read-lesson-1--chapter-15" tabindex="-1">Краткие ответы с объяснениями</h2>
+<p>1 — это правило принятия согласованной позиции панели, а не вероятность истины. 2 — нет: перечисленные признаки не охватывают ранние структурные изменения. 3 — чувствительность зависит от стадии, определения случая и метода; в ранней болезни характерная перестройка может отсутствовать. 4 — состояние сейчас, изменение за интервал и вероятность будущего изменения соответственно. 5 — требуется подтверждённое заболевание и индивидуальная оценка; при отсутствии документированного прогрессирования единой тактики участники не выбрали.</p>
+<h2 id="read-lesson-1--chapter-16" tabindex="-1">Практическое задание</h2>
+<p>Возьми два обезличенных исследования одного глаза на своём приборе. Запиши: даты и прибор; качество; линзовый анамнез; Kmax и доступные радиусы/зональные показатели; минимальную толщину; переднюю и заднюю поверхности; CDVA. Отдельно укажи, что на распечатке обозначает пространственное распределение, а что действительно сравнивает даты.</p>
+<p>Сформулируй заключение в четыре строки: <strong>диагноз — тяжесть — динамика — следующий шаг</strong>. Если данных недостаточно, напиши, каких именно. Учебная цель — обосновать вывод и его пределы, а не обязательно объявить прогрессирование.</p>
+<h2 id="read-lesson-1--chapter-17" tabindex="-1">Первоисточники и документы</h2>
+<ul>
+<li id="read-lesson-1--source-1"><strong>S1.</strong> Gomes JAP, Hafezi F, Ambrósio R Jr et al. Global Consensus on Keratoconus and Ectatic Diseases—Edition 2. Cornea. 2026. <a href="https://doi.org/10.1097/ICO.0000000000004170" target="_blank" rel="noopener noreferrer">DOI: 10.1097/ICO.0000000000004170</a>. Цитаты сверены с предоставленным PDF, 21 с.; номера страниц относятся к нему.</li>
+<li id="read-lesson-1--source-2"><strong>S2.</strong> Gomes JAP et al. Global Consensus on Keratoconus and Ectatic Diseases. Cornea. 2015;34:359–369. <a href="https://doi.org/10.1097/ICO.0000000000000408" target="_blank" rel="noopener noreferrer">DOI: 10.1097/ICO.0000000000000408</a>. <a href="https://www.gzzoc.org.cn/sites/zoc.live1.sysucloud2.sysu.edu.cn/files/2025-10/yuanzhuijiaomojijiaomokuozhangquanqiugongshi.pdf" target="_blank" rel="noopener noreferrer">Полный текст</a>.</li>
+<li id="read-lesson-1--source-3"><strong>S3.</strong> Dalkey N, Helmer O. An Experimental Application of the DELPHI Method to the Use of Experts. Management Science. 1963;9:458–467. <a href="https://doi.org/10.1287/mnsc.9.3.458" target="_blank" rel="noopener noreferrer">DOI</a>. История разработки: <a href="https://www.rand.org/content/dam/rand/pubs/monograph_reports/2007/MR1626.pdf" target="_blank" rel="noopener noreferrer">RAND, Shaping the Next One Hundred Years</a>, раздел о Delphi.</li>
+<li id="read-lesson-1--source-4"><strong>S4.</strong> Kennedy RH, Bourne WM, Dyer JA. A 48-year clinical and epidemiologic study of keratoconus. Am J Ophthalmol. 1986;101:267–273. <a href="https://pubmed.ncbi.nlm.nih.gov/3513592/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-5"><strong>S5.</strong> Godefrooij DA et al. Age-specific Incidence and Prevalence of Keratoconus: A Nationwide Registration Study. Am J Ophthalmol. 2017;175:169–172. <a href="https://doi.org/10.1016/j.ajo.2016.12.015" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://researchinformation.umcutrecht.nl/en/publications/age-specific-incidence-and-prevalence-of-keratoconus-a-nationwide/" target="_blank" rel="noopener noreferrer">страница авторского учреждения</a>.</li>
+<li id="read-lesson-1--source-6"><strong>S6.</strong> Hashemi H et al. Prevalence of keratoconus in a population-based study in Shahroud. <a href="https://pubmed.ncbi.nlm.nih.gov/24042484/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-7"><strong>S7.</strong> Millodot M et al. Prevalence and associated factors of keratoconus in Jerusalem: a cross-sectional study. <a href="https://pubmed.ncbi.nlm.nih.gov/21401417/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-8"><strong>S8.</strong> Pearson AR et al. Does ethnic origin influence the incidence or severity of keratoconus? <a href="https://pubmed.ncbi.nlm.nih.gov/11040911/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-9"><strong>S9.</strong> Bikbov MM et al. Prevalence and Associations of Keratoconus Among Children, Adults, and Elderly in the Population-Based Ural Eye Studies. <a href="https://pubmed.ncbi.nlm.nih.gov/38117599/" target="_blank" rel="noopener noreferrer">PubMed</a>; <a href="https://doi.org/10.1097/APO.0000000000000639" target="_blank" rel="noopener noreferrer">DOI</a>. Для этой части использовано описание методов в авторском резюме; противоречивые числовые данные детской группы из резюме не воспроизводятся.</li>
+<li id="read-lesson-1--source-10"><strong>S10.</strong> Руководство по эксплуатации Scansys.pdf, предоставленный документ, 141 с.; проверены с. 29, 93–95. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2db136c6797c8191acc0936b9da78a66_e57a514a1f408191924a099f3a909b90&amp;account_id=personal" target="_blank" rel="noopener noreferrer">Документ</a>.</li>
+<li id="read-lesson-1--source-11"><strong>S11.</strong> Reinstein DZ et al. Epithelial, stromal, and total corneal thickness in keratoconus: three-dimensional display with Artemis very-high frequency digital ultrasound. J Refract Surg. 2010;26:259–271. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3655809/" target="_blank" rel="noopener noreferrer">Полный текст</a>. Связанное первичное описание компенсации: Reinstein DZ et al. Corneal epithelial thickness profile in the diagnosis of keratoconus. 2009. <a href="https://pubmed.ncbi.nlm.nih.gov/19662917/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-12"><strong>S12.</strong> Dutra BAL et al. Epithelial Mapping Efficacy for Subclinical Keratoconus Identification. Am J Ophthalmol. 2025;274:209–220. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13198015/" target="_blank" rel="noopener noreferrer">Полный текст</a>.</li>
+<li id="read-lesson-1--source-13"><strong>S13.</strong> Ambrósio R Jr et al. Integration of Scheimpflug-Based Corneal Tomography and Biomechanical Assessments for Enhancing Ectasia Detection. J Refract Surg. 2017;33:434–443. <a href="https://pubmed.ncbi.nlm.nih.gov/28681902/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-14"><strong>S14.</strong> Mazharian A et al. Incorrect sleeping position and eye rubbing in patients with unilateral or highly asymmetric keratoconus: a case-control study. 2020. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7584543/" target="_blank" rel="noopener noreferrer">Полный текст</a>.</li>
+<li id="read-lesson-1--source-15"><strong>S15.</strong> Belin MW et al. ABCD: A new classification for keratoconus. Indian J Ophthalmol. 2020;68:2831–2834. Описание системы её разработчиком. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7856970/" target="_blank" rel="noopener noreferrer">Полный текст</a>.</li>
+<li id="read-lesson-1--source-16"><strong>S16.</strong> Lema I, Durán JA. Inflammatory molecules in the tears of patients with keratoconus. Ophthalmology. 2005;112:654–659. <a href="https://pubmed.ncbi.nlm.nih.gov/15808258/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-17"><strong>S17.</strong> Ferdi A et al. Predictors of progression in untreated keratoconus: a Save Sight Keratoconus Registry study. <a href="https://doi.org/10.1136/bjophthalmol-2020-317547" target="_blank" rel="noopener noreferrer">DOI</a>; <a href="https://www.abbondanza.org/new/wp-content/uploads/2021/04/publication_abbondanza_bjo2021.pdf" target="_blank" rel="noopener noreferrer">первая страница авторской копии с резюме</a>.</li>
+<li id="read-lesson-1--source-18"><strong>S18.</strong> Léoni-Mesplié S et al. Scalability and severity of keratoconus in children. Am J Ophthalmol. 2012;154:56–62.e1. <a href="https://pubmed.ncbi.nlm.nih.gov/22534107/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-19"><strong>S19.</strong> Chatzis N, Hafezi F. Progression of keratoconus and efficacy of pediatric [corrected] corneal collagen cross-linking in children and adolescents. J Refract Surg. 2012. <a href="https://pubmed.ncbi.nlm.nih.gov/23347367/" target="_blank" rel="noopener noreferrer">PubMed</a>.</li>
+<li id="read-lesson-1--source-20"><strong>S20.</strong> Paragon Vision Sciences. How Do Paragon CRT Contact Lenses Work? Раздел первоначального подбора: роль исходной топографии. <a href="https://www.paragonvision.com/resources/how-does-crt-work/" target="_blank" rel="noopener noreferrer">Производитель</a>. Документ используется для описания практики подбора, а не как исследование диагностической точности.</li>
+</ul>
+</div>
+      <nav class="reader-footer panel" aria-label="После чтения">
+        <a class="button-link" href="../keratoconus_theses.html#lesson-1">К тезисам и карточкам урока 1</a>
+        <a href="../keratoconus_theses.html#read-lesson-2">Следующий урок →</a>
+        <a href="../keratoconus_theses.html#top">Оглавление книги</a>
+      </nav>
+    </article></main></body></html>

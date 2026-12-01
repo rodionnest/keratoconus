@@ -1,0 +1,426 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Кератоконус — урок 5</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.lesson-content { display:flex; flex-direction:column; gap:24px; }
+.lesson-toggle { align-self:flex-start; }
+.back-top { position:fixed; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); z-index:10; min-width:48px; min-height:48px; border-radius:24px; box-shadow:0 4px 18px #0003; }
+.wrap { padding-bottom:100px; }
+
+.source-note { grid-column:2; min-width:0; margin:3px 0 7px; padding:8px 10px; border-left:2px solid var(--accent); background:var(--accent-soft); border-radius:4px; font-size:14px; }
+.source-note summary { cursor:pointer; color:var(--accent); }
+.source-note summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.source-note blockquote { margin:10px 0 5px; line-height:1.55; overflow-wrap:anywhere; }
+.source-note .source-locator { margin:0 0 8px; color:var(--muted); font-size:12px; }
+.source-note .source-comment { margin-top:10px; }
+.source-note a { color:var(--accent); overflow-wrap:anywhere; }
+
+button[id^="anki-additions-"] { display:none!important; }
+
+
+.module-toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+.module-exports { padding:14px 16px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--line); }
+.module-export-info { margin:0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.module-exports .actions { align-items:stretch; }
+.module-exports button:disabled { opacity:.5; cursor:not-allowed; }
+.module-exports .toast { margin:0; }
+.toc-help { margin:0; color:var(--muted); font-size:14px; }
+#toc { display:flex; flex-direction:column; gap:12px; }
+.toc-module { border:1px solid var(--line); border-radius:10px; min-width:0; overflow:hidden; }
+.toc-module > .module-toggle { display:block; width:100%; text-align:left; color:var(--fg); border:0; border-radius:0; border-bottom:1px solid var(--line); cursor:pointer; padding:16px 46px 16px 16px; position:relative; background:var(--surface); }
+.toc-module > .module-toggle::after { content:"▸"; position:absolute; right:16px; top:19px; color:var(--accent); font-size:21px; line-height:1; }
+.toc-module > .module-toggle[aria-expanded="true"]::after { content:"▾"; }
+.module-heading { display:inline-flex; flex-direction:column; gap:4px; width:calc(100% - 8px); vertical-align:middle; }
+.module-heading .eyebrow { color:var(--accent); }
+.module-title { color:var(--fg); font-size:17px; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.module-count { color:var(--muted); font-size:13px; font-weight:400; }
+.toc-module > .module-toggle:hover { background:var(--accent-soft); }
+.toc-module > .module-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
+.toc-module .toc { margin:0; padding:4px 16px 12px; }
+.toc-module .toc > li { grid-template-columns:90px minmax(0,1fr); }
+.toc-planned .toc-title { color:var(--muted); }
+.toc-status { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+.thesis-toolbar { border-top:1px solid var(--line); padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.thesis-toolbar .panel-title { flex-basis:100%; }
+@media(max-width:480px) {
+  .toc-module > .module-toggle { padding:14px 40px 14px 12px; }
+  .toc-module .toc { padding-inline:12px; }
+  .toc-module .toc > li { grid-template-columns:1fr; gap:5px; }
+  .module-title { font-size:16px; }
+  .module-toolbar button { flex:1 1 140px; }
+  .module-exports { padding:12px; }
+  .module-exports .actions { flex-direction:column; }
+  .module-exports button { width:100%; }
+}
+
+
+
+/* Layout: one reading column; table of contents and copy-all block on top, then one block per lesson with its own copy button; theses grouped by topic and numbered within the lesson */
+:root {
+  --bg: #f1f4f4;
+  --surface: #f9fbfb;
+  --fg: #1a2224;
+  --muted: #5a676a;
+  --line: #d4dcdd;
+  --accent: #1f6f78;
+  --accent-soft: #d6eaec;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+    --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+  --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px;
+}
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button {
+  font: 500 14px var(--font-body); color: var(--bg); background: var(--accent);
+  border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer;
+}
+button.ghost { color: var(--accent); background: transparent; border: 1px solid var(--accent); padding: 7px 12px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea {
+  width: 100%; box-sizing: border-box; min-height: 120px; resize: vertical;
+  font: 13px/1.5 var(--font-mono); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px;
+}
+.toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.toc li { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.toc li:last-child { border-bottom: 0; }
+.toc .k { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.toc a { color: var(--fg); text-decoration: none; min-width: 0; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.toc .c { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lesson { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; border-top: 2px solid var(--fg); scroll-margin-top: 16px; }
+.lesson-head { display: flex; flex-direction: column; gap: 10px; }
+.lesson-head h2 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.lesson-note { font-size: 14px; color: var(--muted); margin: 0; }
+.groups { display: flex; flex-direction: column; gap: 24px; }
+section { display: flex; flex-direction: column; gap: 8px; }
+h3 { margin: 0; font-size: 13px; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+ol.theses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+ol.theses li { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+ol.theses li:last-child { border-bottom: 0; }
+.n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px; }
+ol.theses li p { margin: 0; min-width: 0; }
+li.old p { color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; margin-left: 6px; white-space: nowrap; }
+.toast { font-size: 14px; color: var(--accent); }
+.top { font-size: 14px; color: var(--accent); text-decoration: none; align-self: flex-start; }
+
+
+/* The book and both reading views live in this file, including their sources. */
+* { box-sizing:border-box; }
+body { overflow-wrap:break-word; }
+a { color:var(--accent); text-underline-offset:3px; }
+.button-link { display:inline-block; padding:9px 14px; border-radius:6px; background:var(--accent); color:var(--bg); font-size:14px; font-weight:500; text-decoration:none; }
+.button-link:hover { filter:brightness(1.1); }
+.lesson-reading { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.toc li { grid-template-columns:4.2em minmax(0,1fr); padding-block:14px; }
+.toc-entry { min-width:0; }
+.toc-title { font-weight:600; }
+.toc-actions { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:5px; font-size:14px; }
+.toc-actions a { color:var(--accent); }
+#reader-view { max-width:840px; padding-top:0; }
+.reader-nav { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; background:var(--bg); border-bottom:1px solid var(--line); font-size:14px; }
+.reader-nav a { text-decoration:none; }
+.reader-nav span { color:var(--muted); white-space:nowrap; }
+.reading-header { margin:32px 0 24px; gap:12px; }
+.reading-header h1 { line-height:1.25; font-size:32px; }
+.reading-contents { display:block; margin-bottom:32px; }
+.reading-contents summary { cursor:pointer; font-weight:500; color:var(--accent); }
+.reading-contents ol { margin-bottom:0; padding-left:24px; }
+.reading-contents li { margin:8px 0; }
+.reading-body { font-size:18px; line-height:1.75; }
+.reading-body h2 { font-size:25px; line-height:1.35; margin:42px 0 18px; scroll-margin-top:85px; }
+.reading-body h3 { font:600 20px/1.4 var(--font-body); text-transform:none; letter-spacing:normal; color:var(--fg); }
+.reading-body p { margin:0 0 19px; }
+.reading-body li { margin:8px 0; }
+.reading-body blockquote { margin:22px 0; padding:16px 20px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 6px 6px 0; }
+.reading-body blockquote p:last-child { margin-bottom:0; }
+.reading-body a { overflow-wrap:anywhere; }
+.reading-body sup { line-height:0; font-size:12px; }
+.reading-body [id] { scroll-margin-top:85px; }
+.reading-body :target { outline:2px solid var(--accent); outline-offset:5px; border-radius:3px; }
+.reading-body .references { padding-left:26px; font-size:15px; line-height:1.6; }
+.table-scroll { max-width:100%; overflow-x:auto; margin:24px 0; border:1px solid var(--line); border-radius:6px; }
+.reading-body table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
+.reading-body th, .reading-body td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+.reading-body th { background:var(--accent-soft); }
+.reading-body tbody tr:last-child td { border-bottom:0; }
+.reader-footer { margin-top:40px; align-items:flex-start; gap:16px; }
+@media (max-width:520px) {
+  .reading-header h1 { font-size:26px; }
+  .reading-body { font-size:17px; line-height:1.7; }
+  .reading-body h2 { font-size:23px; }
+  .reader-nav { font-size:13px; gap:8px; }
+  .reader-nav span { display:none; }
+  .toc li { grid-template-columns:1fr; gap:4px; }
+  .reading-body blockquote { padding:12px 14px; }
+}
+@media print {
+  body { background:#fff; color:#000; }
+  .reader-nav, .reader-footer, .reading-contents, #back-top { display:none!important; }
+  .wrap { max-width:none!important; padding:0; }
+  .reading-body { font-size:11pt; }
+  .table-scroll { overflow:visible; }
+}
+</style></head><body><main class="wrap"><article class="reading" id="read-lesson-5" data-lesson="lesson-5">
+      <nav class="reader-nav" aria-label="Навигация по книге">
+        <a href="../keratoconus_theses.html#module-2">← Оглавление модуля 2</a><span>Урок 5</span><a href="../keratoconus_theses.html#lesson-5">Тезисы и Anki →</a>
+      </nav>
+      <header class="reading-header"><div class="eyebrow">Модуль 2 · Диагностика и интерпретация измерений</div>
+        <h1 tabindex="-1">Урок 5. Технологии исследования роговицы</h1>
+        <p class="sub">Редакция текста: 30.11.2026 · 20–25 минут чтения</p>
+      </header>
+      <details class="reading-contents panel"><summary>Содержание урока · 16 разделов</summary><ol><li><a href="#read-lesson-5--chapter-1">1. Четыре уровня, которые важно разделять</a></li><li><a href="#read-lesson-5--chapter-2">2. Топография, томография и профилометрия</a></li><li><a href="#read-lesson-5--chapter-3">3. Плачидо: отражённые кольца и передняя поверхность</a></li><li><a href="#read-lesson-5--chapter-4">4. Шаймпфлюг: срезы и реконструкция роговицы</a></li><li><a href="#read-lesson-5--chapter-5">5. AS-OCT: сигнал по глубине и границы слоёв</a></li><li><a href="#read-lesson-5--chapter-6">6. Сегментация и эпителиальное картирование</a></li><li><a href="#read-lesson-5--chapter-7">7. Очень высокочастотный ультразвук</a></li><li><a href="#read-lesson-5--chapter-8">8. Комбинированные системы</a></li><li><a href="#read-lesson-5--chapter-9">9. Что такое корнеосклеральный профиль</a></li><li><a href="#read-lesson-5--chapter-10">10. Сравнение методов по клинической задаче</a></li><li><a href="#read-lesson-5--chapter-11">11. Разрешение, точность, повторяемость и согласие</a></li><li><a href="#read-lesson-5--chapter-12">12. Мультимодальная оценка и формулировка заключения</a></li><li><a href="#read-lesson-5--chapter-13">13. Пять клинических случаев</a></li><li><a href="#read-lesson-5--chapter-14">14. Самопроверка</a></li><li><a href="#read-lesson-5--chapter-15">15. Ответы и практическое задание</a></li><li><a href="#read-lesson-5--chapter-16">16. Первоисточники и границы доступа</a></li></ol></details>
+      <div class="reading-body"><p>Главная задача урока — по названию метода и исходному изображению понять, какую структуру исследовали, как получили числа и на какой клинический вопрос они отвечают. После урока нужно уметь выбрать исследование для оценки задней поверхности, толщины эпителия или опорной зоны склеральной линзы и объяснить, почему эти задачи требуют разных данных.</p>
+<p>Это первый урок второго модуля. Контроль качества рассматривается на примерах этого урока и подробнее — при разборе съёмки ScanSys в уроке 15; кривизна, элевация, пахиметрия и индексы — в уроках 6–9, эпителиальные карты — в уроке 10. Здесь формируется основа для их осмысленного чтения.</p>
+<h2 id="read-lesson-5--chapter-1" tabindex="-1">1. Четыре уровня, которые важно разделять</h2>
+<p>В распечатке исследование выглядит как набор цветных карт. Полезно мысленно восстановить путь от глаза до заключения:</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Примеры</th>
+<th>Главный вопрос врача</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Зарегистрированный сигнал</td>
+<td>Изображение отражённых колец; оптический срез; интерференционный или ультразвуковой сигнал</td>
+<td>Что физически зарегистрировал прибор?</td>
+</tr>
+<tr>
+<td>Реконструкция</td>
+<td>Найденные границы тканей, положение поверхности, карта толщины</td>
+<td>Какие границы и допущения использованы?</td>
+</tr>
+<tr>
+<td>Производный показатель</td>
+<td>Кривизна, оптическая сила, элевация относительно выбранной поверхности, диагностический индекс</td>
+<td>Как именно получено число?</td>
+</tr>
+<tr>
+<td>Клинический вывод</td>
+<td>Подозрение на эктазию, установленный диагноз, необходимость повторного обследования</td>
+<td>Достаточны ли качество, полнота данных и клинический контекст?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это учебная схема, объединяющая принципы компьютерной кератоскопии, томографической реконструкции и оценки пациента. «Измерено прибором» не означает «получено без расчётов». Даже положение границы ткани обычно определяется алгоритмом. И обратное: расчётная природа показателя сама по себе не делает его бесполезным — важно знать его смысл и ограничения.<sup id="read-lesson-5--cite-1-1"><a href="#read-lesson-5--source-1" aria-label="Источник 1">[1]</a></sup><sup id="read-lesson-5--cite-2-1"><a href="#read-lesson-5--source-2" aria-label="Источник 2">[2]</a></sup><sup id="read-lesson-5--cite-3-1"><a href="#read-lesson-5--source-3" aria-label="Источник 3">[3]</a></sup></p>
+<p>Например, два прибора могут выдать «силу роговицы» в диоптриях, но один использовал переднюю поверхность и условный индекс, а другой — обе поверхности и трассировку лучей. Единица одна, величины различаются. Формулы и последствия подробно разберём в уроке 6.</p>
+<h2 id="read-lesson-5--chapter-2" tabindex="-1">2. Топография, томография и профилометрия</h2>
+<p><strong>Топография</strong> описывает форму поверхности. В разговоре о кератоконусе под топографией часто имеют в виду исследование передней поверхности методом Плачидо. Но слово «топография» встречается и в названии карт, построенных томографом. По одному заголовку карты технологию не определить.<sup id="read-lesson-5--cite-2-2"><a href="#read-lesson-5--source-2" aria-label="Источник 2">[2]</a></sup><sup id="read-lesson-5--cite-3-2"><a href="#read-lesson-5--source-3" aria-label="Источник 3">[3]</a></sup></p>
+<p><strong>Томография роговицы</strong> использует срезы для пространственной реконструкции. При пригодной съёмке и соответствующем программном обеспечении оценивают переднюю и заднюю поверхности и распределение толщины. Это принципиально расширяет набор сведений по сравнению с исследованием только передней поверхности.<sup id="read-lesson-5--cite-3-3"><a href="#read-lesson-5--source-3" aria-label="Источник 3">[3]</a></sup></p>
+<p><strong>Корнеосклеральная профилометрия</strong> описывает наружную поверхность роговицы, лимба и доступной склеральной области, включая покрывающую её конъюнктиву. Она нужна, в частности, для оценки сагиттальной высоты и геометрии опорной зоны склеральной линзы. Само наличие такой карты не означает исследования задней поверхности роговицы или её толщины.<sup id="read-lesson-5--cite-10-1"><a href="#read-lesson-5--source-10" aria-label="Источник 10">[10]</a></sup></p>
+<p>Не сводите различие к формуле «топография — 2D, томография — 3D»: трёхмерную модель передней поверхности можно построить и без томографических срезов. Решающий вопрос — <strong>какие поверхности и слои доступны измерению</strong>, а не объёмность картинки на экране.</p>
+<h2 id="read-lesson-5--chapter-3" tabindex="-1">3. Плачидо: отражённые кольца и передняя поверхность</h2>
+<p>На глаз проецируется система концентрических колец; камера регистрирует их отражение. Программа распознаёт кольца и восстанавливает геометрию отражающей поверхности, из которой получает карты кривизны и другие показатели. Это не фотография конуса в разрезе.<sup id="read-lesson-5--cite-2-3"><a href="#read-lesson-5--source-2" aria-label="Источник 2">[2]</a></sup><sup id="read-lesson-5--cite-4-1"><a href="#read-lesson-5--source-4" aria-label="Источник 4">[4]</a></sup></p>
+<p>Отражение связано с наружной поверхностью слёзной плёнки над эпителием. Поэтому изображение колец зависит не только от формы роговицы, но и от состояния поверхности глаза. Разрыв плёнки, неполные кольца, тень века и ошибки центрирования могут ограничивать интерпретацию. Исходную кератоскопию нужно смотреть наряду с итоговой картой. Возможность динамически оценивать целостность слёзной плёнки прямо использует этот оптический принцип.<sup id="read-lesson-5--cite-4-2"><a href="#read-lesson-5--source-4" aria-label="Источник 4">[4]</a></sup></p>
+<p>Плачидо полезен для оценки передней поверхности, астигматического паттерна и её нерегулярности. Однако <strong>одни отражённые кольца не дают измеренной задней поверхности и общей пахиметрии</strong>. Дополнительные карты в комбинированном приборе могут поступать от другого измерительного канала.</p>
+<p>Важная ловушка: у топографа на основе Плачидо может быть карта элевации передней поверхности. Например, такая функция описана производителем ATLAS 500. Поэтому наличие слова <em>Elevation</em> не доказывает, что перед вами томограф или что исследована задняя поверхность.<sup id="read-lesson-5--cite-4-3"><a href="#read-lesson-5--source-4" aria-label="Источник 4">[4]</a></sup></p>
+<p>Учебный пример: «Передняя карта выглядит нормально, значит задняя поверхность тоже нормальна». Вторая часть этого вывода не следует из первой: нужная структура могла вообще не исследоваться.</p>
+<h2 id="read-lesson-5--chapter-4" tabindex="-1">4. Шаймпфлюг: срезы и реконструкция роговицы</h2>
+<p>Щелевой пучок освещает сечение переднего сегмента; камера снимает его под углом. Геометрия Шаймпфлюга позволяет получить в фокусе наклонную плоскость среза. При вращающейся съёмке собирается серия меридиональных изображений. Программа выделяет границы, объединяет их в пространственную модель и рассчитывает карты.<sup id="read-lesson-5--cite-3-4"><a href="#read-lesson-5--source-3" aria-label="Источник 3">[3]</a></sup></p>
+<p>Здесь следует различать сам оптический срез, найденные на нём границы и итоговую карту. Убедительно окрашенная карта не подтверждает автоматически правильное распознавание ткани во всех её точках. Проверка исходных изображений особенно существенна, когда результат необычен или не согласуется с осмотром.</p>
+<p><strong>Пример вашего ScanSys.</strong> В предоставленном руководстве указаны CCD-камера Scheimpflug и режимы 28 изображений за 1 секунду, 60 изображений за 2 секунды и одиночный срез. Это характеристики конкретной системы. Не переносите на неё число срезов, индексы или алгоритмы другой марки только потому, что обе используют Шаймпфлюг.<sup id="read-lesson-5--cite-13-1"><a href="#read-lesson-5--source-13" aria-label="Источник 13">[13]</a></sup></p>
+<p>В том же руководстве отдельно перечислены шаг измерения радиуса 0,01 мм и паспортная величина ±0,05 мм. Уже это показывает, почему количество знаков на экране нельзя принимать за клиническую точность. Паспортные характеристики не заменяют исследование повторяемости у пациентов с кератоконусом.<sup id="read-lesson-5--cite-13-2"><a href="#read-lesson-5--source-13" aria-label="Источник 13">[13]</a></sup></p>
+<h2 id="read-lesson-5--chapter-5" tabindex="-1">5. AS-OCT: сигнал по глубине и границы слоёв</h2>
+<p>ОКТ использует оптическую интерферометрию для получения информации о рассеивающих структурах по глубине. Последовательность таких измерений формирует поперечное изображение. Историческая работа Huang и соавторов описала принцип неинвазивного поперечного оптического исследования; возможности современного прибора определяются уже его конструкцией и протоколами.<sup id="read-lesson-5--cite-5-1"><a href="#read-lesson-5--source-5" aria-label="Источник 5">[5]</a></sup></p>
+<p>Три термина полезно знать сразу:</p>
+<ul>
+<li><strong>A-скан</strong> — профиль сигнала по глубине в одной позиции.</li>
+<li><strong>B-скан</strong> — поперечное изображение, собранное из ряда A-сканов.</li>
+<li><strong>Карта</strong> — пространственное представление величины, полученное из набора сканов и их обработки.</li>
+</ul>
+<p>Один B-скан через центр не равен карте всей роговицы. Он показывает выбранное сечение; патологическая зона может находиться вне него. Для картирования нужны подходящий протокол, достаточное покрытие и корректная сегментация. В первичном исследовании Li и соавторов эпителиальные карты строились по специальному набору радиальных сканов, а не по произвольному одиночному изображению.<sup id="read-lesson-5--cite-6-1"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup></p>
+<p>Название «ОКТ» недостаточно для назначения: ретинальный протокол не становится корнеальным автоматически. И среди систем AS-OCT различаются возможности: одни позволяют получить нужный срез, другие — ещё и карты обеих поверхностей, эпителия и стромы. Проверяйте конкретные режимы и установленное ПО.<sup id="read-lesson-5--cite-6-2"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-5--cite-7-1"><a href="#read-lesson-5--source-7" aria-label="Источник 7">[7]</a></sup></p>
+<h2 id="read-lesson-5--chapter-6" tabindex="-1">6. Сегментация и эпителиальное картирование</h2>
+<p>Сегментация — выделение границ, между которыми программа вычисляет толщину. Если линия прошла не по нужному интерфейсу, число может быть воспроизводимым, но описывать другую структуру. Поэтому при локальном «истончении эпителия» сначала нужно убедиться, что границы прослежены правильно.<sup id="read-lesson-5--cite-6-3"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-5--cite-8-1"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup></p>
+<p>Различайте:</p>
+<ol>
+<li>общую толщину роговицы;</li>
+<li>толщину эпителия;</li>
+<li>показатель, обозначенный производителем как стромальная толщина.</li>
+</ol>
+<p>Для третьего пункта выясните, какие интерфейсы реально использованы: название слоя в отчёте не гарантирует полного совпадения с гистологической границей. Нельзя получать диагноз из маленького числа, не зная определения измеряемой величины.</p>
+<p>По консенсусу эпителиальные данные полезны, но конкретных количественных данных пока недостаточно для диагноза, классификации и оценки прогрессирования как самостоятельных решений.<sup id="read-lesson-5--cite-1-2"><a href="#read-lesson-5--source-1" aria-label="Источник 1">[1]</a></sup></p>
+<blockquote>
+<p>Despite its contribution to keratoconus diagnosis, specific quantitative epithelial data remain insufficient for diagnosis, classification, and assessment of progression.</p>
+</blockquote>
+<p><strong>Источник:</strong> Global Consensus KC, Ed. 2 (2026), Table 3 (Continued), PDF, с. 9. <strong>Комментарий:</strong> нормальная или необычная эпителиальная карта оценивается в комплексе; эта фраза не объявляет эпителиальное картирование бесполезным и не задаёт числового порога.</p>
+<p>Типичные паттерны, warpage и ошибки раннего скрининга разберём в уроке 10. Сейчас важно знать, откуда берётся карта и почему её нельзя читать без исходных сканов.</p>
+<h2 id="read-lesson-5--chapter-7" tabindex="-1">7. Очень высокочастотный ультразвук</h2>
+<p>Эпителиальные карты можно получать не только ОКТ. Специализированная цифровая очень высокочастотная ультразвуковая система регистрирует эхо от интерфейсов тканей; после обработки и пространственного сканирования строятся карты толщины. В исследовании Urs и соавторов использовалась иммерсионная дуговая система Artemis 2.<sup id="read-lesson-5--cite-8-2"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup></p>
+<p>Это не то же самое, что обычный контактный ультразвуковой пахиметр, выдающий толщину в точке. Из того, что в клинике есть «ультразвук для роговицы», не следует наличие эпителиального картирования.</p>
+<p>Ультразвуковой расчёт зависит от принятой скорости звука и определения интерфейса; оптический — от своих оптических предпосылок и сегментации. В сравнении RTVue и Artemis 2 у 12 здоровых добровольцев средние эпителиальные измерения различались, хотя коррелировали. Эти данные не дают универсальной поправки для всех приборов и кератоконуса.<sup id="read-lesson-5--cite-8-3"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup></p>
+<p>Практический вывод: при смене метода не переносите прежний порог и не объясняйте небольшую разницу биологическим изменением, пока не проверена сопоставимость измерений.</p>
+<h2 id="read-lesson-5--chapter-8" tabindex="-1">8. Комбинированные системы</h2>
+<p>Комбинация означает наличие нескольких измерительных технологий в одном устройстве. Примеры, подтверждённые изготовителем:</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Комбинация</th>
+<th>Что важно уточнить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sirius+</td>
+<td>Плачидо + Шаймпфлюг</td>
+<td>Какие каналы участвуют в конкретной карте и расчёте</td>
+</tr>
+<tr>
+<td>MS-39</td>
+<td>Плачидо + AS-OCT</td>
+<td>Режимы послойного анализа, сегментация и фактическое покрытие</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица показывает архитектуру систем, а не рейтинг качества и не рекомендацию приобрести определённый прибор.<sup id="read-lesson-5--cite-7-2"><a href="#read-lesson-5--source-7" aria-label="Источник 7">[7]</a></sup><sup id="read-lesson-5--cite-9-1"><a href="#read-lesson-5--source-9" aria-label="Источник 9">[9]</a></sup></p>
+<p>В одном исследовании могут совместно использоваться данные разных каналов. Поэтому карта передней кривизны, задняя элевация и эпителиальная толщина не обязаны иметь одинаковый источник сигнала, одинаковую область измерения или одинаковый характер ошибок.</p>
+<p>Наличие двух технологий не отменяет проверку качества каждой. Полезный вопрос при разборе отчёта: <strong>«Из какого канала получено именно это число?»</strong> Если ответ неизвестен, обращаются к инструкции конкретной версии прибора, а не угадывают по цвету карты.</p>
+<h2 id="read-lesson-5--chapter-9" tabindex="-1">9. Что такое корнеосклеральный профиль</h2>
+<p>Для склеральной линзы важна не только роговица, над которой формируется свод, но и наружная поверхность, на которую опирается гаптическая часть. Корнеосклеральная профилометрия позволяет оценивать сагиттальную высоту и асимметрию периферической поверхности. Например, ESP использует Fourier transform profilometry; в его протоколе применяется флюоресцеин.<sup id="read-lesson-5--cite-10-2"><a href="#read-lesson-5--source-10" aria-label="Источник 10">[10]</a></sup><sup id="read-lesson-5--cite-11-1"><a href="#read-lesson-5--source-11" aria-label="Источник 11">[11]</a></sup></p>
+<p><strong>Сагиттальная высота зависит от выбранной хорды.</strong> Поэтому число без указания диаметра и условий отсчёта неполно. Это геометрическое расстояние относительно заданной плоскости, а не толщина роговицы. Поверхностный профиль также не является измерением толщины склеры.</p>
+<p>Доступная область ограничивается фактически полученными данными. Указание большого поля в описании прибора не гарантирует, что у конкретного пациента измерена вся опорная зона. В руководстве ESP специально обращено внимание на раскрытие век и полноту захвата.<sup id="read-lesson-5--cite-11-2"><a href="#read-lesson-5--source-11" aria-label="Источник 11">[11]</a></sup></p>
+<p>Если исследована только роговица, по этим данным нельзя считать измеренной торичность склеральной опоры. Если получена профилометрия, она помогает планировать геометрию линзы, но клиническую оценку посадки на глазу всё равно нужно выполнить. Подробно это станет частью модуля 5.</p>
+<h2 id="read-lesson-5--chapter-10" tabindex="-1">10. Сравнение методов по клинической задаче</h2>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Подходящий источник данных</th>
+<th>Чего недостаточно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оценить передний астигматический паттерн</td>
+<td>Пригодная топография передней поверхности</td>
+<td>Одной цифры среднего K</td>
+</tr>
+<tr>
+<td>Оценить заднюю поверхность и профиль общей толщины</td>
+<td>Корнеальная томография с соответствующими картами</td>
+<td>Одних колец Плачидо</td>
+</tr>
+<tr>
+<td>Получить карту эпителия</td>
+<td>AS-OCT с валидированным режимом или специализированный dVHF-US</td>
+<td>Обычной пахиметрии в одной точке</td>
+</tr>
+<tr>
+<td>Увидеть конкретный слой или глубину изменения</td>
+<td>Подходящий срез AS-OCT с корректно распознанными интерфейсами</td>
+<td>Произвольного среза вне интересующей зоны</td>
+</tr>
+<tr>
+<td>Оценить периферическую опору склеральной линзы</td>
+<td>Корнеосклеральный профиль нужной зоны; другие методы оценки посадки по задаче</td>
+<td>Только центральной роговичной карты</td>
+</tr>
+<tr>
+<td>Оценить изменение со временем</td>
+<td>Сопоставимые повторные исследования и клинические данные</td>
+<td>Одного нового числа с другого прибора</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это учебное сопоставление, основанное на измерительных принципах и клиническом контексте, а не перечень обязательных исследований для каждого пациента.<sup id="read-lesson-5--cite-1-3"><a href="#read-lesson-5--source-1" aria-label="Источник 1">[1]</a></sup><sup id="read-lesson-5--cite-3-5"><a href="#read-lesson-5--source-3" aria-label="Источник 3">[3]</a></sup><sup id="read-lesson-5--cite-6-4"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-5--cite-8-4"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup><sup id="read-lesson-5--cite-10-3"><a href="#read-lesson-5--source-10" aria-label="Источник 10">[10]</a></sup><sup id="read-lesson-5--cite-12-1"><a href="#read-lesson-5--source-12" aria-label="Источник 12">[12]</a></sup></p>
+<p>Сначала сформулируйте нерешённый вопрос. Затем выберите метод, который способен дать недостающие данные. Если требуется задняя поверхность, повторение ещё одной карты передней поверхности не закрывает этот пробел.</p>
+<h2 id="read-lesson-5--chapter-11" tabindex="-1">11. Разрешение, точность, повторяемость и согласие</h2>
+<p><strong>Разрешение</strong> характеризует способность различать близкие структуры. <strong>Шаг отображения</strong> — дискретность числа на экране. <strong>Повторяемость</strong> описывает разброс результатов в одинаковых условиях. <strong>Согласие методов</strong> показывает, насколько близки результаты разных методов. Это разные свойства.<sup id="read-lesson-5--cite-8-5"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup><sup id="read-lesson-5--cite-12-2"><a href="#read-lesson-5--source-12" aria-label="Источник 12">[12]</a></sup><sup id="read-lesson-5--cite-13-3"><a href="#read-lesson-5--source-13" aria-label="Источник 13">[13]</a></sup></p>
+<p>В частности, прибор может устойчиво выдавать число со смещением. Хорошая повторяемость не доказывает отсутствие систематической ошибки. Высокая корреляция двух методов также не доказывает, что они взаимозаменяемы: если один стабильно даёт больше другого, корреляция может оставаться высокой.</p>
+<p>В первичном исследовании Schiano-Lomoriello и соавторов автоматические показатели MS-39 в целом обладали хорошей повторяемостью, но согласие с Sirius для многих параметров было плохим. Для некоторых оптических показателей разброс увеличивался с тяжестью кератоконуса. Следовательно, удачная повторная съёмка на одном устройстве не разрешает автоматически объединять его данные с рядом другого.<sup id="read-lesson-5--cite-12-3"><a href="#read-lesson-5--source-12" aria-label="Источник 12">[12]</a></sup></p>
+<p>Согласие хуже при кератоконусе, чем у здоровых глаз, наблюдалось и при сравнении Плачидо с двойной системой Шаймпфлюг–Плачидо. Авторы не считали эти приборы взаимозаменяемыми в ведении кератоконуса.<sup id="read-lesson-5--cite-14-1"><a href="#read-lesson-5--source-14" aria-label="Источник 14">[14]</a></sup></p>
+<p>Для наблюдения разумно сохранять прибор, режим и настройки сравнения. Если система меняется, документировать это и формировать пригодную новую исходную точку. Сам факт замены прибора не запрещает анализ, но требует учитывать межприборную разницу. Конкретные пороги изменений и статистику шума разберём позже.</p>
+<h2 id="read-lesson-5--chapter-12" tabindex="-1">12. Мультимодальная оценка и формулировка заключения</h2>
+<p>Консенсус начинает обследование с анамнеза, биомикроскопии и остроты зрения; методы визуализации дополняют эту основу. Для сочетания технологий в Table 3 сформулировано следующее:<sup id="read-lesson-5--cite-1-4"><a href="#read-lesson-5--source-1" aria-label="Источник 1">[1]</a></sup></p>
+<blockquote>
+<p>A multimodal diagnosis that uses different technologies (e.g. Placido disk topography, Scheimpflug imaging, and/or AS-OCT) increases diagnostic accuracy and improves staging.</p>
+</blockquote>
+<p><strong>Источник:</strong> Global Consensus KC, Ed. 2 (2026), Table 3, Keratoconus assessment, PDF, с. 8.</p>
+<p><strong>Комментарий:</strong> это позиция экспертного консенсуса о взаимодополняющих данных. Она не задаёт обязательную комбинацию всех приборов у каждого пациента и не означает «большинство красных индексов решает диагноз».</p>
+<p>Когда методы расходятся, полезнее искать причину, чем усреднять заключения. Проверяют, исследована ли одна структура, совпадают ли зона и центрирование, пригодны ли исходные данные. Только затем обсуждают биологическое объяснение расхождения.</p>
+<p>Учебный шаблон записи:</p>
+<blockquote>
+<p>Метод и прибор: …; версия/режим: …; качество и покрытие: …; оценённые поверхности/слои: …; основной результат: …; ограничения: …; недостающие данные и следующий шаг: …</p>
+</blockquote>
+<p>Например: «Выполнена топография передней поверхности методом Плачидо. Определяется асимметричный паттерн; качество центральной зоны пригодно. Задняя поверхность и пахиметрический профиль этим исследованием не оценены. Для проверки подозрения требуется соответствующая томография в клиническом контексте». Это пример структуры заключения, а не диагноз по вымышленной карте.</p>
+<h2 id="read-lesson-5--chapter-13" tabindex="-1">13. Пять клинических случаев</h2>
+<p><strong>Случай 1. Нормальная передняя карта.</strong> У пациента с семейным анамнезом кератоконуса сохранена корригированная острота зрения; выполнен только Плачидо. Можно ли заключить, что задняя поверхность и профиль толщины нормальны?</p>
+<p><strong>Разбор.</strong> Нет: эти структуры данным каналом не измерены. Уточняют анамнез и осмотр, оценивают качество топографии и потребность в томографии. Отсутствие данных нельзя записывать как норму. Основа рассуждения — границы метода и мультимодальная оценка.<sup id="read-lesson-5--cite-1-5"><a href="#read-lesson-5--source-1" aria-label="Источник 1">[1]</a></sup><sup id="read-lesson-5--cite-4-4"><a href="#read-lesson-5--source-4" aria-label="Источник 4">[4]</a></sup></p>
+<p><strong>Случай 2. «У меня же есть ОКТ».</strong> Клиника располагает ретинальным ОКТ и возможностью сделать одиночный передний срез. Пациенту нужна карта эпителия. Достаточно ли выбрать любой передний скан?</p>
+<p><strong>Разбор.</strong> Нет. Нужно проверить наличие подходящего корнеального протокола, пространственного покрытия и алгоритма сегментации. Изображение слоя и валидированная карта его толщины — разные результаты. При отсутствии режима требуется система, которая решает задачу.<sup id="read-lesson-5--cite-6-5"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-5--cite-7-3"><a href="#read-lesson-5--source-7" aria-label="Источник 7">[7]</a></sup></p>
+<p><strong>Случай 3. Разница после смены прибора.</strong> На новом приборе минимальная толщина меньше, чем в старой распечатке. Оба обследования обозначены «томография».</p>
+<p><strong>Разбор.</strong> Одного названия метода недостаточно для вывода о прогрессировании. Проверяют приборы, качество, определения величины и сопоставимость; по возможности получают повторные пригодные данные в единой системе. Само различие не доказывает ни ухудшения, ни отсутствия ухудшения.<sup id="read-lesson-5--cite-12-4"><a href="#read-lesson-5--source-12" aria-label="Источник 12">[12]</a></sup><sup id="read-lesson-5--cite-14-2"><a href="#read-lesson-5--source-14" aria-label="Источник 14">[14]</a></sup></p>
+<p><strong>Случай 4. «Склера рассчитана по роговице».</strong> Для торической гаптики предложена геометрия на основании только центральной топографии.</p>
+<p><strong>Разбор.</strong> Роговичная торичность не является измерением периферической опорной поверхности. Уточняют, откуда взялись данные об опоре: из профилометрии нужной зоны, оценки диагностической линзы или предположения. Не называют расчётную догадку измеренным склеральным профилем.<sup id="read-lesson-5--cite-10-4"><a href="#read-lesson-5--source-10" aria-label="Источник 10">[10]</a></sup><sup id="read-lesson-5--cite-11-3"><a href="#read-lesson-5--source-11" aria-label="Источник 11">[11]</a></sup></p>
+<p><strong>Случай 5. Красное пятно на карте эпителия.</strong> На исходном B-скане линия сегментации локально покидает нужный интерфейс.</p>
+<p><strong>Разбор.</strong> Число в этой зоне сначала рассматривают как сомнительный результат обработки. Проверяют или повторяют съёмку и сегментацию по возможностям системы. Нельзя стадировать заболевание по заведомо некорректно выделенному слою.<sup id="read-lesson-5--cite-6-6"><a href="#read-lesson-5--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-5--cite-8-6"><a href="#read-lesson-5--source-8" aria-label="Источник 8">[8]</a></sup></p>
+<p>Все случаи учебные; они иллюстрируют последовательность проверки данных, а не результаты обследований реальных пациентов.</p>
+<h2 id="read-lesson-5--chapter-14" tabindex="-1">14. Самопроверка</h2>
+<ol>
+<li>Почему карта передней элевации на топографе Плачидо не доказывает измерения задней поверхности?</li>
+<li>Какие дополнительные условия нужны, чтобы из ОКТ получить карту эпителия?</li>
+<li>Чем специализированное ультразвуковое картирование отличается от точечной пахиметрии?</li>
+<li>Почему хорошая повторяемость двух приборов не означает их взаимозаменяемости?</li>
+<li>Какая информация нужна для оценки опорной зоны склеральной линзы и почему одной центральной топографии недостаточно?</li>
+</ol>
+<h2 id="read-lesson-5--chapter-15" tabindex="-1">15. Ответы и практическое задание</h2>
+<p><strong>1.</strong> Переднюю поверхность можно реконструировать по кольцам и представить относительно выбранного референса. Задняя поверхность при этом не становится измеренной.</p>
+<p><strong>2.</strong> Нужны соответствующая система AS-OCT, протокол пространственной съёмки, достаточное покрытие и корректная сегментация эпителиальных интерфейсов. Один срез и название «ОКТ» этого не гарантируют.</p>
+<p><strong>3.</strong> Картирование использует специализированное сканирование и распознавание интерфейсов для распределения толщины по площади. Точечное значение общей толщины не содержит такого распределения и не разделяет эпителий автоматически.</p>
+<p><strong>4.</strong> Повторяемость описывает разброс внутри метода, а согласие — разницу между методами. У каждого может быть малый разброс при систематически разных результатах.</p>
+<p><strong>5.</strong> Нужны данные о фактической периферической опорной поверхности и оценка посадки. Центральная карта описывает другую область; роговичная торичность не заменяет измерения опоры.</p>
+<p><strong>Практическое задание.</strong> Возьмите одну обезличенную распечатку ScanSys и заполните семь пунктов: метод; режим; источник выбранного показателя; поверхность или слой; единицы; ограничения качества/покрытия; следующий клинический вопрос. Затем отметьте две задачи, для которых этой распечатки недостаточно. Если нет живой распечатки, используйте перечень функций из руководства, но не выдумывайте пациентские числа.</p>
+<p><strong>Ориентир решения.</strong> Карта общей толщины и карта эпителия — разные данные. Роговичная топография и опорная склеральная поверхность — разные области. Шаг отображения не заменяет оценку повторяемости. Хорошее решение прямо называет, что исследовано, и оставляет неизмеренное неизвестным.</p>
+<h2 id="read-lesson-5--chapter-16" tabindex="-1">16. Первоисточники и границы доступа</h2>
+<p>Клинические положения проверены по предоставленному PDF консенсуса; приведённые цитаты сверены с изображениями страниц. Технологии описаны по документации изготовителей и первичным исследованиям. Документация подтверждает устройство и заявленные функции, но сама по себе не доказывает диагностическую точность. Доступность полного текста или авторской аннотации указана ниже. Примеры и шаблон заключения — учебный синтез, а не дословные рекомендации источников.</p>
+<ol class="references">
+<li id="read-lesson-5--source-1">Gomes, Hafezi, Ambrósio et al. <strong>Global Consensus on Keratoconus and Ectatic Diseases—Edition 2.</strong> Cornea, 2026. Короткое имя: <strong>Global Consensus KC, Ed. 2 (2026)</strong>. Предоставленный PDF, Table 3, с. 8–9; текст доступен полностью. DOI: <a href="https://doi.org/10.1097/ICO.0000000000004170" target="_blank" rel="noopener noreferrer">https://doi.org/10.1097/ICO.0000000000004170</a> <a href="#read-lesson-5--cite-1-1" aria-label="К ссылке 1, упоминание 1">↩</a> <a href="#read-lesson-5--cite-1-2" aria-label="К ссылке 1, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-1-3" aria-label="К ссылке 1, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-1-4" aria-label="К ссылке 1, упоминание 4">↩4</a> <a href="#read-lesson-5--cite-1-5" aria-label="К ссылке 1, упоминание 5">↩5</a></li>
+<li id="read-lesson-5--source-2">Klyce SD. <strong>Computer-assisted corneal topography. High-resolution graphic presentation and analysis of keratoscopy.</strong> IOVS. 1984;25:1426–1435. Прочитана авторская аннотация в университетском репозитории; не выдаётся за полный текст. <a href="https://scholars.mssm.edu/en/publications/computer-assisted-corneal-topography-high-resolution-graphic-pres-2/" target="_blank" rel="noopener noreferrer">https://scholars.mssm.edu/en/publications/computer-assisted-corneal-topography-high-resolution-graphic-pres-2/</a> <a href="#read-lesson-5--cite-2-1" aria-label="К ссылке 2, упоминание 1">↩</a> <a href="#read-lesson-5--cite-2-2" aria-label="К ссылке 2, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-2-3" aria-label="К ссылке 2, упоминание 3">↩3</a></li>
+<li id="read-lesson-5--source-3">OCULUS. <strong>Pentacam Interpretation Guide</strong>, файл 06/2024. Документация производителя; разделы Introduction и 4.2 Scheimpflug Technology, описание карт. <a href="https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf" target="_blank" rel="noopener noreferrer">https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf</a> <a href="#read-lesson-5--cite-3-1" aria-label="К ссылке 3, упоминание 1">↩</a> <a href="#read-lesson-5--cite-3-2" aria-label="К ссылке 3, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-3-3" aria-label="К ссылке 3, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-3-4" aria-label="К ссылке 3, упоминание 4">↩4</a> <a href="#read-lesson-5--cite-3-5" aria-label="К ссылке 3, упоминание 5">↩5</a></li>
+<li id="read-lesson-5--source-4">ZEISS. <strong>ATLAS 500: product information</strong> и раздел 3 инструкции <strong>Description of the device</strong>. Официальные материалы: принцип Плачидо, передние карты, элевация и видеокератоскопия слёзной плёнки. Страница и доступный текст инструкции проверены 30.11.2026. <a href="https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html" target="_blank" rel="noopener noreferrer">https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html</a> <a href="#read-lesson-5--cite-4-1" aria-label="К ссылке 4, упоминание 1">↩</a> <a href="#read-lesson-5--cite-4-2" aria-label="К ссылке 4, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-4-3" aria-label="К ссылке 4, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-4-4" aria-label="К ссылке 4, упоминание 4">↩4</a></li>
+<li id="read-lesson-5--source-5">Huang D et al. <strong>Optical coherence tomography.</strong> Science. 1991;254:1178–1181. Авторская аннотация первичной работы. <a href="https://pubmed.ncbi.nlm.nih.gov/1957169/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/1957169/</a> <a href="#read-lesson-5--cite-5-1" aria-label="К ссылке 5, упоминание 1">↩</a></li>
+<li id="read-lesson-5--source-6">Li Y, Tan O, Brass R, Weiss JL, Huang D. <strong>Corneal epithelial thickness mapping by Fourier-domain optical coherence tomography in normal and keratoconic eyes.</strong> Ophthalmology. 2012;119:2425–2433. Проверены авторская аннотация и протокол съёмки; количественные пороги из работы в урок не переносятся. <a href="https://pubmed.ncbi.nlm.nih.gov/22917888/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/22917888/</a> <a href="#read-lesson-5--cite-6-1" aria-label="К ссылке 6, упоминание 1">↩</a> <a href="#read-lesson-5--cite-6-2" aria-label="К ссылке 6, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-6-3" aria-label="К ссылке 6, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-6-4" aria-label="К ссылке 6, упоминание 4">↩4</a> <a href="#read-lesson-5--cite-6-5" aria-label="К ссылке 6, упоминание 5">↩5</a> <a href="#read-lesson-5--cite-6-6" aria-label="К ссылке 6, упоминание 6">↩6</a></li>
+<li id="read-lesson-5--source-7">CSO. <strong>MS-39.</strong> Официальное описание: Плачидо + AS-OCT и функции анализа переднего сегмента. Проверено 30.11.2026. <a href="https://csoitalia.it/en/prodotti/ms-39/" target="_blank" rel="noopener noreferrer">https://csoitalia.it/en/prodotti/ms-39/</a> <a href="#read-lesson-5--cite-7-1" aria-label="К ссылке 7, упоминание 1">↩</a> <a href="#read-lesson-5--cite-7-2" aria-label="К ссылке 7, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-7-3" aria-label="К ссылке 7, упоминание 3">↩3</a></li>
+<li id="read-lesson-5--source-8">Urs R, Lloyd HO, Reinstein DZ, Silverman RH. <strong>Comparison of very-high-frequency ultrasound and spectral-domain optical coherence tomography corneal and epithelial thickness maps.</strong> J Cataract Refract Surg. 2016;42:95–101. Прочитан полный авторский текст: Methods, Results, Discussion; 12 здоровых добровольцев. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/</a> <a href="#read-lesson-5--cite-8-1" aria-label="К ссылке 8, упоминание 1">↩</a> <a href="#read-lesson-5--cite-8-2" aria-label="К ссылке 8, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-8-3" aria-label="К ссылке 8, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-8-4" aria-label="К ссылке 8, упоминание 4">↩4</a> <a href="#read-lesson-5--cite-8-5" aria-label="К ссылке 8, упоминание 5">↩5</a> <a href="#read-lesson-5--cite-8-6" aria-label="К ссылке 8, упоминание 6">↩6</a></li>
+<li id="read-lesson-5--source-9">CSO. <strong>Sirius+.</strong> Официальное описание комбинации Плачидо и Шаймпфлюга. Проверено 30.11.2026. <a href="https://csoitalia.it/prodotti/sirius/" target="_blank" rel="noopener noreferrer">https://csoitalia.it/prodotti/sirius/</a> <a href="#read-lesson-5--cite-9-1" aria-label="К ссылке 9, упоминание 1">↩</a></li>
+<li id="read-lesson-5--source-10">Eaglet Eye. <strong>ESP — Technology.</strong> Официальное описание корнеосклеральной профилометрии, сагиттальной высоты и геометрии опорной зоны. Проверено 30.11.2026. <a href="https://www.eaglet-eye.com/the-esp/technology/" target="_blank" rel="noopener noreferrer">https://www.eaglet-eye.com/the-esp/technology/</a> <a href="#read-lesson-5--cite-10-1" aria-label="К ссылке 10, упоминание 1">↩</a> <a href="#read-lesson-5--cite-10-2" aria-label="К ссылке 10, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-10-3" aria-label="К ссылке 10, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-10-4" aria-label="К ссылке 10, упоминание 4">↩4</a></li>
+<li id="read-lesson-5--source-11">Eaglet Eye. <strong>Eye Surface Profiler — Measure Guide.</strong> Двухстраничная инструкция изготовителя, размещённая BostonSight: подготовка, флюоресцеин, раскрытие век, съёмка и полнота захвата. <a href="https://www.bostonsightscleral.org/wp-content/uploads/2021/12/Eye-Surface-Profiler-Measure-Guide.pdf" target="_blank" rel="noopener noreferrer">https://www.bostonsightscleral.org/wp-content/uploads/2021/12/Eye-Surface-Profiler-Measure-Guide.pdf</a> <a href="#read-lesson-5--cite-11-1" aria-label="К ссылке 11, упоминание 1">↩</a> <a href="#read-lesson-5--cite-11-2" aria-label="К ссылке 11, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-11-3" aria-label="К ссылке 11, упоминание 3">↩3</a></li>
+<li id="read-lesson-5--source-12">Schiano-Lomoriello D, Bono V, Abicca I, Savini G. <strong>Repeatability of anterior segment measurements by optical coherence tomography combined with Placido disk corneal topography in eyes with keratoconus.</strong> Sci Rep. 2020;10:1124. Прочитана авторская аннотация первичной работы через Europe PMC; полный текст в этой проверке не использовался. <a href="https://doi.org/10.1038/s41598-020-57926-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41598-020-57926-7</a> <a href="#read-lesson-5--cite-12-1" aria-label="К ссылке 12, упоминание 1">↩</a> <a href="#read-lesson-5--cite-12-2" aria-label="К ссылке 12, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-12-3" aria-label="К ссылке 12, упоминание 3">↩3</a> <a href="#read-lesson-5--cite-12-4" aria-label="К ссылке 12, упоминание 4">↩4</a></li>
+<li id="read-lesson-5--source-13"><strong>Руководство по эксплуатации Scansys</strong>, предоставленный пользователем PDF, с. 29: камеры, режимы, шаг и паспортные характеристики. Относится к описанной в руководстве системе; функции установленной версии проверяются отдельно. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2db136c6797c8191acc0936b9da78a66_e57a514a1f408191924a099f3a909b90&amp;account_id=personal" target="_blank" rel="noopener noreferrer">Открыть руководство</a>. <a href="#read-lesson-5--cite-13-1" aria-label="К ссылке 13, упоминание 1">↩</a> <a href="#read-lesson-5--cite-13-2" aria-label="К ссылке 13, упоминание 2">↩2</a> <a href="#read-lesson-5--cite-13-3" aria-label="К ссылке 13, упоминание 3">↩3</a></li>
+<li id="read-lesson-5--source-14">Ortiz-Toquero S et al. <strong>Agreement of corneal measurements between dual rotating Scheimpflug-Placido system and Placido-based topography device in normal and keratoconus eyes.</strong> J Cataract Refract Surg. 2016;42:1198–1206. Прочитана авторская аннотация; вывод относится к сравнивавшимся системам. <a href="https://doi.org/10.1016/j.jcrs.2016.04.033" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.jcrs.2016.04.033</a> <a href="#read-lesson-5--cite-14-1" aria-label="К ссылке 14, упоминание 1">↩</a> <a href="#read-lesson-5--cite-14-2" aria-label="К ссылке 14, упоминание 2">↩2</a></li>
+</ol>
+</div>
+      <nav class="reader-footer panel" aria-label="После чтения">
+        <a class="button-link" href="../keratoconus_theses.html#lesson-5">К тезисам и карточкам урока 5</a>
+        <a href="../keratoconus_theses.html#read-lesson-4">← Урок 4</a>
+        <a href="../keratoconus_theses.html#top">Оглавление книги</a>
+      </nav>
+    </article></main></body></html>

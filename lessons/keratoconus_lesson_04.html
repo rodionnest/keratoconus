@@ -1,0 +1,429 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Кератоконус — урок 4</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+.lesson-content { display:flex; flex-direction:column; gap:24px; }
+.lesson-toggle { align-self:flex-start; }
+.back-top { position:fixed; right:max(20px,env(safe-area-inset-right)); bottom:max(20px,env(safe-area-inset-bottom)); z-index:10; min-width:48px; min-height:48px; border-radius:24px; box-shadow:0 4px 18px #0003; }
+.wrap { padding-bottom:100px; }
+
+.source-note { grid-column:2; min-width:0; margin:3px 0 7px; padding:8px 10px; border-left:2px solid var(--accent); background:var(--accent-soft); border-radius:4px; font-size:14px; }
+.source-note summary { cursor:pointer; color:var(--accent); }
+.source-note summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.source-note blockquote { margin:10px 0 5px; line-height:1.55; overflow-wrap:anywhere; }
+.source-note .source-locator { margin:0 0 8px; color:var(--muted); font-size:12px; }
+.source-note .source-comment { margin-top:10px; }
+.source-note a { color:var(--accent); overflow-wrap:anywhere; }
+
+button[id^="anki-additions-"] { display:none!important; }
+
+
+.module-toolbar { display:flex; flex-wrap:wrap; gap:8px; }
+.module-exports { padding:14px 16px; display:flex; flex-direction:column; gap:10px; border-bottom:1px solid var(--line); }
+.module-export-info { margin:0; color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+.module-exports .actions { align-items:stretch; }
+.module-exports button:disabled { opacity:.5; cursor:not-allowed; }
+.module-exports .toast { margin:0; }
+.toc-help { margin:0; color:var(--muted); font-size:14px; }
+#toc { display:flex; flex-direction:column; gap:12px; }
+.toc-module { border:1px solid var(--line); border-radius:10px; min-width:0; overflow:hidden; }
+.toc-module > .module-toggle { display:block; width:100%; text-align:left; color:var(--fg); border:0; border-radius:0; border-bottom:1px solid var(--line); cursor:pointer; padding:16px 46px 16px 16px; position:relative; background:var(--surface); }
+.toc-module > .module-toggle::after { content:"▸"; position:absolute; right:16px; top:19px; color:var(--accent); font-size:21px; line-height:1; }
+.toc-module > .module-toggle[aria-expanded="true"]::after { content:"▾"; }
+.module-heading { display:inline-flex; flex-direction:column; gap:4px; width:calc(100% - 8px); vertical-align:middle; }
+.module-heading .eyebrow { color:var(--accent); }
+.module-title { color:var(--fg); font-size:17px; font-weight:600; line-height:1.35; overflow-wrap:anywhere; }
+.module-count { color:var(--muted); font-size:13px; font-weight:400; }
+.toc-module > .module-toggle:hover { background:var(--accent-soft); }
+.toc-module > .module-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:-4px; }
+.toc-module .toc { margin:0; padding:4px 16px 12px; }
+.toc-module .toc > li { grid-template-columns:90px minmax(0,1fr); }
+.toc-planned .toc-title { color:var(--muted); }
+.toc-status { display:block; color:var(--muted); font-size:12px; margin-top:4px; }
+.thesis-toolbar { border-top:1px solid var(--line); padding-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.thesis-toolbar .panel-title { flex-basis:100%; }
+@media(max-width:480px) {
+  .toc-module > .module-toggle { padding:14px 40px 14px 12px; }
+  .toc-module .toc { padding-inline:12px; }
+  .toc-module .toc > li { grid-template-columns:1fr; gap:5px; }
+  .module-title { font-size:16px; }
+  .module-toolbar button { flex:1 1 140px; }
+  .module-exports { padding:12px; }
+  .module-exports .actions { flex-direction:column; }
+  .module-exports button { width:100%; }
+}
+
+
+
+/* Layout: one reading column; table of contents and copy-all block on top, then one block per lesson with its own copy button; theses grouped by topic and numbered within the lesson */
+:root {
+  --bg: #f1f4f4;
+  --surface: #f9fbfb;
+  --fg: #1a2224;
+  --muted: #5a676a;
+  --line: #d4dcdd;
+  --accent: #1f6f78;
+  --accent-soft: #d6eaec;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+    --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a1b; --surface: #1b2223; --fg: #e4ebec; --muted: #9aa8aa;
+  --line: #2e393b; --accent: #5fbcc6; --accent-soft: #1d3a3d; color-scheme: dark;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; }
+.wrap {
+  max-width: 760px; margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 32px;
+}
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-size: 30px; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.sub { margin: 0; color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.panel-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button {
+  font: 500 14px var(--font-body); color: var(--bg); background: var(--accent);
+  border: 0; border-radius: 6px; padding: 9px 14px; cursor: pointer;
+}
+button.ghost { color: var(--accent); background: transparent; border: 1px solid var(--accent); padding: 7px 12px; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+textarea {
+  width: 100%; box-sizing: border-box; min-height: 120px; resize: vertical;
+  font: 13px/1.5 var(--font-mono); color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px;
+}
+.toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.toc li { display: grid; grid-template-columns: 4.2em 1fr auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.toc li:last-child { border-bottom: 0; }
+.toc .k { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.toc a { color: var(--fg); text-decoration: none; min-width: 0; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+.toc .c { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lesson { display: flex; flex-direction: column; gap: 24px; padding-top: 8px; border-top: 2px solid var(--fg); scroll-margin-top: 16px; }
+.lesson-head { display: flex; flex-direction: column; gap: 10px; }
+.lesson-head h2 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.lesson-note { font-size: 14px; color: var(--muted); margin: 0; }
+.groups { display: flex; flex-direction: column; gap: 24px; }
+section { display: flex; flex-direction: column; gap: 8px; }
+h3 { margin: 0; font-size: 13px; font-family: var(--font-mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+ol.theses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+ol.theses li { display: grid; grid-template-columns: 3.2em 1fr; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+ol.theses li:last-child { border-bottom: 0; }
+.n { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; padding-top: 2px; }
+ol.theses li p { margin: 0; min-width: 0; }
+li.old p { color: var(--muted); }
+.tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; margin-left: 6px; white-space: nowrap; }
+.toast { font-size: 14px; color: var(--accent); }
+.top { font-size: 14px; color: var(--accent); text-decoration: none; align-self: flex-start; }
+
+
+/* The book and both reading views live in this file, including their sources. */
+* { box-sizing:border-box; }
+body { overflow-wrap:break-word; }
+a { color:var(--accent); text-underline-offset:3px; }
+.button-link { display:inline-block; padding:9px 14px; border-radius:6px; background:var(--accent); color:var(--bg); font-size:14px; font-weight:500; text-decoration:none; }
+.button-link:hover { filter:brightness(1.1); }
+.lesson-reading { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.toc li { grid-template-columns:4.2em minmax(0,1fr); padding-block:14px; }
+.toc-entry { min-width:0; }
+.toc-title { font-weight:600; }
+.toc-actions { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:5px; font-size:14px; }
+.toc-actions a { color:var(--accent); }
+#reader-view { max-width:840px; padding-top:0; }
+.reader-nav { position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; background:var(--bg); border-bottom:1px solid var(--line); font-size:14px; }
+.reader-nav a { text-decoration:none; }
+.reader-nav span { color:var(--muted); white-space:nowrap; }
+.reading-header { margin:32px 0 24px; gap:12px; }
+.reading-header h1 { line-height:1.25; font-size:32px; }
+.reading-contents { display:block; margin-bottom:32px; }
+.reading-contents summary { cursor:pointer; font-weight:500; color:var(--accent); }
+.reading-contents ol { margin-bottom:0; padding-left:24px; }
+.reading-contents li { margin:8px 0; }
+.reading-body { font-size:18px; line-height:1.75; }
+.reading-body h2 { font-size:25px; line-height:1.35; margin:42px 0 18px; scroll-margin-top:85px; }
+.reading-body h3 { font:600 20px/1.4 var(--font-body); text-transform:none; letter-spacing:normal; color:var(--fg); }
+.reading-body p { margin:0 0 19px; }
+.reading-body li { margin:8px 0; }
+.reading-body blockquote { margin:22px 0; padding:16px 20px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 6px 6px 0; }
+.reading-body blockquote p:last-child { margin-bottom:0; }
+.reading-body a { overflow-wrap:anywhere; }
+.reading-body sup { line-height:0; font-size:12px; }
+.reading-body [id] { scroll-margin-top:85px; }
+.reading-body :target { outline:2px solid var(--accent); outline-offset:5px; border-radius:3px; }
+.reading-body .references { padding-left:26px; font-size:15px; line-height:1.6; }
+.table-scroll { max-width:100%; overflow-x:auto; margin:24px 0; border:1px solid var(--line); border-radius:6px; }
+.reading-body table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; }
+.reading-body th, .reading-body td { text-align:left; padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top; }
+.reading-body th { background:var(--accent-soft); }
+.reading-body tbody tr:last-child td { border-bottom:0; }
+.reader-footer { margin-top:40px; align-items:flex-start; gap:16px; }
+@media (max-width:520px) {
+  .reading-header h1 { font-size:26px; }
+  .reading-body { font-size:17px; line-height:1.7; }
+  .reading-body h2 { font-size:23px; }
+  .reader-nav { font-size:13px; gap:8px; }
+  .reader-nav span { display:none; }
+  .toc li { grid-template-columns:1fr; gap:4px; }
+  .reading-body blockquote { padding:12px 14px; }
+}
+@media print {
+  body { background:#fff; color:#000; }
+  .reader-nav, .reader-footer, .reading-contents, #back-top { display:none!important; }
+  .wrap { max-width:none!important; padding:0; }
+  .reading-body { font-size:11pt; }
+  .table-scroll { overflow:visible; }
+}
+</style></head><body><main class="wrap"><article class="reading" id="read-lesson-4" data-lesson="lesson-4">
+      <nav class="reader-nav" aria-label="Навигация по книге">
+        <a href="../keratoconus_theses.html#top">← Оглавление</a><span>Урок 4</span><a href="../keratoconus_theses.html#lesson-4">Тезисы и Anki →</a>
+      </nav>
+      <header class="reading-header"><div class="eyebrow">Модуль 1 · Болезнь и клинический контекст</div>
+        <h1 tabindex="-1">Урок 4. Микроструктура роговицы при кератоконусе</h1>
+        <p class="sub">Редакция текста: 30.11.2026 · 20–25 минут чтения</p>
+      </header>
+      <details class="reading-contents panel"><summary>Содержание урока · 16 разделов</summary><ol><li><a href="#read-lesson-4--chapter-1">1. Карта слоёв: от слёзной плёнки к передней камере</a></li><li><a href="#read-lesson-4--chapter-2">2. Три свойства, которые нельзя подменять друг другом</a></li><li><a href="#read-lesson-4--chapter-3">3. Эпителиальное ремоделирование: маскировка стромальной формы</a></li><li><a href="#read-lesson-4--chapter-4">4. Базальная мембрана эпителия и боуменов слой</a></li><li><a href="#read-lesson-4--chapter-5">5. Строма: архитектура, а не просто количество коллагена</a></li><li><a href="#read-lesson-4--chapter-6">6. Кератоциты: клеточная часть стромы</a></li><li><a href="#read-lesson-4--chapter-7">7. Десцеметова мембрана и эндотелий</a></li><li><a href="#read-lesson-4--chapter-8">8. Кольцо Флейшера и стрии Фогта</a></li><li><a href="#read-lesson-4--chapter-9">9. Рубцевание: изменение ткани и рассеяние света</a></li><li><a href="#read-lesson-4--chapter-10">10. Острый гидропс: откуда берётся вода</a></li><li><a href="#read-lesson-4--chapter-11">11. Почему глубина повреждения меняет хирургическую логику</a></li><li><a href="#read-lesson-4--chapter-12">12. Как читать структурное исследование</a></li><li><a href="#read-lesson-4--chapter-13">13. Клинические примеры</a></li><li><a href="#read-lesson-4--chapter-14">14. Самопроверка</a></li><li><a href="#read-lesson-4--chapter-15">15. Ответы и практическое задание</a></li><li><a href="#read-lesson-4--chapter-16">16. Первоисточники и границы проверки</a></li></ol></details>
+      <div class="reading-body"><p>Главная задача урока — связать строение роговицы с её формой, прозрачностью, механической устойчивостью и клиническими признаками кератоконуса. После уроков о патогенезе и факторах риска важно понимать, <strong>какая структура изменена и какой результат этого изменения мы наблюдаем</strong>.</p>
+<p>После урока нужно уметь различить базальную мембрану эпителия и боуменов слой; объяснить эпителиальное ремоделирование и ламеллярную организацию стромы; связать кольцо Флейшера, стрии Фогта, рубец и гидропс с соответствующими структурами; обосновать, почему общая толщина, прозрачность и прочность — разные свойства.</p>
+<h2 id="read-lesson-4--chapter-1" tabindex="-1">1. Карта слоёв: от слёзной плёнки к передней камере</h2>
+<p>Для клинического разбора используем пять основных зон, отдельно обозначая базальную мембрану эпителия. Это рабочая анатомическая схема, а не утверждение, что все хирургические плоскости исчерпываются пятью слоями. Предесцеметову строму и плоскости послойной диссекции подробно разберём при изучении кератопластики.</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Структура</th>
+<th>Основная роль в этом уроке</th>
+<th>Что важно при кератоконусе</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Эпителий</td>
+<td>Передняя клеточная поверхность и барьер; участие в формировании гладкой оптической поверхности</td>
+<td>Неравномерное ремоделирование; изменения толщины не тождественны изменениям стромы</td>
+</tr>
+<tr>
+<td>Базальная мембрана эпителия</td>
+<td>Тонкий внеклеточный интерфейс под базальными клетками</td>
+<td>Изменения состава и непрерывности; участие в эпителиально-стромальном взаимодействии</td>
+</tr>
+<tr>
+<td>Боуменов слой</td>
+<td>Плотная бесклеточная коллагеновая зона передней роговицы</td>
+<td>Могут встречаться дефекты; это не сама базальная мембрана эпителия</td>
+</tr>
+<tr>
+<td>Строма</td>
+<td>Основной объём роговицы; коллагеновые ламеллы, матрикс и кератоциты</td>
+<td>Изменение архитектуры, истончение, клеточные изменения, рубцевание</td>
+</tr>
+<tr>
+<td>Десцеметова мембрана</td>
+<td>Базальная мембрана эндотелия на задней поверхности стромы</td>
+<td>Её разрыв и отслойка имеют ключевое значение при гидропсе</td>
+</tr>
+<tr>
+<td>Эндотелий</td>
+<td>Клеточный слой, поддерживающий водный баланс роговицы</td>
+<td>Его состояние важно при отёке и выборе вида кератопластики</td>
+</tr>
+</tbody>
+</table></div>
+<p>Коллагеновую организацию нельзя представлять как набор независимых гладких листов: электронная микроскопия показывает взаимосвязи между соседними ламеллами.<sup id="read-lesson-4--cite-2-1"><a href="#read-lesson-4--source-2" aria-label="Источник 2">[2]</a></sup> Структурные изменения передних слоёв при кератоконусе также неоднородны: в гистологических исследованиях описаны разные варианты повреждения эпителия, его базальной мембраны и боуменова слоя.<sup id="read-lesson-4--cite-4-1"><a href="#read-lesson-4--source-4" aria-label="Источник 4">[4]</a></sup><sup id="read-lesson-4--cite-5-1"><a href="#read-lesson-4--source-5" aria-label="Источник 5">[5]</a></sup></p>
+<h2 id="read-lesson-4--chapter-2" tabindex="-1">2. Три свойства, которые нельзя подменять друг другом</h2>
+<p><strong>Форма</strong> определяет, как роговица преломляет свет. Нерегулярная форма может ухудшать изображение при внешне прозрачной роговице. <strong>Прозрачность</strong> связана с прохождением и рассеянием света; центральное помутнение может ограничивать зрение даже после хорошей коррекции нерегулярной оптики. <strong>Механическая устойчивость</strong> зависит от организации ткани, её свойств и условий нагрузки, а не только от числа микрометров.</p>
+<p>Исследования коллагеновой архитектуры и механических свойств показывают, что расположение и глубина ткани имеют значение.<sup id="read-lesson-4--cite-6-1"><a href="#read-lesson-4--source-6" aria-label="Источник 6">[6]</a></sup><sup id="read-lesson-4--cite-7-1"><a href="#read-lesson-4--source-7" aria-label="Источник 7">[7]</a></sup> В CLEK центральное рубцевание было связано со снижением высоко- и низкоконтрастной остроты зрения и жалобами на блики даже с учётом других клинических факторов.<sup id="read-lesson-4--cite-15-1"><a href="#read-lesson-4--source-15" aria-label="Источник 15">[15]</a></sup></p>
+<p>Практический вывод: «роговица прозрачная», «роговица толстая» и «роговица стабильная» — три разных заключения. Ни одно из них не следует автоматически из другого. Толщина также зависит от воды: выраженный отёк способен сделать исходно истончённую роговицу толстой, не устранив заболевание её каркаса.</p>
+<h2 id="read-lesson-4--chapter-3" tabindex="-1">3. Эпителиальное ремоделирование: маскировка стромальной формы</h2>
+<p>Толщина эпителия не постоянна по всей поверхности. В исследовании Reinstein et al. на 54 глазах с кератоконусом средний профиль показывал локальное истончение, окружённое кольцом относительно утолщённого эпителия — <strong>epithelial doughnut pattern</strong>. Отдельные карты эпителия, стромы и всей роговицы давали различную информацию; их минимумы не следует считать заранее совпадающими.<sup id="read-lesson-4--cite-3-1"><a href="#read-lesson-4--source-3" aria-label="Источник 3">[3]</a></sup></p>
+<p>Клиническая интерпретация: эпителиальное перераспределение может частично сглаживать неровность лежащей под ним ткани. Поэтому относительно гладкая наружная поверхность не гарантирует нормальной стромы. Однако ремоделирование не «восстанавливает прочность»: изменение покровного слоя и состояние стромального каркаса — разные вопросы.</p>
+<p>Не превращайте усреднённый паттерн исследования в обязательную картину каждого пациента. Наличие кольцевого паттерна оценивается вместе с томографией и клиническими данными; отсутствие узнаваемого «бублика» само по себе не даёт основания исключить ранний кератоконус. Подробные диагностические ограничения и влияние линз будут рассмотрены в уроке 10.</p>
+<p>Консенсус подчёркивает ограниченность самостоятельной количественной интерпретации:</p>
+<blockquote>
+<p>Despite its contribution to keratoconus diagnosis, specific quantitative epithelial data remain insufficient for diagnosis, classification, and assessment of progression.</p>
+</blockquote>
+<p><strong>Источник:</strong> Global Consensus KC, Ed. 2 (2026), PDF с. 9, Table 3 — продолжение.<sup id="read-lesson-4--cite-1-1"><a href="#read-lesson-4--source-1" aria-label="Источник 1">[1]</a></sup> Это не отрицание пользы эпителиальной карты; речь о пределах её использования для отдельных диагностических и прогностических выводов.</p>
+<h2 id="read-lesson-4--chapter-4" tabindex="-1">4. Базальная мембрана эпителия и боуменов слой</h2>
+<p><strong>Базальная мембрана эпителия</strong> находится непосредственно под его базальными клетками. <strong>Боуменов слой</strong> расположен глубже и представляет собой особым образом организованную бесклеточную коллагеновую зону. Называть боуменов слой базальной мембраной эпителия анатомически неправильно. Электронная микроскопия описывает плотное переплетение его коллагеновых фибрилл; иммуногистохимия отдельно исследует состав собственно базальной мембраны.<sup id="read-lesson-4--cite-2-2"><a href="#read-lesson-4--source-2" aria-label="Источник 2">[2]</a></sup><sup id="read-lesson-4--cite-5-2"><a href="#read-lesson-4--source-5" aria-label="Источник 5">[5]</a></sup></p>
+<p>При кератоконусе встречаются дефекты боуменова слоя, изменения эпителия и матрикса вокруг них. Но важна вариабельность: Scroggs и Proia исследовали 131 материал после сквозной кератопластики и выделили как «типичные» образцы с разрывами боуменова слоя, так и «атипичные» без этих разрывов. Следовательно, утверждение «при кератоконусе боуменов слой обязательно разорван» слишком категорично.<sup id="read-lesson-4--cite-4-2"><a href="#read-lesson-4--source-4" aria-label="Источник 4">[4]</a></sup></p>
+<p>В иммуногистохимической работе 1997 года в зонах дефектов обнаружены изменения белкового состава базальной мембраны, отличавшиеся от исследованных рубцовых роговиц. Авторы обсуждали участие процессов, похожих на заживление раны. Это морфологические данные и патогенетическая интерпретация, а не доказанная последовательность самых ранних событий у каждого пациента.<sup id="read-lesson-4--cite-5-3"><a href="#read-lesson-4--source-5" aria-label="Источник 5">[5]</a></sup></p>
+<p>Нельзя переносить частоту находок в удалённых при операции роговицах на все ранние случаи. Кроме отбора по тяжести, результат зависит от участка среза, обработки ткани и метода исследования. Гистология помогает понять болезнь, но не создаёт для амбулаторного пациента обязательный чек-лист микроскопических повреждений.</p>
+<h2 id="read-lesson-4--chapter-5" tabindex="-1">5. Строма: архитектура, а не просто количество коллагена</h2>
+<p>Стромальный каркас образован коллагеновыми фибриллами, объединёнными в ламеллы и связанными с окружающим внеклеточным матриксом. В нём расположены кератоциты. Ламеллы имеют разные направления, пересекаются и соединяются; расположение волокон влияет на ответ на нагрузку.<sup id="read-lesson-4--cite-2-3"><a href="#read-lesson-4--source-2" aria-label="Источник 2">[2]</a></sup></p>
+<p>Meek et al. с помощью рентгеновского рассеяния выявили при кератоконусе изменённую ориентацию ламелл и неравномерное распределение коллагеновой массы, особенно в области предполагаемой вершины конуса. Авторы интерпретировали результаты как поддерживающие смещение и проскальзывание ламелл.<sup id="read-lesson-4--cite-6-2"><a href="#read-lesson-4--source-6" aria-label="Источник 6">[6]</a></sup> Это важно: истончение нельзя объяснять исключительно буквальным «растворением» коллагена. При этом исследование структуры удалённой ткани не является видеозаписью процесса и само по себе не устанавливает порядок событий in vivo.</p>
+<p>В эксперименте Randleman et al. на донорских роговицах сопротивление разделению стромы зависело от глубины: передние отделы имели более высокую когезионную прочность. Измеряли конкретный механический параметр при определённом способе нагрузки.<sup id="read-lesson-4--cite-7-2"><a href="#read-lesson-4--source-7" aria-label="Источник 7">[7]</a></sup> Его нельзя безоговорочно называть модулем упругости, переносить на любую деформацию или превращать в персональный прогноз эктазии.</p>
+<p>Практический вывод: две роговицы одинаковой толщины могут иметь разные архитектуру, гидратацию и механические свойства. Для индивидуальной оценки измерение толщины дополняют другими данными; числовые пороги и методы биомеханики будут разбираться отдельно.</p>
+<h2 id="read-lesson-4--chapter-6" tabindex="-1">6. Кератоциты: клеточная часть стромы</h2>
+<p>Кератоциты — резидентные клетки стромы, связанные с поддержанием и обновлением её матрикса. При повреждении меняется клеточный ответ; понятия «кератоцит», «активированный фибробласт» и «миофибробласт» обозначают разные состояния и функции, а не взаимозаменяемые названия одной нормальной клетки.</p>
+<p>Kim et al. обнаружили при кератоконусе признаки апоптоза кератоцитов с использованием TUNEL и электронной микроскопии. Исследование поддерживает участие клеточной гибели, но не доказывает, что апоптоз является единственной или обязательной начальной причиной каждого случая.<sup id="read-lesson-4--cite-8-1"><a href="#read-lesson-4--source-8" aria-label="Источник 8">[8]</a></sup></p>
+<p>Конфокальная работа 2007 года показала уменьшение плотности кератоцитов в исследованных группах с кератоконусом и связи с показателями тяжести. В дизайне отдельно учитывалось ношение контактных линз; различия зависели от слоя и группы.<sup id="read-lesson-4--cite-9-1"><a href="#read-lesson-4--source-9" aria-label="Источник 9">[9]</a></sup> Поэтому наблюдаемая плотность клеток требует контекста, а не автоматического заключения «настолько-то процентов ткани погибло».</p>
+<p>Конфокальная микроскопия может выявлять клеточные изменения, которые не видны на обычной томограмме. Но показатель клеточной плотности не является самостоятельным клиническим порогом для CXL. В этом уроке клеточные данные используются для понимания ткани, а не для создания новой шкалы стадирования.</p>
+<h2 id="read-lesson-4--chapter-7" tabindex="-1">7. Десцеметова мембрана и эндотелий</h2>
+<p>Десцеметова мембрана — внеклеточная базальная мембрана, а эндотелий — прилежащий к ней клеточный слой со стороны передней камеры. Они тесно связаны, но не являются одной структурой. Эндотелий участвует в поддержании относительной дегидратации стромы: транспорт жидкости ограничивает её набухание.</p>
+<p>В классическом эксперименте Maurice изолированный эндотелиальный слой на тонкой тканевой опоре переносил жидкость из роговицы. Это исследование ткани кролика подтвердило расположение активного механизма транспорта на эндотелиальной стороне; его численные скорости нельзя переносить непосредственно на пациента.<sup id="read-lesson-4--cite-10-1"><a href="#read-lesson-4--source-10" aria-label="Источник 10">[10]</a></sup></p>
+<p>Утверждение «эндотелий при кератоконусе всегда нормален» тоже излишне категорично. В исследовании Bozkurt et al. плотность эндотелиальных клеток была ниже в группах с более выраженными томографическими изменениями. Это сравнение групп, а не доказательство неизбежного снижения у каждого человека или причина автоматически считать кератоконус первичным эндотелиальным заболеванием.<sup id="read-lesson-4--cite-11-1"><a href="#read-lesson-4--source-11" aria-label="Источник 11">[11]</a></sup></p>
+<p>Практический вывод: состояние эндотелия оценивают по клинической задаче, особенно при отёке и планировании операции. Одно низкое число клеток без контроля качества изображения и клинического контекста не определяет механизм отёка и вид кератопластики.</p>
+<h2 id="read-lesson-4--chapter-8" tabindex="-1">8. Кольцо Флейшера и стрии Фогта</h2>
+<p><strong>Кольцо Флейшера</strong> связано с отложением железосодержащего материала в эпителии. Iwamoto и DeVoe электронно-микроскопически обнаружили скопления частиц ферритина в межклеточных пространствах и вакуолях эпителиальных клеток, преимущественно в базальных слоях изученных образцов. Это не кольцо разрыва стромы и не признак отложения меди.<sup id="read-lesson-4--cite-12-1"><a href="#read-lesson-4--source-12" aria-label="Источник 12">[12]</a></sup></p>
+<p><strong>Стрии Фогта</strong> — линейные клинические изменения, связанные с организацией стромы. Мультимодальная работа 2017 года выявила волнистость ламелл в областях стрий и показала, что микроструктурные стромальные полосы встречаются также в роговицах без кератоконуса; их расположение и вид различались.<sup id="read-lesson-4--cite-13-1"><a href="#read-lesson-4--source-13" aria-label="Источник 13">[13]</a></sup> Нельзя отождествлять любую линию на ОКТ с клинической стрией Фогта или называть каждую стрию разрывом десцеметовой мембраны.</p>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Находка</th>
+<th>Основная локализация/субстрат</th>
+<th>Ошибочная интерпретация</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кольцо Флейшера</td>
+<td>Железосодержащие отложения в эпителии</td>
+<td>«Медное кольцо» или линия механического разрыва</td>
+</tr>
+<tr>
+<td>Стрии Фогта</td>
+<td>Стромальная структура и её деформация</td>
+<td>Обязательный разрыв десцеметовой мембраны</td>
+</tr>
+<tr>
+<td>Рубец</td>
+<td>Перестроенная ткань с помутнением</td>
+<td>Только изменение кривизны, полностью устраняемое любой линзой</td>
+</tr>
+<tr>
+<td>Гидропс</td>
+<td>Острый отёк при нарушении заднего барьера, обычно с разрывом десцеметовой мембраны</td>
+<td>Медленное обычное истончение или восстановление ткани за счёт увеличения толщины</td>
+</tr>
+</tbody>
+</table></div>
+<p>Это ориентиры для локализации, а не самодостаточный набор диагностических критериев. Отсутствие классических видимых признаков не отменяет необходимости оценки ранней эктазии по совокупности данных.</p>
+<h2 id="read-lesson-4--chapter-9" tabindex="-1">9. Рубцевание: изменение ткани и рассеяние света</h2>
+<p>Рубцевание означает перестройку ткани, а не просто увеличение или уменьшение её толщины. При фиброзном заживлении изменяются клетки и внеклеточный матрикс; возникает светорассеяние. Миофибробласты и нарушенное восстановление базальных мембран рассматриваются как важные участники этих процессов.</p>
+<p>В эксперименте на кроликах после PRK дефектное восстановление эпителиальной базальной мембраны сопровождалось появлением миофибробластов и передним стромальным фиброзом; восстановление прозрачности было связано с последующей перестройкой ткани.<sup id="read-lesson-4--cite-14-1"><a href="#read-lesson-4--source-14" aria-label="Источник 14">[14]</a></sup> Это <strong>модель заживления после повреждения</strong>, а не доказательство одинакового механизма всех рубцов при кератоконусе и не основание назначать пациенту экспериментальное антифибротическое лечение.</p>
+<p>Для зрения важны расположение, плотность и глубина помутнения, а также сопутствующая нерегулярная оптика. Данные CLEK подтверждают связь центрального рубца с ухудшением зрительной функции.<sup id="read-lesson-4--cite-15-2"><a href="#read-lesson-4--source-15" aria-label="Источник 15">[15]</a></sup> Практическая интерпретация: контактная коррекция может улучшать оптическую составляющую, но не делает рубцовую ткань прозрачной. Нельзя обещать одинаковый результат всем пациентам с похожим Kmax.</p>
+<p>При описании рубца полезно отдельно записать его положение относительно зрительной зоны, предполагаемую глубину и распространённость. Для глубоких изменений важна связь с десцеметовой мембраной. Решение об операции требует оценки зрения и переносимости коррекции, а не одного слова «рубец».</p>
+<h2 id="read-lesson-4--chapter-10" tabindex="-1">10. Острый гидропс: откуда берётся вода</h2>
+<p>Классическая структурная основа гидропса при эктазии — нарушение целостности десцеметовой мембраны с потерей нормального заднего барьера. Влага передней камеры поступает в строму, формируя выраженный отёк; могут появляться внутристромальные полости/щели и отслойка десцеметовой мембраны.<sup id="read-lesson-4--cite-16-1"><a href="#read-lesson-4--source-16" aria-label="Источник 16">[16]</a></sup> В отдельном клиническом наблюдении обсуждалось предполагаемое повреждение задней стромы; это не установленный механизм каждого гидропса.<sup id="read-lesson-4--cite-17-1"><a href="#read-lesson-4--source-17" aria-label="Источник 17">[17]</a></sup> Конкретную анатомию нельзя определять только по наружному виду помутнения.</p>
+<p>Basu et al. проанализировали AS-OCT у 24 пациентов с острым гидропсом. Описаны отслойки с разрывом и завёрнутыми краями, с разрывом и плоскими краями, а в одном наблюдении — отслойка без выявленного разрыва. Более крупный разрыв и более глубокая отслойка были связаны с более длительным отёком. Это небольшая ретроспективная серия, а не универсальный калькулятор длительности заживления.<sup id="read-lesson-4--cite-16-2"><a href="#read-lesson-4--source-16" aria-label="Источник 16">[16]</a></sup></p>
+<p>Следствие для интерпретации снимка: отсутствие видимого разрыва на одном срезе не доказывает целостность всей мембраны. Анализируют набор срезов и качество визуализации. При выраженном отёке прежние измерения кривизны и толщины нельзя напрямую сопоставлять с текущими как обычную динамику эктазии.</p>
+<p>Роговица при гидропсе может стать значительно толще, хотя заболевание возникло на фоне эктазии. Это вода и структурное расслоение, а не восстановление коллагенового каркаса. После разрешения отёка остаются изменения формы и возможный рубец; окончательную оптическую оценку отделяют от оценки острого эпизода.</p>
+<p>При внезапном снижении зрения, боли и новом помутнении у пациента с кератоконусом требуется <strong>срочный очный осмотр</strong>. Нельзя по переписке считать любое белое пятно гидропсом: необходимо оценить эпителий, инфильтрацию, целостность роговицы и другие причины острого состояния. Это клиническое правило маршрутизации курса. Выбор капель, внутриглазного газа, швов и операции выходит за пределы урока о микроструктуре.</p>
+<h2 id="read-lesson-4--chapter-11" tabindex="-1">11. Почему глубина повреждения меняет хирургическую логику</h2>
+<p>При обсуждении кератопластики важно знать, какие ткани нужно заменить и какие можно сохранить. DALK — глубокая передняя послойная кератопластика — сохраняет собственный эндотелий; PK — сквозная кератопластика — включает замену роговицы на всю толщину. Эта разница объясняет, почему «кератоконус тяжёлый» недостаточно для выбора метода.</p>
+<p>Консенсус формулирует предпочтение с существенными условиями:</p>
+<blockquote>
+<p>DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).</p>
+</blockquote>
+<p><strong>Источник:</strong> Global Consensus KC, Ed. 2 (2026), PDF с. 14, Table 7.<sup id="read-lesson-4--cite-1-2"><a href="#read-lesson-4--source-1" aria-label="Источник 1">[1]</a></sup></p>
+<p>Смысл для этого урока: здоровый эндотелий, глубокий рубец и вовлечение десцеметовой мембраны имеют разные последствия. Цитата не означает, что любой поверхностный рубец требует PK, а перенесённый гидропс сам по себе автоматически определяет будущую операцию.</p>
+<p>Оценка должна включать функцию и анатомию:</p>
+<blockquote>
+<p>The following examinations are considered appropriate to define the indication and type of keratoplasty surgery: CDVA, AS-OCT, contact lens-CDVA, biomicroscopy of the anterior segment and fundus examination, corneal tomography, and endothelial/confocal microscopy.</p>
+</blockquote>
+<p><strong>Источник:</strong> Global Consensus KC, Ed. 2 (2026), PDF с. 14, Table 7.<sup id="read-lesson-4--cite-1-3"><a href="#read-lesson-4--source-1" aria-label="Источник 1">[1]</a></sup> CDVA — корригированная острота зрения вдаль; contact lens-CDVA — её оценка с контактной коррекцией. Это перечень подходящих методов, а не требование автоматически назначать каждое исследование любому пациенту.</p>
+<h2 id="read-lesson-4--chapter-12" tabindex="-1">12. Как читать структурное исследование</h2>
+<div class="table-scroll" role="region" aria-label="Таблица урока" tabindex="0"><table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>На какой вопрос помогает ответить</th>
+<th>Граница вывода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Щелевая лампа</td>
+<td>Есть ли видимое помутнение, кольцо, стрии, отёк; где расположена находка?</td>
+<td>Не заменяет количественную оценку всех слоёв и ранней эктазии</td>
+</tr>
+<tr>
+<td>Карта толщины эпителия</td>
+<td>Как распределена толщина покровного слоя?</td>
+<td>Не является прямым измерением прочности стромы</td>
+</tr>
+<tr>
+<td>Томография</td>
+<td>Каковы форма передней/задней поверхностей и профиль общей толщины?</td>
+<td>Не является гистологией или подсчётом кератоцитов</td>
+</tr>
+<tr>
+<td>AS-OCT</td>
+<td>Как выглядят срезы, глубина рубца, десцеметова мембрана, отслойки и щели?</td>
+<td>Один срез не описывает весь объём; влияют разрешение и видимость границ</td>
+</tr>
+<tr>
+<td>Конфокальная/эндотелиальная микроскопия</td>
+<td>Какие клеточные структуры и показатели удаётся получить?</td>
+<td>Зависит от зоны, качества изображения и способа анализа; не заменяет клинический контекст</td>
+</tr>
+<tr>
+<td>Гистология удалённой ткани</td>
+<td>Каковы изменения на клеточном и тканевом уровне?</td>
+<td>Отбор хирургических образцов и обработка ограничивают перенос на раннюю болезнь</td>
+</tr>
+</tbody>
+</table></div>
+<p>Эта таблица — учебное сопоставление возможностей, основанное на исследованиях выше. Подробные технические режимы и контроль качества будут в диагностическом модуле.</p>
+<p>Рабочая последовательность: <strong>локализовать находку → описать форму и прозрачность → оценить доступные данные о слоях → отделить наблюдение от механистической гипотезы → выбрать следующий клинический вопрос</strong>. Например, фраза «в центре плотное помутнение» ещё не отвечает на вопрос о глубине рубца и состоянии эндотелия.</p>
+<h2 id="read-lesson-4--chapter-13" tabindex="-1">13. Клинические примеры</h2>
+<p><strong>Случай 1. Гладкая передняя поверхность и подозрительная строма.</strong> Эпителиальная карта показывает локальное истончение, окружённое относительным утолщением. Правильная интерпретация: ремоделирование может маскировать неровность подлежащей ткани; нужно сопоставить карту с томографией и качеством данных. Это не самостоятельное доказательство диагноза и не показатель восстановленной прочности.</p>
+<p><strong>Случай 2. Кольцо и линии.</strong> У пациента видны пигментированное кольцо и вертикальные стрии. Кольцо Флейшера связывают с железосодержащими отложениями в эпителии; стрии — со стромальной структурой. Из этих находок нельзя сделать вывод, что десцеметова мембрана разорвана и имеется гидропс.</p>
+<p><strong>Случай 3. Роговица стала толще за сутки.</strong> У пациента с кератоконусом внезапно снизилось зрение, появилась боль и помутнение; на AS-OCT выраженный отёк и отслойка десцеметовой мембраны. Это острое состояние, требующее очной оценки и дифференциальной диагностики. Увеличение толщины не является улучшением эктазии и не подходит для обычного сравнения стадии с прежним визитом.</p>
+<p><strong>Случай 4. Линза улучшает оптику, но зрение остаётся ограниченным.</strong> У пациента центральное помутнение. Следует отдельно оценить рубец, остаточную оптическую нерегулярность и другие причины снижения зрения. Отсутствие ожидаемого результата не доказывает само по себе неправильный подбор линзы, а наличие рубца не определяет автоматически вид операции.</p>
+<p><strong>Случай 5. Планирование кератопластики.</strong> Сравниваются два глаза с выраженной эктазией: в одном сохранён эндотелий и нет глубокого рубца с вовлечением десцеметовой мембраны, в другом имеются значимые задние изменения. Одинаковая общая градация тяжести не делает хирургическую анатомию одинаковой. Требуется оценка показаний и метода с учётом цитируемых условий консенсуса.</p>
+<h2 id="read-lesson-4--chapter-14" tabindex="-1">14. Самопроверка</h2>
+<ol>
+<li>Чем базальная мембрана эпителия отличается от боуменова слоя? Почему дефект боуменова слоя нельзя считать обязательным признаком каждого случая?</li>
+<li>Что означает эпителиальный «бублик» и чего он не устанавливает самостоятельно?</li>
+<li>Почему одинаковая толщина двух роговиц не означает одинаковой механической устойчивости? Что именно измеряли в эксперименте Randleman?</li>
+<li>Где расположен субстрат кольца Флейшера, с чем связаны стрии Фогта и почему эти находки не равнозначны гидропсу?</li>
+<li>Почему при гидропсе роговица утолщается, а при выборе DALK/PK важны эндотелий и глубина рубца?</li>
+</ol>
+<h2 id="read-lesson-4--chapter-15" tabindex="-1">15. Ответы и практическое задание</h2>
+<p><strong>1.</strong> Базальная мембрана лежит непосредственно под базальными клетками эпителия; боуменов слой — более глубокая бесклеточная коллагеновая зона. В хирургическом материале описаны варианты кератоконуса без разрывов боуменова слоя; кроме того, такой материал не представляет всю раннюю болезнь.</p>
+<p><strong>2.</strong> Это распределение с локальным истончением эпителия и окружающим относительным утолщением. Оно помогает понять взаимодействие эпителия и стромы, но не заменяет комплексную диагностику, стадирование или оценку динамики.</p>
+<p><strong>3.</strong> Имеют значение архитектура, гидратация и условия нагрузки. В донорском эксперименте оценивали когезионную прочность при механическом разделении стромы на разных глубинах; это не универсальная мера всех механических свойств.</p>
+<p><strong>4.</strong> Железосодержащие отложения располагаются в эпителии; стрии связаны со стромальной организацией и деформацией. Гидропс представляет острый отёк при нарушении заднего барьера, обычно с повреждением десцеметовой мембраны. Это разные процессы.</p>
+<p><strong>5.</strong> Толщину увеличивает вода, а не восстановившийся каркас. DALK сохраняет собственный эндотелий; значимые эндотелиальные изменения и глубокое рубцевание с вовлечением десцеметовой мембраны меняют план кератопластики. Окончательное решение зависит также от зрения и переносимости коррекции.</p>
+<p><strong>Практическое задание.</strong> Для четырёх находок — эпителиального кольцевого паттерна, кольца Флейшера, центрального рубца и острого отёка — заполните четыре графы: предполагаемая структура; наблюдаемое изменение; чего оно не доказывает; следующий метод/клинический вопрос. Для острого отёка отдельно отметьте срочность.</p>
+<p><strong>Краткий образец решения:</strong> эпителиальный паттерн → эпителий/подлежащая форма → не самостоятельный диагноз → сопоставление с томографией; кольцо Флейшера → эпителиальные отложения → не разрыв десцеметовой мембраны → клиническая оценка роговицы; рубец → помутневшая перестроенная ткань → не автоматическое показание к PK → глубина, зрение с коррекцией, эндотелий; острый отёк → задний барьер и гидратация → не восстановление толщины → срочный осмотр и визуализация по показаниям.</p>
+<h2 id="read-lesson-4--chapter-16" tabindex="-1">16. Первоисточники и границы проверки</h2>
+<p>Цитаты консенсуса сверены визуально с предоставленным PDF; номера страниц относятся к его нумерации 1–21. Для ряда исследований проверены авторские аннотации, а не полный текст — это указано ниже. Старые первичные работы используются для анатомических и морфологических результатов, а не как современные лечебные протоколы. Клинические таблицы, схема слоёв и учебные случаи — авторское обобщение, а не изображения пациентов или дословные рекомендации источников.</p>
+<ol class="references">
+<li id="read-lesson-4--source-1">Gomes JAP, Hafezi F, Ambrósio R Jr et al. <strong>Global Consensus on Keratoconus and Ectatic Diseases—Edition 2.</strong> Cornea, 2026. Короткое имя: <strong>Global Consensus KC, Ed. 2 (2026)</strong>. <a href="https://doi.org/10.1097/ICO.0000000000004170" target="_blank" rel="noopener noreferrer">DOI</a>. Предоставленный PDF, с. 9, Table 3; с. 14, Table 7. Полный текст и визуальная сверка цитат. <a href="#read-lesson-4--cite-1-1" aria-label="К ссылке 1, упоминание 1">↩</a> <a href="#read-lesson-4--cite-1-2" aria-label="К ссылке 1, упоминание 2">↩2</a> <a href="#read-lesson-4--cite-1-3" aria-label="К ссылке 1, упоминание 3">↩3</a></li>
+<li id="read-lesson-4--source-2">Komai Y, Ushiki T. <strong>The three-dimensional organization of collagen fibrils in the human cornea and sclera.</strong> Invest Ophthalmol Vis Sci. 1991;32:2244–2258. <a href="https://pubmed.ncbi.nlm.nih.gov/2071337/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация; электронная микроскопия тканей человека. Структурное описание не равно измерению индивидуальной прочности. <a href="#read-lesson-4--cite-2-1" aria-label="К ссылке 2, упоминание 1">↩</a> <a href="#read-lesson-4--cite-2-2" aria-label="К ссылке 2, упоминание 2">↩2</a> <a href="#read-lesson-4--cite-2-3" aria-label="К ссылке 2, упоминание 3">↩3</a></li>
+<li id="read-lesson-4--source-3">Reinstein DZ et al. <strong>Epithelial, stromal, and total corneal thickness in keratoconus: three-dimensional display with Artemis very-high frequency digital ultrasound.</strong> J Refract Surg. 2010;26:259–271. <a href="https://doi.org/10.3928/1081597X-20100218-01" target="_blank" rel="noopener noreferrer">DOI</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/20415322/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверены авторская аннотация и описание результатов оригинальной статьи. 54 глаза, усреднённые карты; не универсальный диагностический порог. <a href="#read-lesson-4--cite-3-1" aria-label="К ссылке 3, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-4">Scroggs MW, Proia AD. <strong>Histopathological variation in keratoconus.</strong> Cornea. 1992;11:553–559. <a href="https://doi.org/10.1097/00003226-199211000-00012" target="_blank" rel="noopener noreferrer">DOI</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/1468218/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. 131 образец после сквозной кератопластики; ограничения хирургической выборки. <a href="#read-lesson-4--cite-4-1" aria-label="К ссылке 4, упоминание 1">↩</a> <a href="#read-lesson-4--cite-4-2" aria-label="К ссылке 4, упоминание 2">↩2</a></li>
+<li id="read-lesson-4--source-5"><strong>The immunohistochemical composition of corneal basement membrane in keratoconus.</strong> 1997. <a href="https://pubmed.ncbi.nlm.nih.gov/9255508/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Сравнение нормальных, рубцовых и кератоконусных роговиц; патогенетическая интерпретация не устанавливает хронологию раннего заболевания. <a href="#read-lesson-4--cite-5-1" aria-label="К ссылке 5, упоминание 1">↩</a> <a href="#read-lesson-4--cite-5-2" aria-label="К ссылке 5, упоминание 2">↩2</a> <a href="#read-lesson-4--cite-5-3" aria-label="К ссылке 5, упоминание 3">↩3</a></li>
+<li id="read-lesson-4--source-6">Meek KM et al. <strong>Changes in collagen orientation and distribution in keratoconus corneas.</strong> Invest Ophthalmol Vis Sci. 2005. <a href="https://orca.cardiff.ac.uk/id/eprint/841/" target="_blank" rel="noopener noreferrer">Авторский репозиторий</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/15914608/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена оригинальная аннотация в репозитории университета. Структурные данные и авторская модель смещения ламелл. <a href="#read-lesson-4--cite-6-1" aria-label="К ссылке 6, упоминание 1">↩</a> <a href="#read-lesson-4--cite-6-2" aria-label="К ссылке 6, упоминание 2">↩2</a></li>
+<li id="read-lesson-4--source-7">Randleman JB et al. <strong>Depth-dependent cohesive tensile strength in human donor corneas: implications for refractive surgery.</strong> J Refract Surg. 2008;24:S85–S89. <a href="https://doi.org/10.3928/1081597X-20080101-15" target="_blank" rel="noopener noreferrer">DOI</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/18269156/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Донорский эксперимент; метод разделения ткани и измеренная величина ограничивают перенос результатов. <a href="#read-lesson-4--cite-7-1" aria-label="К ссылке 7, упоминание 1">↩</a> <a href="#read-lesson-4--cite-7-2" aria-label="К ссылке 7, упоминание 2">↩2</a></li>
+<li id="read-lesson-4--source-8">Kim WJ, Rabinowitz YS, Meisler DM, Wilson SE. <strong>Keratocyte apoptosis associated with keratoconus.</strong> Exp Eye Res. 1999;69:475–481. <a href="https://pubmed.ncbi.nlm.nih.gov/10548467/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. TUNEL и электронная микроскопия; ассоциация не устанавливает единственную причину болезни. <a href="#read-lesson-4--cite-8-1" aria-label="К ссылке 8, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-9"><strong>Laser scanning in vivo confocal analysis of keratocyte density in keratoconus.</strong> Ophthalmology. 2007. <a href="https://pubmed.ncbi.nlm.nih.gov/17825419/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Поперечное сравнение групп, учёт контактных линз; клеточная плотность не является самостоятельным показанием к CXL. <a href="#read-lesson-4--cite-9-1" aria-label="К ссылке 9, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-10">Maurice DM. <strong>The location of the fluid pump in the cornea.</strong> J Physiol. 1972;221:43–54. <a href="https://doi.org/10.1113/jphysiol.1972.sp009737" target="_blank" rel="noopener noreferrer">DOI</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/5016991/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Эксперимент на ткани кролика, не клинический норматив скорости транспорта. <a href="#read-lesson-4--cite-10-1" aria-label="К ссылке 10, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-11">Bozkurt B et al. <strong>Correlation of Corneal Endothelial Cell Density with Corneal Tomographic Parameters in Eyes with Keratoconus.</strong> Turk J Ophthalmol. 2017;47:255–260. <a href="https://oftalmoloji.org/article/10.4274/tjo.22800" target="_blank" rel="noopener noreferrer">Оригинальная статья</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/29109893/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверены методы и результаты на сайте журнала. Сравнение групп тяжести не равно продольному наблюдению за каждым пациентом; классификацию этой работы не подменять современной ABCD. <a href="#read-lesson-4--cite-11-1" aria-label="К ссылке 11, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-12">Iwamoto T, DeVoe AG. <strong>Electron microscopical study of the Fleisher ring.</strong> Arch Ophthalmol. 1976;94:1579–1584. <a href="https://doi.org/10.1001/archopht.1976.03910040409017" target="_blank" rel="noopener noreferrer">DOI</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/962667/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Четыре роговичных образца; оригинальное написание Fleisher сохранено в названии. <a href="#read-lesson-4--cite-12-1" aria-label="К ссылке 12, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-13"><strong>Stromal striae: a new insight into corneal physiology and mechanics.</strong> Scientific Reports. 2017. <a href="https://pubmed.ncbi.nlm.nih.gov/29051516/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверены авторская аннотация и описания иллюстраций оригинальной работы. Мультимодальные изображения; микроскопические стромальные полосы и клинический признак не следует безусловно отождествлять. <a href="#read-lesson-4--cite-13-1" aria-label="К ссылке 13, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-14"><strong>Epithelial Basement Membrane Regeneration After PRK-Induced Epithelial-Stromal Injury in Rabbits: Fibrotic Versus Non-fibrotic Corneal Healing.</strong> J Refract Surg. 2022;38:50–60. <a href="https://pubmed.ncbi.nlm.nih.gov/35020537/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверены авторская аннотация и описания иллюстраций. Экспериментальная модель повреждения, не исследование лечения рубцов при кератоконусе. <a href="#read-lesson-4--cite-14-1" aria-label="К ссылке 14, упоминание 1">↩</a></li>
+<li id="read-lesson-4--source-15">CLEK Study. <strong>Corneal scarring and vision in keratoconus: a baseline report from the Collaborative Longitudinal Evaluation of Keratoconus (CLEK) Study.</strong> 2000. <a href="https://pubmed.ncbi.nlm.nih.gov/11095054/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Ассоциации на исходном визите; не прогноз результата конкретной линзы или операции. <a href="#read-lesson-4--cite-15-1" aria-label="К ссылке 15, упоминание 1">↩</a> <a href="#read-lesson-4--cite-15-2" aria-label="К ссылке 15, упоминание 2">↩2</a></li>
+<li id="read-lesson-4--source-16">Basu S et al. <strong>Anterior segment optical coherence tomography features of acute corneal hydrops.</strong> Cornea. 2012;31:479–485. <a href="https://pubmed.ncbi.nlm.nih.gov/22314821/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Ретроспективная серия из 24 пациентов; размеры дефекта и длительность отёка не образуют универсальную лечебную номограмму. <a href="#read-lesson-4--cite-16-1" aria-label="К ссылке 16, упоминание 1">↩</a> <a href="#read-lesson-4--cite-16-2" aria-label="К ссылке 16, упоминание 2">↩2</a></li>
+<li id="read-lesson-4--source-17"><strong>Severe Corneal Hydrops With Suspected Posterior Stromal Rupture Managed With Ultrathin Descemet-Stripping Automated Endothelial Keratoplasty.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/32925430/" target="_blank" rel="noopener noreferrer">PubMed</a>. Проверена авторская аннотация. Единичное наблюдение; роль предполагаемого повреждения задней стромы и место эндотелиальной кератопластики требуют дальнейших исследований. <a href="#read-lesson-4--cite-17-1" aria-label="К ссылке 17, упоминание 1">↩</a></li>
+</ol>
+</div>
+      <nav class="reader-footer panel" aria-label="После чтения">
+        <a class="button-link" href="../keratoconus_theses.html#lesson-4">К тезисам и карточкам урока 4</a>
+        <a href="../keratoconus_theses.html#read-lesson-3">← Урок 3</a>
+        <a href="../keratoconus_theses.html#top">Оглавление книги</a>
+      <a href="../keratoconus_theses.html#read-lesson-5">Урок 5 →</a>
+</nav>
+    </article></main></body></html>

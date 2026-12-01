@@ -1,0 +1,2118 @@
+{
+  "1.01": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 1,
+        "location": "Abstract — Purpose",
+        "text": "This initiative aimed to establish a consensus among global ophthalmology experts, including corneal and refractive specialists from 6 continents, on the definition, diagnosis, staging, clinical management, and surgical treatment of keratoconus and ectatic corneal diseases."
+      }
+    ],
+    "comment": ""
+  },
+  "1.02": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 1,
+        "location": "Author contributions",
+        "text": "J. A. P. Gomes, F. Hafezi, and R. Ambrósio Jr. led the project design, coordinated the Delphi process, and co-wrote the manuscript."
+      },
+      {
+        "page": 2,
+        "location": "Библиографическая строка",
+        "text": "(Cornea 2026;00:1–21)"
+      }
+    ],
+    "comment": ""
+  },
+  "1.03": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 2,
+        "location": "Abstract — Methods",
+        "text": "A total of 128 ophthalmologists participated, with 3 main coordinators and 125 keratoconus experts distributed across 7 panels:"
+      },
+      {
+        "page": 1,
+        "location": "Abstract — Purpose",
+        "text": "incorporates advances in new technologies, and integrates the expertise of corneal and refractive surgeons from 12 international societies."
+      }
+    ],
+    "comment": "Первая цитата — начало предложения перед перечнем панелей."
+  },
+  "1.04": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 20,
+        "location": "Conclusions",
+        "text": "This updated Global Consensus used a modified Delphi methodology to refine guidance on the definition, diagnosis, and management of keratoconus and other ectatic corneal disorders."
+      },
+      {
+        "page": 2,
+        "location": "Abstract — Methods",
+        "text": "The consensus threshold was defined as at least two-thirds agreement."
+      }
+    ],
+    "comment": ""
+  },
+  "1.10": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Methods — Data Collection and Analysis",
+        "text": "The consensus threshold was defined as when at least two-thirds of the panel selected the same option, consistent with the cutoff point used in the I Global Consensus."
+      },
+      {
+        "page": 20,
+        "location": "Conclusions",
+        "text": "However, consensus does not equate to definitive scientific truth; rather, it represents a structured convergence of expert opinion based on current knowledge, clinical experience, and available evidence."
+      }
+    ],
+    "comment": "Вывод об истинности или ложности — методологическое пояснение курса: результат голосования сам по себе не является проверкой гипотезы."
+  },
+  "1.11": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Methods — Selection of Expert Panel",
+        "text": "As with all Delphi-based consensus initiatives, the recommendations presented reflect expert agreement rather than uniform evidence derived from randomized or prospective studies. Where available, published literature informed the statements; where evidence is limited or evolving, expert clinical judgment was used."
+      }
+    ],
+    "comment": "Зависимость силы доказательств от поддерживающих данных — методологическое пояснение курса."
+  },
+  "1.14": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "Keratoconus was defined as a primary, bilateral, typically asymmetrical corneal ectasia, characterized by progressive steepening of the cornea and a cone-apex–centered thinning."
+      }
+    ],
+    "comment": ""
+  },
+  "1.15": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "The major diagnostic criteria for clinical keratoconus are an abnormal steepening of the anterior and/or posterior corneal surfaces, an abnormal corneal thickness profile, classic slit-lamp biomicroscopic signs, and a decline in CDVA."
+      },
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "Although these 4 criteria were considered “major criteria,” the last 2 are not mandatory for the diagnosis of keratoconus, especially in the early stages of the disease"
+      }
+    ],
+    "comment": "В статье названы четыре основных критерия; последние два не обязательны, особенно на ранней стадии. CDVA — корригированная острота зрения вдаль."
+  },
+  "1.16": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "The major diagnostic criteria for clinical keratoconus are an abnormal steepening of the anterior and/or posterior corneal surfaces, an abnormal corneal thickness profile, classic slit-lamp biomicroscopic signs, and a decline in CDVA."
+      },
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "Although these 4 criteria were considered “major criteria,” the last 2 are not mandatory for the diagnosis of keratoconus, especially in the early stages of the disease"
+      }
+    ],
+    "comment": "В статье названы четыре основных критерия; последние два не обязательны, особенно на ранней стадии. CDVA — корригированная острота зрения вдаль."
+  },
+  "1.17": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 8,
+        "location": "Table 3 — Keratoconus staging criteria",
+        "text": "Patients who meet the definition of keratoconus can be stratified into mild, moderate, and severe disease categories as shown in the new proposed keratoconus severity staging (Table 2), which is based on the Belin ABCD classification."
+      }
+    ],
+    "comment": "Предложенная градация тяжести на основе ABCD не тождественна ABCD Progression Display."
+  },
+  "1.30": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 4,
+        "location": "Results — Group 1: Definition, Diagnosis, and Staging",
+        "text": "Keratoconus was defined as a primary, bilateral, typically asymmetrical corneal ectasia, characterized by progressive steepening of the cornea and a cone-apex–centered thinning."
+      }
+    ],
+    "comment": "Фраза о возможном отсутствии выявляемых признаков парного глаза — пояснение курса к асимметрии; сама цитата не устанавливает диагноз этого глаза."
+  },
+  "1.32": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 1: Suspicious keratoconus",
+        "text": "Suspicious keratoconus was defined as an eye (or both eyes) showing some clinical features suggestive of keratoconus, but without sufficient anterior or posterior corneal curvature abnormalities to establish a definitive diagnosis."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 1: Suspicious keratoconus",
+        "text": "Notably, in this case, the fellow eye does not exhibit clinical signs of keratoconus."
+      }
+    ],
+    "comment": "Разграничение с внешне нормальным парным глазом при установленном кератоконусе — пояснение к приведённому определению."
+  },
+  "1.37": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "The main criteria for defining keratoconus progression include significant, consistent, measurable changes in anterior curvature, posterior curvature, corneal thinnest pachymetry (corneal thinning), and deterioration in visual acuity."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "Although these 4 criteria were considered as “major criteria,” the deterioration in visual acuity is not mandatory for the diagnosis of progression."
+      }
+    ],
+    "comment": "Этот фрагмент не задаёт универсальный числовой порог и не утверждает, что любого единичного изменения достаточно для диагностики прогрессирования."
+  },
+  "1.38": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "The main criteria for defining keratoconus progression include significant, consistent, measurable changes in anterior curvature, posterior curvature, corneal thinnest pachymetry (corneal thinning), and deterioration in visual acuity."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "Although these 4 criteria were considered as “major criteria,” the deterioration in visual acuity is not mandatory for the diagnosis of progression."
+      }
+    ],
+    "comment": "Этот фрагмент не задаёт универсальный числовой порог и не утверждает, что любого единичного изменения достаточно для диагностики прогрессирования."
+  },
+  "1.39": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "A substantial majority of panelists (92%) agreed that Kmax has low repeatability and reproducibility in evaluating keratoconus progression."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus progression",
+        "text": "Nevertheless, 75% of panelists still use Kmax in their clinical practices for this purpose, and 67% consider Kmax as a relevant parameter for evaluating progression."
+      }
+    ],
+    "comment": "Совместная оценка Kmax с другими показателями — клиническое пояснение курса, а не дословная часть этих предложений."
+  },
+  "1.40": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 8,
+        "location": "Table 3 — Keratoconus progression",
+        "text": "The anterior radius of curvature demonstrates better reproducibility and repeatability than Kmax."
+      }
+    ],
+    "comment": ""
+  },
+  "1.41": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Results — Group 3: Corneal Cross-linking for Progression",
+        "text": "There was consensus that central corneal pachymetry should not be used as a standalone parameter for assessing progression."
+      }
+    ],
+    "comment": ""
+  },
+  "1.46": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Table 4 — Main findings",
+        "text": "Inflammation may contribute to keratoconus pathogenesis."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "Further, inflammation was thought to have a role in the pathogenesis of keratoconus (100% consensus)."
+      }
+    ],
+    "comment": "Единогласие экспертов не отменяет осторожное may в итоговой таблице."
+  },
+  "1.47": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Results — Group 2: Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      }
+    ],
+    "comment": ""
+  },
+  "2.04": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Results — Group 2: Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      }
+    ],
+    "comment": ""
+  },
+  "1.48": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "Consensus also emerged around nonsurgical measures to reduce the risk of progression, including the use of topical antiallergic medications, lubricants to alleviate itch and improve comfort, and patient education to prevent eye rubbing."
+      }
+    ],
+    "comment": "Это экспертная рекомендация с целью снизить риск прогрессирования. Она не доказывает самостоятельный стабилизирующий эффект капель и не заменяет CXL при показаниях."
+  },
+  "1.49": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "Consensus also emerged around nonsurgical measures to reduce the risk of progression, including the use of topical antiallergic medications, lubricants to alleviate itch and improve comfort, and patient education to prevent eye rubbing."
+      }
+    ],
+    "comment": "Это экспертная рекомендация с целью снизить риск прогрессирования. Она не доказывает самостоятельный стабилизирующий эффект капель и не заменяет CXL при показаниях."
+  },
+  "1.51": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "In Round 2, the recommendation to avoid eye rubbing achieved complete consensus (100%)."
+      }
+    ],
+    "comment": ""
+  },
+  "1.52": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      },
+      {
+        "page": 9,
+        "location": "Results — Group 3: Corneal Cross-linking for Progression",
+        "text": "this recommendation should neither delay nor replace timely CXL treatment in a progressive disease."
+      }
+    ],
+    "comment": "Во второй выдержке this recommendation относится к рекомендации прекратить трение глаз."
+  },
+  "1.53": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 6,
+        "location": "Results — Group 1: Primary ectasias",
+        "text": "Among the primary ectasias, keratoconus is differentiated by its characteristic pattern of central or paracentral thinning, in contrast to the peripheral thinning seen in pellucid marginal degeneration or the diffuse thinning in keratoglobus."
+      }
+    ],
+    "comment": ""
+  },
+  "1.60": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "CXL should be considered upon diagnosis without waiting for progression in pediatric patients with confirmed topographic or tomographic keratoconus."
+      },
+      {
+        "page": 10,
+        "location": "Results — Group 3: Pediatric keratoconus",
+        "text": "However, no consensus emerged for pediatric keratoconus without documented progression: 46% preferred monitoring, 33% favored epi-off CXL, and 20% supported epi-on CXL."
+      }
+    ],
+    "comment": "Рекомендация рассмотреть CXL при подтверждённом диагнозе не означает единогласия по конкретной тактике у ребёнка без документированной динамики."
+  },
+  "1.61": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Results — Group 3: Pediatric keratoconus",
+        "text": "For pediatric keratoconus with documented progression, epi-off CXL was the preferred approach."
+      }
+    ],
+    "comment": ""
+  },
+  "1.62": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus screening in children",
+        "text": "Complementary examinations (beyond clinical history, slit-lamp examination, and visual acuity assessment) should be considered, particularly in children aged between 6 and 18 years who present with astigmatism greater than 2 D in subjective refraction, taking into account local health care resources, access to care, and socioeconomic factors."
+      },
+      {
+        "page": 7,
+        "location": "Results — Group 1: Keratoconus screening in children",
+        "text": "There was consensus that children with corneal astigmatism exceeding 2 D should undergo Placido disk topography and/or corneal tomography (Scheimpflug imaging or AS-OCT) for further evaluation."
+      }
+    ],
+    "comment": "В тексте различаются астигматизм по субъективной рефракции и роговичный астигматизм; and/or не требует одновременно выполнить оба исследования."
+  },
+  "2.07": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Results — Group 6: Elective Refractive Surgery",
+        "text": "In contrast, there was strong agreement that a positive family history of keratoconus should be considered a relevant risk factor, as it may indicate an increased risk of postoperative corneal instability."
+      },
+      {
+        "page": 13,
+        "location": "Results — Group 6: Elective Refractive Surgery",
+        "text": "Although family history alone was not deemed sufficient to exclude a patient from surgery, it was recommended as an additional factor to be weighed alongside tomography findings and other screening tools."
+      }
+    ],
+    "comment": ""
+  },
+  "2.23": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Results — Group 6: Elective Refractive Surgery",
+        "text": "Consequently, the panel did not recommend routine genetic screening in candidates for refractive surgery."
+      }
+    ],
+    "comment": "Рекомендация относится к кандидатам на рефракционную хирургию; её нельзя автоматически переносить на любые показания к генетическому обследованию."
+  },
+  "2.24": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 8,
+        "location": "Table 3 — Keratoconus assessment",
+        "text": "Multimodal diagnostics extend beyond corneal imaging and refractive characterization to incorporate molecular biology and genetic information, with the goal of enhancing diagnostic accuracy."
+      }
+    ],
+    "comment": "Это описание расширения диагностического подхода, а не утверждение о наличии валидированной рутинной генетической панели."
+  },
+  "2.25": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Results — Group 2: Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      },
+      {
+        "page": 9,
+        "location": "Results — Group 2: Risk factors",
+        "text": "However, asthma reached only 69% consensus in Round 1 and declined to 38% in Round 2, failing to reach consensus. Dry eye was also considered a potential risk factor, but did not reach consensus, with only 53% agreement."
+      }
+    ],
+    "comment": "Вывод «не доказывает отсутствия связи» — методологическое пояснение курса."
+  },
+  "2.37": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 14,
+        "location": "Results — Group 6: Elective Refractive Surgery",
+        "text": "Customized CXL approaches that aim not only to halt progression but also to improve corneal irregularity may offer such potential; however, as these protocols are not yet widely available in most countries, they were not considered separately in the current analysis."
+      }
+    ],
+    "comment": ""
+  },
+  "2.38": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "When all CXL protocols are available in your country or region, the choice of protocol should be based on individual patient characteristics, such as age, rate of progression, and corneal thickness."
+      }
+    ],
+    "comment": ""
+  },
+  "2.39": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Results — Group 6: Elective Refractive Surgery",
+        "text": "Adjunctive diagnostic tools were also valued: epithelial thickness mapping was endorsed by 92% of respondents as a valuable complement to tomography. In comparison, corneal biomechanical assessment was supported by 71%, highlighting its emerging role in risk assessment."
+      }
+    ],
+    "comment": "Контекст — предоперационный скрининг кандидатов на рефракционную хирургию."
+  },
+  "2.40": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Results — Group 3: Corneal Cross-linking for Progression",
+        "text": "Beyond imaging parameters, additional non–imaging-based factors were evaluated as potential indications for CXL."
+      },
+      {
+        "page": 9,
+        "location": "Results — Group 3: Corneal Cross-linking for Progression",
+        "text": "Conversely, rapid progression in the contralateral eye (60%) and corneal biomechanics (53%) did not achieve consensus, indicating ongoing clinical debate."
+      }
+    ],
+    "comment": "Отсутствие согласия по этому показанию не является запретом учитывать биомеханические данные в комплексном клиническом решении."
+  },
+  "2.50": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Results — Group 3: Adjuvant pharmacological therapies",
+        "text": "Regarding adjuvant pharmacological therapies, 73.3% of panelists found current evidence insufficient to support their use."
+      }
+    ],
+    "comment": ""
+  },
+  "2.51": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Results — Group 3: Adjuvant pharmacological therapies",
+        "text": "Specifically, oral riboflavin (87%), vitamin D (73%), lysyl oxidase/copper supplementation (87%), and biomarker modulation (87%) were all rejected as viable standalone treatments."
+      }
+    ],
+    "comment": "В цитате сохранено написание lysyl oxidase/copper supplementation. Речь о самостоятельном лечении кератоконуса, а не об отказе от коррекции подтверждённых дефицитов по другим показаниям."
+  },
+  "2.52": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Results — Group 3: Adjuvant pharmacological therapies",
+        "text": "Regarding adjuvant pharmacological therapies, 73.3% of panelists found current evidence insufficient to support their use."
+      },
+      {
+        "page": 10,
+        "location": "Results — Group 3: Adjuvant pharmacological therapies",
+        "text": "However, 93% agreed that if such therapies are used, they should be considered only as adjuncts to CXL, but not as standalone therapies (Table 5)."
+      }
+    ],
+    "comment": "Допустимость дополнительного применения не равна доказанной клинической эффективности — пояснение курса."
+  },
+  "2.57": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 18,
+        "location": "Discussion — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "Serological studies in keratoconus have reported low serum levels of vitamin D, zinc, copper, and selenium, and an imbalance in oxidant/antioxidant status."
+      }
+    ],
+    "comment": "Ассоциация сама по себе не устанавливает причинность и не означает обязательного дефицита у каждого пациента — пояснение курса."
+  },
+  "2.58": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 18,
+        "location": "Discussion — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "Serological studies in keratoconus have reported low serum levels of vitamin D, zinc, copper, and selenium, and an imbalance in oxidant/antioxidant status."
+      },
+      {
+        "page": 18,
+        "location": "Discussion — Group 2: Clinical Treatment and Noninvasive Visual Rehabilitation",
+        "text": "However, no clinical treatments or noninvasive rehabilitation strategies have yet been established based on these biochemical findings."
+      }
+    ],
+    "comment": "These biochemical findings относится к перечисленным изменениям сывороточных показателей; это не утверждение об отсутствии лечения кератоконуса вообще."
+  },
+  "2.54": {
+    "source": "Zhang et al., ALDH3A1 (2024)",
+    "url": "https://doi.org/10.1096/fj.202401392R",
+    "quotes": [],
+    "comment": "Авторская аннотация. Применялись растяжение кератоцитов, подавление экспрессии, модель повреждения у мышей и анализ клеток пациентов. Направление изменения зависит от клеточного контекста."
+  },
+  "1.70": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "The proposed new severity system is based on the Belin ABCD staging, which uses data from the anterior radius of curvature at the thinnest point (A), the posterior radius of the corneal surface at the thinnest point (B), thinnest pachymetry (C), and visual acuity (D).",
+        "page": 7,
+        "location": "Classification of Keratoconus — компоненты ABCD"
+      }
+    ]
+  },
+  "1.71": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "The proposed new severity system is based on the Belin ABCD staging, which uses data from the anterior radius of curvature at the thinnest point (A), the posterior radius of the corneal surface at the thinnest point (B), thinnest pachymetry (C), and visual acuity (D).",
+        "page": 7,
+        "location": "Classification of Keratoconus — компоненты ABCD"
+      }
+    ]
+  },
+  "1.72": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "The proposed new severity system is based on the Belin ABCD staging, which uses data from the anterior radius of curvature at the thinnest point (A), the posterior radius of the corneal surface at the thinnest point (B), thinnest pachymetry (C), and visual acuity (D).",
+        "page": 7,
+        "location": "Classification of Keratoconus — компоненты ABCD"
+      }
+    ]
+  },
+  "1.73": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "D, corrected distance visual acuity;",
+        "page": 7,
+        "location": "Table 2 — расшифровка D"
+      }
+    ]
+  },
+  "1.74": {
+    "source": "Belin et al., ABCD (2020)",
+    "url": "https://doi.org/10.4103/ijo.IJO_2078_20",
+    "quotes": [
+      {
+        "text": "3.0 mm zone",
+        "page": null,
+        "location": "The ABCD System of Classification — общий фрагмент определений A и B"
+      }
+    ]
+  },
+  "1.75": {
+    "source": "Belin et al., ABCD (2020)",
+    "url": "https://doi.org/10.4103/ijo.IJO_2078_20",
+    "quotes": [
+      {
+        "text": "0-4",
+        "page": null,
+        "location": "Abstract — фрагмент предложения о диапазоне степеней"
+      }
+    ]
+  },
+  "1.76": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Staging using the Belin ABCD system assumes a confirmed diagnosis of keratoconus.",
+        "page": 7,
+        "location": "Table 2 — сноска"
+      }
+    ]
+  },
+  "1.77": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "All criteria are 0, or all criteria are 0 except for 1 criterion that is 1",
+        "page": 7,
+        "location": "Table 2 — Mild"
+      }
+    ]
+  },
+  "1.78": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Any combination that does not meet the criteria for being mild or severe",
+        "page": 7,
+        "location": "Table 2 — Moderate"
+      }
+    ]
+  },
+  "1.79": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "At least 1 criterion is 4",
+        "page": 7,
+        "location": "Table 2 — Severe"
+      }
+    ]
+  },
+  "1.80": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "All criteria are 0, or all criteria are 0 except for 1 criterion that is 1",
+        "page": 7,
+        "location": "Table 2 — Mild"
+      }
+    ],
+    "comment": "Комбинация ABCD — учебный пример применения правила таблицы; в статье этот пример отдельно не приводится."
+  },
+  "1.81": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Any combination that does not meet the criteria for being mild or severe",
+        "page": 7,
+        "location": "Table 2 — Moderate"
+      }
+    ],
+    "comment": "Комбинация ABCD — учебный пример применения правила таблицы; в статье этот пример отдельно не приводится."
+  },
+  "1.82": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "At least 1 criterion is 4",
+        "page": 7,
+        "location": "Table 2 — Severe"
+      }
+    ],
+    "comment": "Комбинация ABCD — учебный пример применения правила таблицы; в статье этот пример отдельно не приводится."
+  },
+  "1.83": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Patients who meet the definition of keratoconus can be stratified into mild, moderate, and severe disease categories as shown in the new proposed keratoconus severity staging (Table 2), which is based on the Belin ABCD classification.",
+        "page": 8,
+        "location": "Table 3 — Keratoconus staging criteria"
+      },
+      {
+        "text": "The main criteria for defining keratoconus progression include significant, consistent, measurable changes in anterior curvature, posterior curvature, corneal thinnest pachymetry (corneal thinning), and deterioration in visual acuity.",
+        "page": 7,
+        "location": "Keratoconus progression"
+      }
+    ]
+  },
+  "2.01": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Синтез генетического исследования и биомеханической модели; это учебное обобщение, а не доказанный универсальный каскад причин."
+  },
+  "2.02": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Термин «два удара» используется как учебное обобщение взаимодействия предрасположенности и воздействий, а не как диагностический критерий."
+  },
+  "2.03": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Авторское изложение модели, раздел Biomechanical cycle of decompensation in ectasia. Модель объясняет возможную связь механизмов, но не заменяет наблюдение естественного течения."
+  },
+  "2.05": {
+    "source": "Tuft et al., twins (2012)",
+    "url": "https://doi.org/10.1111/j.1755-3768.2012.02448.x",
+    "quotes": [],
+    "comment": "Авторская аннотация; 13 монозиготных и 5 дизиготных пар, отобранных при изучении семейного кератоконуса. Малый размер и отбор ограничивают обобщение."
+  },
+  "2.06": {
+    "source": "Aruljyothi et al., family screening (2026)",
+    "url": "https://doi.org/10.1186/s12886-026-04657-4",
+    "quotes": [],
+    "comment": "Авторская аннотация; поперечное исследование 195 родственников пациентов и 199 родственников контроля. Интервал повторного обследования работа не устанавливает."
+  },
+  "2.08": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.09": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.10": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.11": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.12": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.13": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Полный текст, Discussion: оценка в популяциях европейского происхождения; доля объяснённой вариации не является чувствительностью теста или вероятностью болезни."
+  },
+  "2.14": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.15": {
+    "source": "Hardcastle et al., GWAS (2021)",
+    "url": "https://doi.org/10.1038/s42003-021-01784-0",
+    "quotes": [],
+    "comment": "Геномное исследование; локус обозначает область ассоциации. Клиническую применимость теста нужно оценивать отдельно."
+  },
+  "2.16": {
+    "source": "Burkitt Wright et al., PRDM5/BCS (2011)",
+    "url": "https://doi.org/10.1016/j.ajhg.2011.05.007",
+    "quotes": [],
+    "comment": "Авторская аннотация первичного генетического исследования. Рассматривается синдромальная хрупкость роговицы с системными проявлениями."
+  },
+  "2.17": {
+    "source": "Shetty et al., LOX (2015)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25593510/",
+    "quotes": [],
+    "comment": "Авторская аннотация; экспрессия генов, белок и активность оценивались разными методами и в разных образцах. Эти показатели не взаимозаменяемы."
+  },
+  "2.18": {
+    "source": "Shetty et al., LOX (2015)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25593510/",
+    "quotes": [],
+    "comment": "Авторская аннотация; экспрессия генов, белок и активность оценивались разными методами и в разных образцах. Эти показатели не взаимозаменяемы."
+  },
+  "2.19": {
+    "source": "Wittig-Silva et al., CXL RCT (2014)",
+    "url": "https://doi.org/10.1016/j.ophtha.2013.10.028",
+    "quotes": [],
+    "comment": "РКИ оценивает клинический эффект CXL с рибофлавином/UVA. Различие с ферментативным сшиванием — пояснение механизма; клиническое включение не основывалось на доказанном дефиците LOX."
+  },
+  "2.20": {
+    "source": "Aldave et al., VSX1 (2006)",
+    "url": "https://doi.org/10.1167/iovs.05-1530",
+    "quotes": [],
+    "comment": "Авторская аннотация; секвенирование кандидатного гена в клинической выборке. Отрицательный результат не проверяет остальные генетические механизмы."
+  },
+  "2.21": {
+    "source": "Li et al., allergy genomics (2026)",
+    "url": "https://doi.org/10.1038/s41598-025-34146-5",
+    "quotes": [],
+    "comment": "Авторская аннотация; анализ сводных данных GWAS. Генетическая корреляция, плейотропия и причинное действие одного заболевания на другое различаются."
+  },
+  "2.22": {
+    "source": "Li et al., allergy genomics (2026)",
+    "url": "https://doi.org/10.1038/s41598-025-34146-5",
+    "quotes": [],
+    "comment": "Авторская аннотация; анализ сводных данных GWAS. Генетическая корреляция, плейотропия и причинное действие одного заболевания на другое различаются."
+  },
+  "2.26": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Авторское изложение модели, раздел Biomechanical cycle of decompensation in ectasia. Модель объясняет возможную связь механизмов, но не заменяет наблюдение естественного течения."
+  },
+  "2.27": {
+    "source": "Sinha Roy & Dupps, computational model (2011)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3253542/",
+    "quotes": [],
+    "comment": "Первичная работа с конечно-элементными моделями и биометрией отдельных глаз. Результат зависит от заданных свойств материала, геометрии и нагрузки."
+  },
+  "2.28": {
+    "source": "Sinha Roy & Dupps, computational model (2011)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3253542/",
+    "quotes": [],
+    "comment": "Первичная работа с конечно-элементными моделями и биометрией отдельных глаз. Результат зависит от заданных свойств материала, геометрии и нагрузки."
+  },
+  "2.29": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Авторское изложение модели, раздел Biomechanical cycle of decompensation in ectasia. Модель объясняет возможную связь механизмов, но не заменяет наблюдение естественного течения."
+  },
+  "2.30": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Авторское изложение модели, раздел Biomechanical cycle of decompensation in ectasia. Модель объясняет возможную связь механизмов, но не заменяет наблюдение естественного течения."
+  },
+  "2.31": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "CXL should be offered for patients with definitive topographic and/or tomographic keratoconus progression."
+      },
+      {
+        "page": 10,
+        "location": "Table 4 — Main findings",
+        "text": "RGP contact lens wear does not halt keratoconus progression, but its use does not accelerate the progression of the condition."
+      }
+    ],
+    "comment": "Контроль эктазии и оптическая реабилитация — отдельные клинические задачи. Позиция относится к указанным в цитатах условиям."
+  },
+  "2.32": {
+    "source": "Seiler et al., hydration (2018)",
+    "url": "https://doi.org/10.1007/s00417-018-4069-7",
+    "quotes": [],
+    "comment": "Авторская аннотация; эксперимент на роговицах кролика с изменением гидратации, Бриллюэн-измерениями и растяжением полосок ткани."
+  },
+  "2.33": {
+    "source": "Shao et al., Brillouin (2019)",
+    "url": "https://doi.org/10.1038/s41598-019-43811-5",
+    "quotes": [],
+    "comment": "Первичное исследование пространственно разрешённых измерений in vivo. Сравнение групп тяжести не является продольным наблюдением начала болезни."
+  },
+  "2.34": {
+    "source": "Shao et al., Brillouin (2019)",
+    "url": "https://doi.org/10.1038/s41598-019-43811-5",
+    "quotes": [],
+    "comment": "Первичное исследование пространственно разрешённых измерений in vivo. Сравнение групп тяжести не является продольным наблюдением начала болезни."
+  },
+  "2.35": {
+    "source": "Roberts & Dupps, biomechanics (2014)",
+    "url": "https://doi.org/10.1016/j.jcrs.2014.04.013",
+    "quotes": [],
+    "comment": "Авторское изложение модели, раздел Biomechanical cycle of decompensation in ectasia. Модель объясняет возможную связь механизмов, но не заменяет наблюдение естественного течения."
+  },
+  "2.36": {
+    "source": "Sinha Roy & Dupps, computational model (2011)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3253542/",
+    "quotes": [],
+    "comment": "Первичная работа с конечно-элементными моделями и биометрией отдельных глаз. Результат зависит от заданных свойств материала, геометрии и нагрузки."
+  },
+  "2.41": {
+    "source": "Kenney et al., enzymes/TIMP-1 (2005)",
+    "url": "https://doi.org/10.1167/iovs.04-0549",
+    "quotes": [],
+    "comment": "Конкретные изменения TIMP-1 и катепсина V/L2 описаны в тканевом исследовании. Семейство MMP неоднородно; общую биохимическую классификацию не следует считать отдельным результатом этой работы."
+  },
+  "2.42": {
+    "source": "Lema & Durán, tear mediators (2005)",
+    "url": "https://doi.org/10.1016/j.ophtha.2004.11.050",
+    "quotes": [],
+    "comment": "Авторская аннотация; 28 пациентов и 20 контролей, исследование случай–контроль. ELISA измерял концентрации; причинность и эффективность лечения не проверялись."
+  },
+  "2.43": {
+    "source": "Lema & Durán, tear mediators (2005)",
+    "url": "https://doi.org/10.1016/j.ophtha.2004.11.050",
+    "quotes": [],
+    "comment": "Методологический комментарий к первичному исследованию: концентрация фермента, его активность, локализация и доступность субстрата — разные данные. Обозначение MMP-9 как желатиназы не доказывает разрушение ламелл in vivo."
+  },
+  "2.44": {
+    "source": "Balasubramanian et al., eye rubbing (2013)",
+    "url": "https://doi.org/10.1111/cxo.12038",
+    "quotes": [],
+    "comment": "Авторская аннотация; острый эксперимент у здоровых добровольцев. Для коллагеназной активности p = 0,14; отсутствие статистической значимости не доказывает нулевой эффект."
+  },
+  "2.45": {
+    "source": "Kenney et al., enzymes/TIMP-1 (2005)",
+    "url": "https://doi.org/10.1167/iovs.04-0549",
+    "quotes": [],
+    "comment": "Авторская аннотация; 32 роговицы с кератоконусом и 25 нормальных роговиц. Результаты зависят от конкретного маркера и метода анализа."
+  },
+  "2.46": {
+    "source": "Kenney et al., enzymes/TIMP-1 (2005)",
+    "url": "https://doi.org/10.1167/iovs.04-0549",
+    "quotes": [],
+    "comment": "Авторская аннотация; 32 роговицы с кератоконусом и 25 нормальных роговиц. Результаты зависят от конкретного маркера и метода анализа."
+  },
+  "2.47": {
+    "source": "Kim et al., keratocyte apoptosis (1999)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10548467/",
+    "quotes": [],
+    "comment": "Авторская аннотация; TUNEL и морфология, сравнение ткани с кератоконусом, стромальными дистрофиями и донорских роговиц. Выборка ткани ограничивает выводы о ранней стадии."
+  },
+  "2.48": {
+    "source": "Shetty et al., cyclosporine A (2015)",
+    "url": "https://doi.org/10.1167/iovs.14-14831",
+    "quotes": [],
+    "comment": "Авторская аннотация. Лечебная серия: 20 пациентов, 27 глаз, примерно 6 месяцев. Авторы сообщают локальное уменьшение кривизны и отсутствие прогрессирования; отсутствие рандомизированного сравнения ограничивает причинный вывод."
+  },
+  "2.49": {
+    "source": "Lema & Durán, tear mediators (2005)",
+    "url": "https://doi.org/10.1016/j.ophtha.2004.11.050",
+    "quotes": [],
+    "comment": "Исследование слёзных концентраций не валидировало индивидуальный порог прогрессирования или критерий эффективности терапии; тезис обозначает предел вывода."
+  },
+  "2.53": {
+    "source": "Kenney et al., enzymes/TIMP-1 (2005)",
+    "url": "https://doi.org/10.1167/iovs.04-0549",
+    "quotes": [],
+    "comment": "Авторская аннотация; 32 роговицы с кератоконусом и 25 нормальных роговиц. Результаты зависят от конкретного маркера и метода анализа."
+  },
+  "2.56": {
+    "source": "Koduri et al., NRF2/sulforaphane (2026)",
+    "url": "https://doi.org/10.1167/iovs.67.5.1",
+    "quotes": [],
+    "comment": "Авторская аннотация; перекись водорода и сульфорафан в клеточной модели, отдельное исследование слезы. Дозировка, эффективность и безопасность лечения пациентов этой работой не установлены."
+  },
+  "2.55": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      }
+    ],
+    "comment": ""
+  },
+  "3.01": {
+    "source": "Butt et al., 2026",
+    "url": "https://doi.org/10.1097/ICO.0000000000004290",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективные сопоставленные когорты. Сохраняются ограничения наблюдательных данных. Методологический вывод курса: изучаемый исход определяет границы переноса результата."
+  },
+  "3.02": {
+    "source": "Bawazeer et al., 2000",
+    "url": "https://doi.org/10.1136/bjo.84.8.834",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование «случай — контроль». Методологический комментарий: возможны смешение факторов и ошибки отбора или воспоминания."
+  },
+  "3.03": {
+    "source": "Bawazeer et al., 2000",
+    "url": "https://doi.org/10.1136/bjo.84.8.834",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование «случай — контроль». Методологическое пояснение курса, а не отдельный результат публикации."
+  },
+  "3.04": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Group 2 — Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      }
+    ],
+    "comment": ""
+  },
+  "3.05": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Group 2 — Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      }
+    ],
+    "comment": ""
+  },
+  "3.06": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Group 2 — Risk factors",
+        "text": "However, asthma reached only 69% consensus in Round 1 and declined to 38% in Round 2, failing to reach consensus. Dry eye was also considered a potential risk factor, but did not reach consensus, with only 53% agreement."
+      }
+    ],
+    "comment": "Последняя часть тезиса — методологическое пояснение, а не вывод об отсутствии эффекта."
+  },
+  "3.07": {
+    "source": "Guo et al., 2023",
+    "url": "https://doi.org/10.3928/1081597X-20230831-04",
+    "quotes": [],
+    "comment": "Авторская аннотация; наблюдательное многоцентровое исследование. Практический шаблон опроса курса; не валидированная шкала риска."
+  },
+  "3.08": {
+    "source": "Guo et al., 2023",
+    "url": "https://doi.org/10.3928/1081597X-20230831-04",
+    "quotes": [],
+    "comment": "Авторская аннотация; наблюдательное многоцентровое исследование. Практический способ уточнения контекста; ответы не устанавливают причинность."
+  },
+  "3.09": {
+    "source": "Guo et al., 2023",
+    "url": "https://doi.org/10.3928/1081597X-20230831-04",
+    "quotes": [],
+    "comment": "Авторская аннотация; наблюдательное многоцентровое исследование."
+  },
+  "3.10": {
+    "source": "Guo et al., 2023",
+    "url": "https://doi.org/10.3928/1081597X-20230831-04",
+    "quotes": [],
+    "comment": "Авторская аннотация; наблюдательное многоцентровое исследование. Клинический вывод: анамнез поведения не заменяет обследование роговицы."
+  },
+  "3.11": {
+    "source": "Guo et al., 2023",
+    "url": "https://doi.org/10.3928/1081597X-20230831-04",
+    "quotes": [],
+    "comment": "Авторская аннотация; наблюдательное многоцентровое исследование. Граница применимости: пороги категорий опроса не являются допустимой дозой воздействия."
+  },
+  "3.12": {
+    "source": "Mazharian et al., 2023",
+    "url": "https://doi.org/10.3389/fmed.2023.1152266",
+    "quotes": [],
+    "comment": "Полный текст; ретроспективная когорта. Самоотчёт, отсутствие рандомизации, потери наблюдения."
+  },
+  "3.13": {
+    "source": "Mazharian et al., 2023",
+    "url": "https://doi.org/10.3389/fmed.2023.1152266",
+    "quotes": [],
+    "comment": "Полный текст; ретроспективная когорта. Самоотчёт, отсутствие рандомизации, потери наблюдения. Практическая граница наблюдательных данных; требуется оценка состояния роговицы в динамике."
+  },
+  "3.14": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      }
+    ],
+    "comment": ""
+  },
+  "3.15": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 9,
+        "location": "Group 2 — Risk factors",
+        "text": "Consensus was also sought on risk factors for keratoconus, with eye rubbing (100%), family history (100%), allergic eye diseases (92%), and atopy (84%) reaching consensus."
+      }
+    ],
+    "comment": "Практическая организация анамнеза: системный диагноз не подтверждает активное поражение глазной поверхности."
+  },
+  "3.16": {
+    "source": "Bawazeer et al., 2000",
+    "url": "https://doi.org/10.1136/bjo.84.8.834",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование «случай — контроль». Исследование не устанавливает, что вся связь атопии с кератоконусом всегда обусловлена только трением."
+  },
+  "3.17": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Table 4 — Clinical treatment",
+        "text": "Use of topical antiallergic medication for allergic eye disease."
+      }
+    ],
+    "comment": ""
+  },
+  "3.18": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Table 4 — Clinical treatment",
+        "text": "Use of lubricants to reduce itch and increase ocular comfort."
+      }
+    ],
+    "comment": ""
+  },
+  "3.19": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      }
+    ],
+    "comment": "Клинический вывод курса: симптоматический результат и динамика эктазии оцениваются раздельно."
+  },
+  "3.20": {
+    "source": "Aruljyothi et al., 2026",
+    "url": "https://doi.org/10.1186/s12886-026-04657-4",
+    "quotes": [],
+    "comment": "Авторская аннотация; томографическое исследование родственников первой степени. Пояснение термина, используемого в семейных исследованиях."
+  },
+  "3.21": {
+    "source": "Aruljyothi et al., 2026",
+    "url": "https://doi.org/10.1186/s12886-026-04657-4",
+    "quotes": [],
+    "comment": "Авторская аннотация; томографическое исследование родственников первой степени. Практический вывод о целевом обследовании; универсальный интервал повторного скрининга не установлен."
+  },
+  "3.22": {
+    "source": "Aruljyothi et al., 2026",
+    "url": "https://doi.org/10.1186/s12886-026-04657-4",
+    "quotes": [],
+    "comment": "Авторская аннотация; томографическое исследование родственников первой степени. Не следует объединять подтверждённый кератоконус и отдельные подозрительные признаки в одну категорию диагноза."
+  },
+  "3.23": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Group 6 — Elective Refractive Surgery",
+        "text": "Although family history alone was not deemed sufficient to exclude a patient from surgery, it was recommended as an additional factor to be weighed alongside tomography findings and other screening tools."
+      }
+    ],
+    "comment": ""
+  },
+  "3.24": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Group 6 — Elective Refractive Surgery",
+        "text": "Consequently, the panel did not recommend routine genetic screening in candidates for refractive surgery."
+      }
+    ],
+    "comment": "Область рекомендации не включает запрет целевой диагностики наследственного синдрома."
+  },
+  "3.25": {
+    "source": "Norway Down syndrome registry study, 2021",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2021.0814",
+    "quotes": [],
+    "comment": "Оригинальная статья; регистровые диагнозы, без тотального томографического скрининга. Публикация сообщает зарегистрированную распространённость, а не пожизненный индивидуальный риск."
+  },
+  "3.26": {
+    "source": "Norway Down syndrome registry study, 2021",
+    "url": "https://doi.org/10.1001/jamanetworkopen.2021.0814",
+    "quotes": [],
+    "comment": "Оригинальная статья; регистровые диагнозы, без тотального томографического скрининга. Практический вывод курса: при затруднениях обследование адаптируют, контролируя качество данных."
+  },
+  "3.27": {
+    "source": "Maumenee, 1981",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7043871/",
+    "quotes": [],
+    "comment": "Авторская аннотация; историческая серия из 160 пациентов. Отсутствие случаев не доказывает невозможность сочетания. Учебный пример границ обобщения: синдром Марфана не следует автоматически приравнивать к другим синдромальным состояниям."
+  },
+  "3.28": {
+    "source": "Fransen et al., 2021",
+    "url": "https://doi.org/10.1038/s41431-021-00849-2",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование генетических ассоциаций."
+  },
+  "3.29": {
+    "source": "Burkitt Wright et al., 2011",
+    "url": "https://doi.org/10.1016/j.ajhg.2011.05.007",
+    "quotes": [],
+    "comment": "Первичная генетическая работа по PRDM5 и синдрому хрупкой роговицы. Редкое синдромальное заболевание; его нельзя отождествлять с обычным кератоконусом."
+  },
+  "3.30": {
+    "source": "Burkitt Wright et al., 2011",
+    "url": "https://doi.org/10.1016/j.ajhg.2011.05.007",
+    "quotes": [],
+    "comment": "Первичная генетическая работа по PRDM5 и синдрому хрупкой роговицы. Клинический вывод курса; не рекомендация генетического тестирования всех пациентов с кератоконусом."
+  },
+  "3.31": {
+    "source": "Moran et al., 2020",
+    "url": "https://doi.org/10.1097/ICO.0000000000002283",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование «случай — контроль». Эффективность смены позы не установлена этим дизайном. Практическое уточнение механического воздействия; поза сама по себе не устанавливает причину заболевания."
+  },
+  "3.32": {
+    "source": "Moran et al., 2020",
+    "url": "https://doi.org/10.1097/ICO.0000000000002283",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование «случай — контроль». Эффективность смены позы не установлена этим дизайном."
+  },
+  "3.33": {
+    "source": "Ezra et al., 2010",
+    "url": "https://doi.org/10.1016/j.ophtha.2009.09.029",
+    "quotes": [],
+    "comment": "Авторская аннотация; контрольная группа набрана в клинике диабетической ретинопатии. Выявленная ассоциация не позволяет диагностировать ОАС только по состоянию века."
+  },
+  "3.34": {
+    "source": "AASM — Diagnostic testing for adult OSA, 2017",
+    "url": "https://doi.org/10.5664/jcsm.6506",
+    "quotes": [],
+    "comment": "Оригинальное руководство; проверены рекомендации в авторской аннотации. Область применения — взрослые. Практический набор вопросов для определения необходимости дальнейшей оценки."
+  },
+  "3.35": {
+    "source": "AASM — Diagnostic testing for adult OSA, 2017",
+    "url": "https://doi.org/10.5664/jcsm.6506",
+    "quotes": [],
+    "comment": "Оригинальное руководство; проверены рекомендации в авторской аннотации. Область применения — взрослые. Полисомнография или подходящее домашнее исследование выбираются по клинической ситуации."
+  },
+  "3.36": {
+    "source": "Butt et al., 2026",
+    "url": "https://doi.org/10.1097/ICO.0000000000004290",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективные сопоставленные когорты. Сохраняются ограничения наблюдательных данных."
+  },
+  "3.37": {
+    "source": "Naderan & Jahanrad, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27781383/",
+    "quotes": [],
+    "comment": "Авторская аннотация; небольшая когорта с группой сравнения. Практический вывод курса; фиксированный интервал наблюдения этой малой когортой не установлен."
+  },
+  "3.38": {
+    "source": "Naderan & Jahanrad, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27781383/",
+    "quotes": [],
+    "comment": "Авторская аннотация; небольшая когорта с группой сравнения."
+  },
+  "3.39": {
+    "source": "Sarac et al., 2022",
+    "url": "https://doi.org/10.1097/j.jcrs.0000000000000801",
+    "quotes": [],
+    "comment": "Авторская аннотация; 19 женщин, 24 глаза после ускоренного CXL. Практическая интерпретация наблюдавшихся изменений после предшествующего ускоренного CXL."
+  },
+  "3.40": {
+    "source": "Sarac et al., 2022",
+    "url": "https://doi.org/10.1097/j.jcrs.0000000000000801",
+    "quotes": [],
+    "comment": "Авторская аннотация; 19 женщин, 24 глаза после ускоренного CXL."
+  },
+  "3.41": {
+    "source": "Naderan & Jahanrad, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27781383/",
+    "quotes": [],
+    "comment": "Авторская аннотация; небольшая когорта с группой сравнения. Граница данных; решение принимают по состоянию роговицы и индивидуальной клинической ситуации."
+  },
+  "3.42": {
+    "source": "Coco et al., 2019",
+    "url": "https://doi.org/10.1016/j.ajoc.2019.100519",
+    "quotes": [],
+    "comment": "Первичный клинический случай; причинность и частота события не установлены."
+  },
+  "3.43": {
+    "source": "Coco et al., 2019",
+    "url": "https://doi.org/10.1016/j.ajoc.2019.100519",
+    "quotes": [],
+    "comment": "Первичный клинический случай; причинность и частота события не установлены. Практический вывод: при изменении состояния роговицы необходима координация с назначившим лечение специалистом."
+  },
+  "3.44": {
+    "source": "Alhawari et al., 2018",
+    "url": "https://doi.org/10.1155/2018/7907512",
+    "quotes": [],
+    "comment": "Авторская аннотация; исследование аутоиммунной патологии щитовидной железы, не всех эндокринных заболеваний. Авторский практический вывод из границ приведённых исследований; не дословное положение консенсуса."
+  },
+  "3.45": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 18,
+        "location": "Discussion — Group 2",
+        "text": "However, no clinical treatments or noninvasive rehabilitation strategies have yet been established based on these biochemical findings."
+      }
+    ],
+    "comment": "Контекст: сывороточные витамин D, цинк, медь, селен и окислительно-антиоксидантный статус."
+  },
+  "3.46": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 10,
+        "location": "Table 4 — Clinical treatment",
+        "text": "Providing verbal guidance to patients regarding the avoidance of eye rubbing."
+      }
+    ],
+    "comment": "Авторский принцип организации приёма: совет, лечение поверхности, обследование или целевое направление."
+  },
+  "3.47": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "CXL should be considered upon diagnosis without waiting for progression in pediatric patients with confirmed topographic or tomographic keratoconus."
+      }
+    ],
+    "comment": "Клинический вывод: универсальная сумма факторов не предложена. У детей с подтверждённым диагнозом консенсус предлагает рассматривать CXL без ожидания прогрессирования; это не автоматическое назначение всем детям."
+  },
+  "3.48": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      }
+    ],
+    "comment": "Практическое следствие рекомендации о недопустимости задержки CXL из-за одного совета прекратить трение."
+  },
+  "3.49": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 13,
+        "location": "Group 6 — Elective Refractive Surgery",
+        "text": "Although family history alone was not deemed sufficient to exclude a patient from surgery, it was recommended as an additional factor to be weighed alongside tomography findings and other screening tools."
+      }
+    ],
+    "comment": "Обобщающий клинический вывод курса; цитата относится к комплексной оценке семейного анамнеза при хирургическом отборе."
+  },
+  "3.50": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "page": 11,
+        "location": "Table 5 — Main findings",
+        "text": "Advising patients to stop eye rubbing should not delay or prevent the recommendation of performing a CXL in progressive keratoconus."
+      }
+    ],
+    "comment": "Клиническое правило интерпретации: обсуждение прогрессирования требует данных о самом заболевании, а не только о поведении пациента."
+  },
+  "4.01": {
+    "source": "CLEK — Corneal scarring and vision, 2000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11095054/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ассоциации на исходном визите CLEK. Учебное разграничение свойств; функциональные последствия центрального рубца рассмотрены в CLEK."
+  },
+  "4.02": {
+    "source": "Komai & Ushiki, 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2071337/",
+    "quotes": [],
+    "comment": "Электронная микроскопия; авторская аннотация. Анатомическая схема курса; базальная мембрана эпителия обозначается отдельно."
+  },
+  "4.03": {
+    "source": "Corneal basement membrane in keratoconus, 1997",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9255508/",
+    "quotes": [],
+    "comment": "Авторская аннотация; иммуногистохимическое сравнение тканей. Анатомическое пояснение исследуемого интерфейса."
+  },
+  "4.04": {
+    "source": "Komai & Ushiki, 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2071337/",
+    "quotes": [],
+    "comment": "Электронная микроскопия; авторская аннотация. Разграничение структур: белковый состав базальной мембраны отдельно исследован в работе PMID 9255508."
+  },
+  "4.05": {
+    "source": "Komai & Ushiki, 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2071337/",
+    "quotes": [],
+    "comment": "Электронная микроскопия; авторская аннотация. Анатомическое пояснение ламеллярной организации."
+  },
+  "4.06": {
+    "source": "Maurice, 1972",
+    "url": "https://doi.org/10.1113/jphysiol.1972.sp009737",
+    "quotes": [],
+    "comment": "Авторская аннотация; физиологический эксперимент на ткани кролика. Анатомическое пояснение: внеклеточная мембрана и клеточный слой различаются."
+  },
+  "4.07": {
+    "source": "Maurice, 1972",
+    "url": "https://doi.org/10.1113/jphysiol.1972.sp009737",
+    "quotes": [],
+    "comment": "Авторская аннотация; физиологический эксперимент на ткани кролика. Роль транспорта жидкости исследована на эндотелиальной стороне роговицы."
+  },
+  "4.08": {
+    "source": "Randleman et al., 2008",
+    "url": "https://doi.org/10.3928/1081597X-20080101-15",
+    "quotes": [],
+    "comment": "Авторская аннотация; эксперимент на донорских роговицах. Клинический вывод: учитываются архитектура, глубина ткани, гидратация и условия нагрузки."
+  },
+  "4.09": {
+    "source": "Reinstein et al., 2010",
+    "url": "https://doi.org/10.3928/1081597X-20100218-01",
+    "quotes": [],
+    "comment": "Авторская аннотация; усреднённые карты."
+  },
+  "4.10": {
+    "source": "Reinstein et al., 2010",
+    "url": "https://doi.org/10.3928/1081597X-20100218-01",
+    "quotes": [],
+    "comment": "Авторская аннотация; усреднённые карты."
+  },
+  "4.11": {
+    "source": "Reinstein et al., 2010",
+    "url": "https://doi.org/10.3928/1081597X-20100218-01",
+    "quotes": [],
+    "comment": "Авторская аннотация; усреднённые карты. Клиническая интерпретация распределения толщины."
+  },
+  "4.12": {
+    "source": "Reinstein et al., 2010",
+    "url": "https://doi.org/10.3928/1081597X-20100218-01",
+    "quotes": [],
+    "comment": "Авторская аннотация; усреднённые карты. Учебное разграничение формы покровного слоя и механических свойств каркаса."
+  },
+  "4.13": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Despite its contribution to keratoconus diagnosis, specific quantitative epithelial data remain insufficient for diagnosis, classification, and assessment of progression.",
+        "page": 9,
+        "location": "Table 3 — continued"
+      }
+    ],
+    "comment": "Практический вывод из границ самостоятельной интерпретации эпителиальных данных."
+  },
+  "4.14": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Despite its contribution to keratoconus diagnosis, specific quantitative epithelial data remain insufficient for diagnosis, classification, and assessment of progression.",
+        "page": 9,
+        "location": "Table 3 — continued"
+      }
+    ],
+    "comment": ""
+  },
+  "4.15": {
+    "source": "Scroggs & Proia, 1992",
+    "url": "https://doi.org/10.1097/00003226-199211000-00012",
+    "quotes": [],
+    "comment": "Авторская аннотация; хирургический материал после PK. Описаны типичные и атипичные гистологические варианты."
+  },
+  "4.16": {
+    "source": "Scroggs & Proia, 1992",
+    "url": "https://doi.org/10.1097/00003226-199211000-00012",
+    "quotes": [],
+    "comment": "Авторская аннотация; хирургический материал после PK. Методологический комментарий курса к переносимости результатов."
+  },
+  "4.17": {
+    "source": "Corneal basement membrane in keratoconus, 1997",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9255508/",
+    "quotes": [],
+    "comment": "Авторская аннотация; иммуногистохимическое сравнение тканей."
+  },
+  "4.18": {
+    "source": "Corneal basement membrane in keratoconus, 1997",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9255508/",
+    "quotes": [],
+    "comment": "Авторская аннотация; иммуногистохимическое сравнение тканей. Методологический комментарий: морфологическая ассоциация и временная причинная цепочка различаются."
+  },
+  "4.19": {
+    "source": "Komai & Ushiki, 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2071337/",
+    "quotes": [],
+    "comment": "Электронная микроскопия; авторская аннотация."
+  },
+  "4.20": {
+    "source": "Komai & Ushiki, 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2071337/",
+    "quotes": [],
+    "comment": "Электронная микроскопия; авторская аннотация."
+  },
+  "4.21": {
+    "source": "Meek et al., 2005",
+    "url": "https://orca.cardiff.ac.uk/id/eprint/841/",
+    "quotes": [],
+    "comment": "Оригинальная аннотация в университетском репозитории; рентгеновское рассеяние."
+  },
+  "4.22": {
+    "source": "Meek et al., 2005",
+    "url": "https://orca.cardiff.ac.uk/id/eprint/841/",
+    "quotes": [],
+    "comment": "Оригинальная аннотация в университетском репозитории; рентгеновское рассеяние."
+  },
+  "4.23": {
+    "source": "Randleman et al., 2008",
+    "url": "https://doi.org/10.3928/1081597X-20080101-15",
+    "quotes": [],
+    "comment": "Авторская аннотация; эксперимент на донорских роговицах. Этот показатель не тождествен модулю упругости при любом другом виде нагрузки."
+  },
+  "4.24": {
+    "source": "Randleman et al., 2008",
+    "url": "https://doi.org/10.3928/1081597X-20080101-15",
+    "quotes": [],
+    "comment": "Авторская аннотация; эксперимент на донорских роговицах. Числа конкретного эксперимента не являются персональным прогнозом эктазии."
+  },
+  "4.25": {
+    "source": "Keratocyte density in keratoconus, 2007",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17825419/",
+    "quotes": [],
+    "comment": "Авторская аннотация; поперечное конфокальное исследование. Анатомическое пояснение; плотность клеток зависит от исследуемого слоя."
+  },
+  "4.26": {
+    "source": "Kim et al., 1999",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10548467/",
+    "quotes": [],
+    "comment": "Авторская аннотация; TUNEL и электронная микроскопия."
+  },
+  "4.27": {
+    "source": "Kim et al., 1999",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10548467/",
+    "quotes": [],
+    "comment": "Авторская аннотация; TUNEL и электронная микроскопия. Граница причинной интерпретации результатов исследования."
+  },
+  "4.28": {
+    "source": "Keratocyte density in keratoconus, 2007",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17825419/",
+    "quotes": [],
+    "comment": "Авторская аннотация; поперечное конфокальное исследование. В исследовании сравнивались отдельные группы; универсальный порог для CXL не установлен."
+  },
+  "4.29": {
+    "source": "Maurice, 1972",
+    "url": "https://doi.org/10.1113/jphysiol.1972.sp009737",
+    "quotes": [],
+    "comment": "Авторская аннотация; физиологический эксперимент на ткани кролика. Клиническое значение транспортного механизма; экспериментальные скорости не переносятся на пациента."
+  },
+  "4.30": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT. Клиническая интерпретация отёка; вода и коллагеновый матрикс не взаимозаменяемы."
+  },
+  "4.31": {
+    "source": "Bozkurt et al., 2017",
+    "url": "https://doi.org/10.4274/tjo.22800",
+    "quotes": [],
+    "comment": "Оригинальная статья: методы и результаты. Сравнение групп тяжести. Нельзя утверждать, что эндотелий всегда нормален; сравнение групп не равно неизбежной индивидуальной динамике."
+  },
+  "4.32": {
+    "source": "Bozkurt et al., 2017",
+    "url": "https://doi.org/10.4274/tjo.22800",
+    "quotes": [],
+    "comment": "Оригинальная статья: методы и результаты. Сравнение групп тяжести. Практический вывод курса: число не определяет само по себе механизм отёка или вид операции."
+  },
+  "4.33": {
+    "source": "Keratocyte density in keratoconus, 2007",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17825419/",
+    "quotes": [],
+    "comment": "Авторская аннотация; поперечное конфокальное исследование. Учебное сопоставление методов; геометрическая карта не является подсчётом кератоцитов."
+  },
+  "4.34": {
+    "source": "Iwamoto & DeVoe, 1976",
+    "url": "https://doi.org/10.1001/archopht.1976.03910040409017",
+    "quotes": [],
+    "comment": "Авторская аннотация; электронная микроскопия четырёх образцов."
+  },
+  "4.35": {
+    "source": "Iwamoto & DeVoe, 1976",
+    "url": "https://doi.org/10.1001/archopht.1976.03910040409017",
+    "quotes": [],
+    "comment": "Авторская аннотация; электронная микроскопия четырёх образцов."
+  },
+  "4.36": {
+    "source": "Stromal striae, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29051516/",
+    "quotes": [],
+    "comment": "Авторская аннотация и описания иллюстраций; мультимодальное исследование."
+  },
+  "4.37": {
+    "source": "Stromal striae, 2017",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29051516/",
+    "quotes": [],
+    "comment": "Авторская аннотация и описания иллюстраций; мультимодальное исследование. Клиническое разграничение: стромальная структура и повреждение заднего барьера - разные находки."
+  },
+  "4.38": {
+    "source": "EBM regeneration after PRK in rabbits, 2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35020537/",
+    "quotes": [],
+    "comment": "Авторская аннотация и описания иллюстраций; экспериментальная модель после PRK. Модель повреждения после PRK; не универсально доказанный механизм всех рубцов при кератоконусе."
+  },
+  "4.39": {
+    "source": "EBM regeneration after PRK in rabbits, 2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35020537/",
+    "quotes": [],
+    "comment": "Авторская аннотация и описания иллюстраций; экспериментальная модель после PRK."
+  },
+  "4.40": {
+    "source": "CLEK — Corneal scarring and vision, 2000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11095054/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ассоциации на исходном визите CLEK."
+  },
+  "4.41": {
+    "source": "CLEK — Corneal scarring and vision, 2000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11095054/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ассоциации на исходном визите CLEK. Практическое разграничение оптической коррекции и тканевого помутнения."
+  },
+  "4.42": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT. Патофизиологическое пояснение роли повреждения десцеметовой мембраны."
+  },
+  "4.43": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT."
+  },
+  "4.44": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT. Практическая граница одного среза и неполной визуализации."
+  },
+  "4.45": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT."
+  },
+  "4.46": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT. Клинический вывод: сравнение геометрии требует сопоставимого состояния ткани."
+  },
+  "4.47": {
+    "source": "Basu et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22314821/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ретроспективная серия AS-OCT. Правило маршрутизации курса; нужно оценить целостность роговицы и исключить другие острые причины, включая инфекцию."
+  },
+  "4.48": {
+    "source": "CLEK — Corneal scarring and vision, 2000",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11095054/",
+    "quotes": [],
+    "comment": "Авторская аннотация; ассоциации на исходном визите CLEK. Клиническое обобщение: исчезновение отёка не тождественно восстановлению прозрачности и нормальной оптики."
+  },
+  "4.49": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": "Практическое описание анатомии; не автоматическое показание к операции."
+  },
+  "4.50": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": "Анатомический принцип глубокой передней послойной кератопластики."
+  },
+  "4.51": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": ""
+  },
+  "4.52": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": ""
+  },
+  "4.53": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "The following examinations are considered appropriate to define the indication and type of keratoplasty surgery: CDVA, AS-OCT, contact lens-CDVA, biomicroscopy of the anterior segment and fundus examination, corneal tomography, and endothelial/confocal microscopy.",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": "Краткое обобщение перечня методов; не требование одинакового набора тестов каждому пациенту."
+  },
+  "4.54": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "DALK should be the preferred choice of keratoplasty technique in keratoconus (in the presence of a healthy endothelium), unless specific conditions indicating the need for PK are present (significant endothelial alterations and/or the presence of deep stromal scarring involving the DM).",
+        "page": 14,
+        "location": "Table 7 — Keratoplasty Approaches"
+      }
+    ],
+    "comment": "Клинический вывод из условий выбора метода, не отдельная дословная рекомендация о гидропсе."
+  },
+  "5.01": {
+    "source": "OCULUS — Pentacam Interpretation Guide, 06/2024",
+    "url": "https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf",
+    "quotes": [],
+    "comment": "Документация производителя; Introduction и § 4.2 Scheimpflug Technology. Учебная схема курса; клиническая оценка проводится в контексте анамнеза и осмотра."
+  },
+  "5.02": {
+    "source": "Klyce, 1984",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6511226/",
+    "quotes": [],
+    "comment": "Авторская аннотация первичной работы по компьютерной кератоскопии. Разграничение этапов измерения и интерпретации."
+  },
+  "5.03": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие. Клинический вывод из различий алгоритмов и согласия методов."
+  },
+  "5.04": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "A multimodal diagnosis that uses different technologies (e.g. Placido disk topography, Scheimpflug imaging, and/or AS-OCT) increases diagnostic accuracy and improves staging.",
+        "page": 8,
+        "location": "Table 3 — Keratoconus assessment"
+      }
+    ],
+    "comment": "Учебный принцип выбора взаимодополняющих исследований; не дословное предписание о наборе приборов."
+  },
+  "5.05": {
+    "source": "Klyce, 1984",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6511226/",
+    "quotes": [],
+    "comment": "Авторская аннотация первичной работы по компьютерной кератоскопии."
+  },
+  "5.06": {
+    "source": "OCULUS — Pentacam Interpretation Guide, 06/2024",
+    "url": "https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf",
+    "quotes": [],
+    "comment": "Документация производителя; Introduction и § 4.2 Scheimpflug Technology."
+  },
+  "5.07": {
+    "source": "Klyce, 1984",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6511226/",
+    "quotes": [],
+    "comment": "Авторская аннотация первичной работы по компьютерной кератоскопии. Учебное различие между пространственным отображением поверхности и послойной съёмкой."
+  },
+  "5.08": {
+    "source": "Eaglet Eye — ESP Technology",
+    "url": "https://www.eaglet-eye.com/the-esp/technology/",
+    "quotes": [],
+    "comment": "Документация производителя: сагиттальная высота и форма опорной зоны. В области склеры наружная поверхность включает покрывающую её конъюнктиву."
+  },
+  "5.09": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026."
+  },
+  "5.10": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026. Связь со слёзной плёнкой используется и в динамической видеокератоскопии."
+  },
+  "5.11": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026. Практическое следствие отражательного принципа; проверка полноты и качества данных."
+  },
+  "5.12": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026. Ограничение относится к самому каналу Плачидо; комбинированный прибор может иметь другой канал."
+  },
+  "5.13": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026. В официальном описании ATLAS 500 перечислены карты Elevation."
+  },
+  "5.14": {
+    "source": "ZEISS — ATLAS 500",
+    "url": "https://www.zeiss.com/meditec/en/products/zeiss-corneal-topographers/zeiss-atlas-500-corneal-topographer.html",
+    "quotes": [],
+    "comment": "Официальные материалы производителя; топография, элевация и динамическая видеокератоскопия. Проверено 30.11.2026. Неизмеренная структура остаётся неизвестной; это граница метода, а не оценка конкретного пациента."
+  },
+  "5.15": {
+    "source": "OCULUS — Pentacam Interpretation Guide, 06/2024",
+    "url": "https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf",
+    "quotes": [],
+    "comment": "Документация производителя; Introduction и § 4.2 Scheimpflug Technology."
+  },
+  "5.16": {
+    "source": "OCULUS — Pentacam Interpretation Guide, 06/2024",
+    "url": "https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf",
+    "quotes": [],
+    "comment": "Документация производителя; Introduction и § 4.2 Scheimpflug Technology."
+  },
+  "5.17": {
+    "source": "OCULUS — Pentacam Interpretation Guide, 06/2024",
+    "url": "https://www.pentacam.com/fileadmin/user_upload/pentacam.de/downloads/interpretations-leitfaden/Pentacam_Interpretation_Guide_Ophth_EN_0624.pdf",
+    "quotes": [],
+    "comment": "Документация производителя; Introduction и § 4.2 Scheimpflug Technology. Учебное разделение стадий обработки."
+  },
+  "5.18": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие. Сопоставимость проверяется для конкретных систем и показателей."
+  },
+  "5.19": {
+    "source": "ScanSys — руководство, с. 29",
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2db136c6797c8191acc0936b9da78a66_e57a514a1f408191924a099f3a909b90&account_id=personal",
+    "quotes": [],
+    "comment": "Предоставленная инструкция: режимы и паспортные параметры конкретной системы."
+  },
+  "5.20": {
+    "source": "ScanSys — руководство, с. 29",
+    "url": "https://chatgpt.com/library?file_id=libfile_fde3_f-2db136c6797c8191acc0936b9da78a66_e57a514a1f408191924a099f3a909b90&account_id=personal",
+    "quotes": [],
+    "comment": "Предоставленная инструкция: режимы и паспортные параметры конкретной системы. В таблице раздельно указаны шаг радиуса 0,01 мм и паспортная величина ±0,05 мм."
+  },
+  "5.21": {
+    "source": "Huang et al., 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1957169/",
+    "quotes": [],
+    "comment": "Авторская аннотация первичной работы Optical coherence tomography."
+  },
+  "5.22": {
+    "source": "Huang et al., 1991",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1957169/",
+    "quotes": [],
+    "comment": "Авторская аннотация первичной работы Optical coherence tomography. Терминологическое пояснение принципа метода."
+  },
+  "5.23": {
+    "source": "Li et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22917888/",
+    "quotes": [],
+    "comment": "Авторская аннотация: специальный протокол ОКТ и автоматическое построение эпителиальных карт. Протокол исследования использовал радиальные сканы, составленные из осевых измерений."
+  },
+  "5.24": {
+    "source": "Li et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22917888/",
+    "quotes": [],
+    "comment": "Авторская аннотация: специальный протокол ОКТ и автоматическое построение эпителиальных карт. Учебное следствие геометрии сканирования."
+  },
+  "5.25": {
+    "source": "Li et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22917888/",
+    "quotes": [],
+    "comment": "Авторская аннотация: специальный протокол ОКТ и автоматическое построение эпителиальных карт."
+  },
+  "5.26": {
+    "source": "CSO — MS-39",
+    "url": "https://csoitalia.it/en/prodotti/ms-39/",
+    "quotes": [],
+    "comment": "Официальное описание производителя. Проверено 30.11.2026. Возможности проверяют по конкретной системе, режиму и установленному ПО."
+  },
+  "5.27": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. В статье обсуждаются различия определения эпителиального интерфейса."
+  },
+  "5.28": {
+    "source": "Li et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22917888/",
+    "quotes": [],
+    "comment": "Авторская аннотация: специальный протокол ОКТ и автоматическое построение эпителиальных карт. Практическое следствие автоматического выделения интерфейсов."
+  },
+  "5.29": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев."
+  },
+  "5.30": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. Названия слоёв в отчёте не заменяют определения измеряемых границ."
+  },
+  "5.31": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "Despite its contribution to keratoconus diagnosis, specific quantitative epithelial data remain insufficient for diagnosis, classification, and assessment of progression.",
+        "page": 9,
+        "location": "Table 3 (Continued)"
+      }
+    ],
+    "comment": "Это ограничение самостоятельной интерпретации; полезность картирования не отрицается."
+  },
+  "5.32": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. Учебный вывод: малый разброс не устраняет систематическую ошибку сегментации."
+  },
+  "5.33": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев."
+  },
+  "5.34": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. В исследовании использована иммерсионная дуговая система Artemis 2."
+  },
+  "5.35": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев."
+  },
+  "5.36": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. Результаты конкретного сравнения у здоровых людей не задают универсальной поправки."
+  },
+  "5.37": {
+    "source": "CSO — Sirius+",
+    "url": "https://csoitalia.it/prodotti/sirius/",
+    "quotes": [],
+    "comment": "Официальное описание производителя. Проверено 30.11.2026."
+  },
+  "5.38": {
+    "source": "CSO — MS-39",
+    "url": "https://csoitalia.it/en/prodotti/ms-39/",
+    "quotes": [],
+    "comment": "Официальное описание производителя. Проверено 30.11.2026."
+  },
+  "5.39": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие. Разные карты могут использовать разные каналы и алгоритмы."
+  },
+  "5.40": {
+    "source": "Eaglet Eye — ESP Technology",
+    "url": "https://www.eaglet-eye.com/the-esp/technology/",
+    "quotes": [],
+    "comment": "Документация производителя: сагиттальная высота и форма опорной зоны. Геометрическое пояснение: высота отсчитывается относительно заданной плоскости."
+  },
+  "5.41": {
+    "source": "Eaglet Eye — ESP Technology",
+    "url": "https://www.eaglet-eye.com/the-esp/technology/",
+    "quotes": [],
+    "comment": "Документация производителя: сагиттальная высота и форма опорной зоны. Учебное разграничение профилометрии и пахиметрии."
+  },
+  "5.42": {
+    "source": "Eaglet Eye — ESP Technology",
+    "url": "https://www.eaglet-eye.com/the-esp/technology/",
+    "quotes": [],
+    "comment": "Документация производителя: сагиттальная высота и форма опорной зоны. Для опоры нужны данные соответствующей области."
+  },
+  "5.43": {
+    "source": "Eaglet Eye — ESP Measure Guide",
+    "url": "https://www.bostonsightscleral.org/wp-content/uploads/2021/12/Eye-Surface-Profiler-Measure-Guide.pdf",
+    "quotes": [],
+    "comment": "Инструкция изготовителя; подготовка, раскрытие век и полнота захвата."
+  },
+  "5.44": {
+    "source": "Eaglet Eye — ESP Technology",
+    "url": "https://www.eaglet-eye.com/the-esp/technology/",
+    "quotes": [],
+    "comment": "Документация производителя: сагиттальная высота и форма опорной зоны. Клиническое следствие: предварительная геометрическая модель не описывает все условия ношения."
+  },
+  "5.45": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие."
+  },
+  "5.46": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие."
+  },
+  "5.47": {
+    "source": "Urs et al., 2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4782197/",
+    "quotes": [],
+    "comment": "Полный авторский текст; Methods и Discussion. Сравнение RTVue и Artemis 2 у здоровых добровольцев. В сравнении эпителиальных карт корреляция сосуществовала с систематической разницей."
+  },
+  "5.48": {
+    "source": "Ortiz-Toquero et al., 2016",
+    "url": "https://doi.org/10.1016/j.jcrs.2016.04.033",
+    "quotes": [],
+    "comment": "Авторская аннотация первичного сравнения Плачидо и двойной системы Шаймпфлюг–Плачидо. Практическое следствие неполного согласия; одна разница не доказывает прогрессирование."
+  },
+  "5.49": {
+    "source": "Schiano-Lomoriello et al., 2020",
+    "url": "https://doi.org/10.1038/s41598-020-57926-7",
+    "quotes": [],
+    "comment": "Первичное сравнение MS-39 и Sirius при кератоконусе; повторяемость и межприборное согласие. При смене системы документируют переход и формируют пригодную новую исходную точку."
+  },
+  "5.50": {
+    "source": "Global Consensus KC, Ed. 2 (2026)",
+    "url": "https://doi.org/10.1097/ICO.0000000000004170",
+    "quotes": [
+      {
+        "text": "A multimodal diagnosis that uses different technologies (e.g. Placido disk topography, Scheimpflug imaging, and/or AS-OCT) increases diagnostic accuracy and improves staging.",
+        "page": 8,
+        "location": "Table 3 — Keratoconus assessment"
+      }
+    ],
+    "comment": "Консенсус не устанавливает обязательный набор всех перечисленных приборов для каждого пациента."
+  }
+}
